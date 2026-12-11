@@ -2,7 +2,7 @@ name: Verify Windows portable build
 
 on:
   push:
-    branches: [main, 'publication/**']
+    branches: [main, preview, 'publication/**']
   workflow_dispatch:
 
 permissions:

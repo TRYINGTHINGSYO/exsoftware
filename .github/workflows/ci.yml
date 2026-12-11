@@ -2,9 +2,9 @@ name: Source checks
 
 on:
   push:
-    branches: [main, 'publication/**']
+    branches: [main, preview, 'publication/**']
   pull_request:
-    branches: [main, 'publication/**']
+    branches: [main, preview, 'publication/**']
   workflow_dispatch:
 
 permissions:

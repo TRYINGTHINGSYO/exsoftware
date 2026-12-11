@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible application, analysis, or documentation problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the [Security policy](https://github.com/TRYINGTHINGSYO/exsoftware/security/policy) for possible vulnerabilities. Keep private files, session URLs, credentials, and sensitive report contents out of this issue.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the release or commit, OS, Python version, and installation method.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a bundled sample or describe a small benign fixture you can share.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Include the relevant parser or containment status if it helps explain the result.
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/TRYINGTHINGSYO/exsoftware/security/advisories
+    about: Open Security advisories and choose Report a vulnerability.
+  - name: Documentation and roadmap
+    url: https://github.com/TRYINGTHINGSYO/exsoftware
+    about: Check the source quick start, examples, and scope before opening an issue.
