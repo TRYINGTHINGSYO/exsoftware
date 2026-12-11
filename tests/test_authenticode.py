@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import struct
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from types import SimpleNamespace
+
+import pytest
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
@@ -123,10 +127,10 @@ def _signed_attr(oid: str, value: bytes) -> bytes:
     return _tlv(0x30, _oid(oid) + _tlv(0x31, value))
 
 
-def _authenticode_pkcs7(pe: bytes, key, cert, extra_certs=()) -> bytes:
+def _authenticode_pkcs7(pe: bytes, key, cert, extra_certs=(), *, legacy=False) -> bytes:
     digest = pe_authenticode_digest(pe, "sha256")
     econtent = _spc_indirect(digest)
-    message_digest = hashlib.sha256(econtent).digest()
+    message_digest = hashlib.sha256(econtent[2:] if legacy else econtent).digest()
     attrs = _signed_attr("1.2.840.113549.1.9.3", _oid("1.3.6.1.4.1.311.2.1.4")) + _signed_attr(
         "1.2.840.113549.1.9.4", _tlv(0x04, message_digest)
     )
@@ -143,7 +147,7 @@ def _authenticode_pkcs7(pe: bytes, key, cert, extra_certs=()) -> bytes:
         + _tlv(0x30, _oid("1.2.840.113549.1.1.1") + _null())
         + _tlv(0x04, signature),
     )
-    encap = _tlv(0x30, _oid("1.3.6.1.4.1.311.2.1.4") + _tlv(0xA0, _tlv(0x04, econtent)))
+    encap = _tlv(0x30, _oid("1.3.6.1.4.1.311.2.1.4") + _tlv(0xA0, econtent if legacy else _tlv(0x04, econtent)))
     signed_data = _tlv(
         0x30,
         _int(1)
@@ -155,11 +159,11 @@ def _authenticode_pkcs7(pe: bytes, key, cert, extra_certs=()) -> bytes:
     return _tlv(0x30, _oid("1.2.840.113549.1.7.2") + _tlv(0xA0, signed_data))
 
 
-def _signed_pe() -> tuple[bytes, x509.Certificate]:
+def _signed_pe(*, legacy=False) -> tuple[bytes, x509.Certificate]:
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     cert = _issue_cert(key)
     unsigned = _build_pe32()
-    der = _authenticode_pkcs7(unsigned, key, cert)
+    der = _authenticode_pkcs7(unsigned, key, cert, legacy=legacy)
     return _build_pe32(cert=_win_certificate(der)), cert
 
 
@@ -190,8 +194,9 @@ def test_unsigned_pe_does_not_claim_trust_or_crypto():
     assert "signature.crypto-valid" not in ids
 
 
-def test_valid_embedded_signature_verifies_without_claiming_trust():
-    data, cert = _signed_pe()
+@pytest.mark.parametrize("legacy", [False, True])
+def test_valid_embedded_signature_verifies_without_claiming_trust(legacy):
+    data, cert = _signed_pe(legacy=legacy)
     result = SignatureAnalyzer().analyze(SimpleNamespace(data=data, identity=_identity()))
     verification = result.details["verification"]
     assert verification["digest_valid"] is True
@@ -213,6 +218,8 @@ def test_tampered_payload_fails_digest():
     result = SignatureAnalyzer().analyze(SimpleNamespace(data=mutated, identity=_identity()))
     verification = result.details["verification"]
     assert verification["digest_valid"] is False
+    assert verification["signature_valid"] is True
+    assert verification["trust_verified"] is False
     assert "signature.crypto-invalid" in {item.id for item in result.findings}
 
 
@@ -309,3 +316,129 @@ def test_verify_helper_does_not_set_trust_on_valid_blob():
     assert result["digest_valid"] is True
     assert result["signature_valid"] is True
     assert result["trust_verified"] is False
+
+
+_SECURITY_DIRECTORY = 0x98 + 128
+
+
+@pytest.fixture(scope="module")
+def zero_tail_der():
+    # The CMS fixture contains only a self-signed public test certificate and
+    # signature over the synthetic PE from _build_pe32. No signing key is stored.
+    fixture = Path(__file__).with_name("fixtures") / "authenticode-zero-tail.b64"
+    der = base64.b64decode(fixture.read_bytes())
+    assert der[-1] == 0 and len(der) % 8 == 7
+    return der
+
+
+def _analyze(data):
+    return SignatureAnalyzer().analyze(SimpleNamespace(data=data, identity=_identity()))
+
+
+@pytest.mark.parametrize("length_includes_padding", [True, False])
+def test_valid_signature_with_zero_der_tail(zero_tail_der, length_includes_padding):
+    entry = bytearray(_win_certificate(zero_tail_der))
+    if not length_includes_padding:
+        struct.pack_into("<I", entry, 0, 8 + len(zero_tail_der))
+    data = _build_pe32(cert=entry)
+    for verification in (
+        verify_authenticode(data, zero_tail_der),
+        verify_authenticode(data, bytes(entry[8:])),
+        _analyze(data).details["verification"],
+    ):
+        assert verification["digest_valid"] is True
+        assert verification["signature_valid"] is True
+        assert verification["trust_verified"] is False
+        assert verification["errors"] == []
+
+
+def test_invalid_cms_signature_preserves_the_image_digest(zero_tail_der):
+    changed = zero_tail_der[:-1] + b"\x01"
+    result = _analyze(_build_pe32(cert=_win_certificate(changed)))
+    verification = result.details["verification"]
+    assert verification["digest_valid"] is True
+    assert verification["signature_valid"] is False
+    assert verification["trust_verified"] is False
+    assert "signature.crypto-invalid" in {finding.id for finding in result.findings}
+
+
+@pytest.mark.parametrize("change,error", [
+    ("missing offset", "certificate table bounds"),
+    ("missing size", "certificate table bounds"),
+    ("unaligned offset", "misaligned PE certificate table"),
+    ("section overlap", "certificate table bounds"),
+    ("truncated table", "truncated PE certificate table"),
+    ("short entry", "invalid WIN_CERTIFICATE length"),
+    ("entry overrun", "WIN_CERTIFICATE exceeds"),
+    ("missing next header", "invalid WIN_CERTIFICATE length"),
+    ("outer padding", "nonzero WIN_CERTIFICATE alignment padding"),
+    ("inner padding", "invalid PKCS#7 alignment padding"),
+])
+def test_malformed_certificate_table_is_reported(zero_tail_der, change, error):
+    image = bytearray(_build_pe32(cert=_win_certificate(zero_tail_der)))
+    offset, size = struct.unpack_from("<II", image, _SECURITY_DIRECTORY)
+    if change == "missing offset":
+        struct.pack_into("<I", image, _SECURITY_DIRECTORY, 0)
+    elif change == "missing size":
+        struct.pack_into("<I", image, _SECURITY_DIRECTORY + 4, 0)
+    elif change == "unaligned offset":
+        struct.pack_into("<I", image, _SECURITY_DIRECTORY, offset + 1)
+        image.append(0)
+    elif change == "section overlap":
+        struct.pack_into("<I", image, _SECURITY_DIRECTORY, offset - 8)
+    elif change == "truncated table":
+        image.pop()
+    elif change == "short entry":
+        struct.pack_into("<I", image, offset, 7)
+    elif change == "entry overrun":
+        struct.pack_into("<I", image, offset, size + 1)
+    elif change == "missing next header":
+        struct.pack_into("<I", image, _SECURITY_DIRECTORY + 4, size + 8)
+        image.extend(b"\x00" * 8)
+    else:
+        if change == "outer padding":
+            struct.pack_into("<I", image, offset, 8 + len(zero_tail_der))
+        image[-1] = 1
+    result = _analyze(image)
+    assert result.status == "completed"
+    assert result.details["present"] is True
+    assert error in (result.details.get("error") or result.details["parse_error"])
+    verification = result.details["verification"]
+    assert verification["digest_valid"] is None
+    assert verification["signature_valid"] is None
+    assert verification["trust_verified"] is False
+    assert "signature.crypto-valid" not in {finding.id for finding in result.findings}
+
+
+@pytest.mark.parametrize("der,error", [
+    (b"\x30", "truncated length"),
+    (b"\x30\x80\x00\x00", "reserved or oversized length"),
+    (b"\x30\x81\x01\x00", "nonminimal DER length"),
+    (b"\x30\x82\x00\x80" + b"\x00" * 128, "nonminimal DER length"),
+    (b"\x30\x82\x01", "reserved or oversized length"),
+    (b"\x30\x82\x01\x00\x00", "out of bounds"),
+    (b"\x30\x03\x06\x81\x00", "nonminimal DER length"),
+])
+def test_malformed_der_is_rejected(der, error):
+    result = verify_authenticode(_build_pe32(), der)
+    assert error in result["errors"][0]
+    assert result["digest_valid"] is None
+    assert result["signature_valid"] is None
+    assert result["trust_verified"] is False
+
+
+def test_certificate_table_walk_skips_unsupported_entry(zero_tail_der):
+    legacy_entry = struct.pack("<IHH", 9, 0x0200, 1) + b"\x01" + b"\x00" * 7
+    data = _build_pe32(cert=legacy_entry + _win_certificate(zero_tail_der))
+    verification = _analyze(data).details["verification"]
+    assert verification["digest_valid"] is True
+    assert verification["signature_valid"] is True
+    assert verification["trust_verified"] is False
+
+
+def test_bytes_after_certificate_table_are_hashed(zero_tail_der):
+    data = _build_pe32(cert=_win_certificate(zero_tail_der)) + b"trailing file data"
+    verification = _analyze(data).details["verification"]
+    assert verification["digest_valid"] is False
+    assert verification["signature_valid"] is True
+    assert verification["trust_verified"] is False

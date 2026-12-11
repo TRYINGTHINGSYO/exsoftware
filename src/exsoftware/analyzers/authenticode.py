@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import struct
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, NamedTuple
 
 try:
     from datetime import UTC
@@ -37,28 +37,59 @@ _HASH_LEN = {"sha1": 20, "sha256": 32, "sha384": 48, "sha512": 64}
 _DER_CAP = 2_000_000
 
 
-def _trim_der(der: bytes) -> bytes:
-    if not der:
-        return der
-    trimmed = der.rstrip(b"\x00")
-    if not trimmed or trimmed[0] != 0x30:
-        return trimmed
-    try:
-        if trimmed[1] < 0x80:
-            total = 2 + trimmed[1]
-        elif trimmed[1] == 0x81 and len(trimmed) >= 3:
-            total = 3 + trimmed[2]
-        elif trimmed[1] == 0x82 and len(trimmed) >= 4:
-            total = 4 + int.from_bytes(trimmed[2:4], "big")
-        elif trimmed[1] == 0x83 and len(trimmed) >= 5:
-            total = 5 + int.from_bytes(trimmed[2:5], "big")
-        else:
-            return trimmed
-        if 4 <= total <= len(trimmed):
-            return trimmed[:total]
-    except IndexError:
-        return trimmed
-    return trimmed
+WIN_CERT_TYPE_PKCS_SIGNED_DATA = 0x0002
+
+
+class _PERanges(NamedTuple):
+    checksum: int
+    security_entry: int | None
+    header_end: int
+    sections: list[tuple[int, int]]
+    certificate_offset: int
+    certificate_size: int
+
+
+def certificate_der(data: bytes) -> bytes:
+    tag, _, _, end = _read_tlv(data, 0)
+    if tag != 0x30:
+        raise ValueError("PKCS#7 is not a SEQUENCE")
+    padding = len(data) - end
+    if padding and (padding != (-end % 8) or any(data[end:])):
+        raise ValueError("invalid PKCS#7 alignment padding")
+    return bytes(data[:end])
+
+
+def _certificate_entries(data: bytes, offset: int, size: int):
+    pos = offset
+    end = offset + size
+    while pos < end:
+        if end - pos < 8:
+            raise ValueError("truncated WIN_CERTIFICATE header")
+        length, revision, kind = struct.unpack_from("<IHH", data, pos)
+        if length <= 8:
+            raise ValueError("invalid WIN_CERTIFICATE length")
+        entry_end = pos + length
+        next_pos = (entry_end + 7) & ~7
+        if next_pos > end:
+            raise ValueError("WIN_CERTIFICATE exceeds the certificate table")
+        if any(data[entry_end:next_pos]):
+            raise ValueError("nonzero WIN_CERTIFICATE alignment padding")
+        if kind == WIN_CERT_TYPE_PKCS_SIGNED_DATA and revision not in {0x0100, 0x0200}:
+            raise ValueError("unsupported Authenticode WIN_CERTIFICATE revision")
+        yield pos, length, revision, kind
+        pos = next_pos
+
+
+def pe_certificate_entry(data: bytes) -> tuple[int, int, tuple[int, int, int, int] | None]:
+    layout = _pe_ranges(data)
+    offset, size = layout.certificate_offset, layout.certificate_size
+    first = selected = None
+    for entry in _certificate_entries(data, offset, size):
+        if first is None:
+            first = entry
+        if selected is None and entry[3] == WIN_CERT_TYPE_PKCS_SIGNED_DATA:
+            selected = entry
+    return offset, size, selected or first
 
 
 def verify_authenticode(pe_bytes: bytes, der: bytes) -> dict[str, Any]:
@@ -91,29 +122,27 @@ def verify_authenticode(pe_bytes: bytes, der: bytes) -> dict[str, Any]:
 
     result["timestamp_present"] = bool(signed.get("timestamp_present"))
     result["signing_time"] = signed.get("signing_time")
-    algorithm = signed.get("digest_algorithm") or "sha256"
+    algorithm = signed.get("digest_algorithm")
     result["digest_algorithm"] = algorithm
     embedded = signed.get("content_digest")
     if embedded:
         result["digest_embedded"] = embedded.hex()
-    try:
-        computed = pe_authenticode_digest(pe_bytes, algorithm)
-        result["digest_computed"] = computed.hex()
-        if embedded:
+    if embedded is not None and algorithm is not None:
+        try:
+            computed = pe_authenticode_digest(pe_bytes, algorithm)
+            result["digest_computed"] = computed.hex()
             result["digest_valid"] = computed == embedded
-    except Exception as exc:
-        result["errors"].append(f"digest:{exc.__class__.__name__}: {exc}")
+        except ValueError as exc:
+            result["errors"].append(f"digest:{exc.__class__.__name__}: {exc}")
 
     certs = signed.get("certificates") or []
     signer = signed.get("signer_cert")
-    if signer is None and certs:
-        signer = certs[0]
     if signer is not None:
         result["signing_certificate"] = _cert_dict(signer, role="leaf")
         chain, complete = _embedded_chain(certs, signer)
         result["chain"] = [_cert_dict(item, role=role) for item, role in chain]
         result["chain_complete"] = complete
-        result["chain_signatures_valid"] = _chain_signatures_valid([item for item, _role in chain])
+        result["chain_signatures_valid"] = _chain_signatures_valid([item for item, role in chain if role != "bag"])
         try:
             result["signature_valid"] = _verify_signer(signer, signed)
         except Exception as exc:
@@ -121,91 +150,112 @@ def verify_authenticode(pe_bytes: bytes, der: bytes) -> dict[str, Any]:
             result["errors"].append(f"signature:{exc.__class__.__name__}: {exc}")
     elif certs:
         result["chain"] = [_cert_dict(item, role="bag") for item in certs]
+        result["errors"].append("CMS signer certificate is absent from the embedded bag")
     return result
 
 
-def pe_authenticode_digest(data: bytes, algorithm: str = "sha256") -> bytes:
-    """Authenticode image digest: skip the PE checksum and certificate table."""
-    if len(data) < 64:
-        raise ValueError("truncated PE")
-    e_lfanew = struct.unpack_from("<I", data, 0x3C)[0]
-    if e_lfanew + 24 > len(data) or data[e_lfanew : e_lfanew + 4] != b"PE\x00\x00":
-        raise ValueError("invalid PE signature")
-    coff = e_lfanew + 4
-    nsections = struct.unpack_from("<H", data, coff + 2)[0]
-    opt_size = struct.unpack_from("<H", data, coff + 16)[0]
-    opt = coff + 20
-    if opt + 64 + 4 > len(data):
+def _pe_ranges(data: bytes) -> _PERanges:
+    if len(data) < 64 or data[:2] != b"MZ":
+        raise ValueError("missing or truncated DOS header")
+    pe = struct.unpack_from("<I", data, 0x3C)[0]
+    if pe < 64 or pe + 24 > len(data) or data[pe : pe + 4] != b"PE\x00\x00":
+        raise ValueError("invalid PE header")
+    section_count = struct.unpack_from("<H", data, pe + 6)[0]
+    optional_size = struct.unpack_from("<H", data, pe + 20)[0]
+    optional = pe + 24
+    section_table = optional + optional_size
+    if optional_size < 2 or section_table > len(data):
         raise ValueError("truncated optional header")
-    magic = struct.unpack_from("<H", data, opt)[0]
-    checksum_off = opt + 64
-    if magic == 0x10B:
-        dd_off = opt + 96
-    elif magic == 0x20B:
-        dd_off = opt + 112
-    else:
-        raise ValueError(f"unsupported optional magic {magic:#x}")
-    cert_dir_off = dd_off + 4 * 8
-    if cert_dir_off + 8 > len(data):
-        raise ValueError("truncated data directories")
-    cert_off, cert_size = struct.unpack_from("<II", data, cert_dir_off)
-    size_of_headers = struct.unpack_from("<I", data, opt + 60)[0]
-    hasher = hashlib.new(algorithm)
-    hasher.update(data[:checksum_off])
-    hasher.update(data[checksum_off + 4 : cert_dir_off])
-    header_end = min(size_of_headers, len(data))
-    if header_end > cert_dir_off + 8:
-        hasher.update(data[cert_dir_off + 8 : header_end])
+    magic = struct.unpack_from("<H", data, optional)[0]
+    directory_start = {0x10B: 96, 0x20B: 112}.get(magic)
+    if directory_start is None:
+        raise ValueError("unsupported PE optional header")
+    directories = optional + directory_start
+    if directories > section_table:
+        raise ValueError("truncated PE data directory count")
+    directory_count = struct.unpack_from("<I", data, directories - 4)[0]
+    if directory_count > (section_table - directories) // 8:
+        raise ValueError("PE data directories exceed the optional header")
+    header_end = struct.unpack_from("<I", data, optional + 60)[0]
+    section_table_end = section_table + 40 * section_count
+    if not section_table_end <= header_end <= len(data):
+        raise ValueError("PE section table exceeds the headers")
 
     sections = []
-    sect = opt + opt_size
-    for _ in range(min(int(nsections), 96)):
-        if sect + 40 > len(data):
-            break
-        raw_size = struct.unpack_from("<I", data, sect + 16)[0]
-        raw_ptr = struct.unpack_from("<I", data, sect + 20)[0]
-        if raw_size and raw_ptr:
-            sections.append((raw_ptr, raw_size))
-        sect += 40
+    for section in range(section_table, section_table_end, 40):
+        size, offset = struct.unpack_from("<II", data, section + 16)
+        if size:
+            sections.append((offset, offset + size))
     sections.sort()
-    hashed_end = header_end
-    for raw_ptr, raw_size in sections:
-        start = raw_ptr
-        end = min(raw_ptr + raw_size, len(data))
-        if start >= end:
-            continue
+    last_end = header_end
+    for start, end in sections:
+        if start < last_end or end > len(data):
+            raise ValueError("PE section data overlaps or exceeds file bounds")
+        last_end = end
+
+    security_entry = None
+    certificate_offset = certificate_size = 0
+    if directory_count >= 5:
+        security_entry = directories + 32
+        certificate_offset, certificate_size = struct.unpack_from("<II", data, security_entry)
+        if certificate_offset or certificate_size:
+            if certificate_offset < last_end or certificate_size < 8:
+                raise ValueError("invalid PE certificate table bounds")
+            if certificate_offset + certificate_size > len(data):
+                raise ValueError("truncated PE certificate table")
+            if (certificate_offset | certificate_size) & 7:
+                raise ValueError("misaligned PE certificate table")
+
+    return _PERanges(optional + 64, security_entry, header_end, sections, certificate_offset, certificate_size)
+
+
+def pe_authenticode_digest(data: bytes, algorithm: str = "sha256") -> bytes:
+    """Authenticode image digest with the checksum and certificate table excluded."""
+    checksum, security, header_end, sections, certificate_offset, certificate_size = _pe_ranges(data)
+    hasher = hashlib.new(algorithm)
+    hasher.update(data[:checksum])
+    if security is None:
+        hasher.update(data[checksum + 4 : header_end])
+    else:
+        hasher.update(data[checksum + 4 : security])
+        hasher.update(data[security + 8 : header_end])
+
+    overlay_start = header_end
+    for start, end in sections:
         hasher.update(data[start:end])
-        hashed_end = max(hashed_end, end)
-    extra_end = len(data)
-    if cert_off and cert_size and cert_off <= len(data):
-        extra_end = min(extra_end, cert_off)
-    if extra_end > hashed_end:
-        hasher.update(data[hashed_end:extra_end])
+        overlay_start = end
+    if certificate_size:
+        hasher.update(data[overlay_start:certificate_offset])
+        hasher.update(data[certificate_offset + certificate_size :])
+    else:
+        hasher.update(data[overlay_start:])
     return hasher.digest()
 
 
 def _parse_signed_data(der: bytes) -> dict[str, Any]:
-    from cryptography import x509
-
-    blob = _trim_der(der[:_DER_CAP])
+    blob = certificate_der(der)
     root = _read_tlv(blob, 0)
-    if root[0] != 0x30:
-        raise ValueError("PKCS#7 is not a SEQUENCE")
     seq = root[2]
     first = _read_tlv(seq, 0)
     if first[0] == 0x06 and _oid(first[2]) == OID_SIGNED_DATA:
         inner = _read_tlv(seq, first[3])
-        if inner[0] != 0xA0:
-            raise ValueError("missing SignedData content")
+        if inner[0] != 0xA0 or inner[3] != len(seq):
+            raise ValueError("invalid SignedData content wrapper")
         signed_seq = _read_tlv(inner[2], 0)
+        if signed_seq[0] != 0x30 or signed_seq[3] != len(inner[2]):
+            raise ValueError("invalid SignedData sequence")
         body = signed_seq[2]
+    elif first[0] == 0x02:
+        body = seq  # Bare SignedData.
     else:
-        body = seq
+        raise ValueError("PKCS#7 content is not SignedData")
 
     pos = 0
-    _version, pos = _next(body, pos)  # version
-    _digests, pos = _next(body, pos)  # digestAlgorithms
+    version, pos = _next(body, pos)
+    digests, pos = _next(body, pos)
     encap, pos = _next(body, pos)
+    if (version[0], digests[0], encap[0]) != (0x02, 0x31, 0x30):
+        raise ValueError("invalid SignedData fields")
     certificates = []
     timestamp_present = False
     if pos < len(body):
@@ -213,39 +263,37 @@ def _parse_signed_data(der: bytes) -> dict[str, Any]:
         if tag == 0xA0:
             certificates = _load_certs(value)
             pos = nxt
-        elif tag == 0xA1:
-            pos = nxt
     if pos < len(body):
         tag, _ln, value, nxt = _read_tlv(body, pos)
         if tag == 0xA1:
             pos = nxt
-    signers_tlv = _read_tlv(body, pos) if pos < len(body) else None
-    content_type, econtent = _parse_encap(encap[2] if encap[0] == 0x30 else encap[2])
-    content_digest, digest_algorithm = _spc_digest(econtent) if econtent else (None, None)
+    signers_tlv = _read_tlv(body, pos)
+    if signers_tlv[0] != 0x31 or signers_tlv[3] != len(body):
+        raise ValueError("invalid SignedData signer set")
+    content_type, econtent, signed_content = _parse_encap(encap[2])
+    content_digest, digest_algorithm = (None, None)
+    if content_type == OID_SPC_INDIRECT_DATA and econtent is not None:
+        content_digest, digest_algorithm = _spc_digest(econtent)
 
     signer_info = None
-    if signers_tlv and signers_tlv[0] == 0x31 and signers_tlv[2]:
-        first_signer, _end = _next(signers_tlv[2], 0)
-        signer_body = first_signer[2] if first_signer[0] == 0x30 else signers_tlv[2]
-        signer_info = _parse_signer_info(signer_body)
-        timestamp_present = bool(signer_info.get("timestamp_present"))
-        if not digest_algorithm:
-            digest_algorithm = signer_info.get("digest_algorithm")
+    pos = 0
+    while pos < len(signers_tlv[2]):
+        signer, pos = _next(signers_tlv[2], pos)
+        if signer[0] != 0x30:
+            raise ValueError("invalid CMS SignerInfo sequence")
+        if signer_info is None:
+            signer_info = _parse_signer_info(signer[2])
+            timestamp_present = signer_info["timestamp_present"]
 
     signer_cert = None
     if signer_info and certificates:
         signer_cert = _match_signer(certificates, signer_info)
 
-    if digest_algorithm is None:
-        digest_algorithm = "sha256"
-    if content_digest is None and econtent and digest_algorithm:
-        content_digest = hashlib.new(digest_algorithm, econtent).digest()
-
-    # Authenticode: the PE digest lives in SpcIndirectDataContent, not the hash of eContent.
-    # messageDigest in signed attrs is hash(eContent).
+    # The PE digest comes from SpcIndirectDataContent. CMS messageDigest
+    # authenticates the encapsulated content and cannot replace the PE digest.
     return {
         "content_type": content_type,
-        "econtent": econtent,
+        "signed_content": signed_content,
         "content_digest": content_digest,
         "digest_algorithm": digest_algorithm,
         "certificates": certificates,
@@ -259,71 +307,80 @@ def _parse_signed_data(der: bytes) -> dict[str, Any]:
 def _parse_encap(data: bytes) -> tuple[str | None, bytes | None]:
     pos = 0
     oid_t, pos = _next(data, pos)
-    content_type = _oid(oid_t[2]) if oid_t[0] == 0x06 else None
-    econtent = None
-    if pos < len(data):
-        tagged, _pos = _next(data, pos)
-        payload = tagged[2]
-        if payload and payload[0] == 0x04:
-            econtent = _read_tlv(payload, 0)[2]
-        else:
-            econtent = payload
-    return content_type, econtent
+    if oid_t[0] != 0x06:
+        raise ValueError("missing encapsulated content type")
+    content_type = _oid(oid_t[2])
+    if pos == len(data):
+        return content_type, None, None
+
+    tagged, pos = _next(data, pos)
+    if tagged[0] != 0xA0 or pos != len(data):
+        raise ValueError("invalid encapsulated content wrapper")
+    payload = tagged[2]
+    value = _read_tlv(payload, 0)
+    if value[3] != len(payload) or value[0] not in {0x04, 0x30}:
+        raise ValueError("invalid encapsulated content")
+    # CMS wraps its content in an OCTET STRING. Legacy PKCS#7 embeds the
+    # structure directly, and its digest covers only that structure's value.
+    return content_type, value[2] if value[0] == 0x04 else payload, value[2]
 
 
-def _spc_digest(econtent: bytes | None) -> tuple[bytes | None, str | None]:
-    if not econtent:
+def _spc_digest(econtent: bytes) -> tuple[bytes | None, str | None]:
+    seq = _read_tlv(econtent, 0)
+    if seq[0] != 0x30 or seq[3] != len(econtent):
+        raise ValueError("invalid SpcIndirectDataContent")
+    body = seq[2]
+    attr, pos = _next(body, 0)
+    digest_info, pos = _next(body, pos)
+    if attr[0] != 0x30 or digest_info[0] != 0x30 or pos != len(body):
+        raise ValueError("invalid Authenticode digest information")
+    fields = digest_info[2]
+    alg, pos = _next(fields, 0)
+    digest, pos = _next(fields, pos)
+    if digest[0] != 0x04 or pos != len(fields):
+        raise ValueError("invalid embedded PE digest")
+    algorithm = _alg_name(alg)
+    if algorithm not in _HASH_LEN:
         return None, None
-    try:
-        seq = _read_tlv(econtent, 0)
-        body = seq[2] if seq[0] == 0x30 else econtent
-        pos = 0
-        _attr, pos = _next(body, pos)
-        digest_info, _pos = _next(body, pos)
-        if digest_info[0] != 0x30:
-            return None, None
-        alg, pos2 = _next(digest_info[2], 0)
-        digest_t, _p = _next(digest_info[2], pos2)
-        algorithm = None
-        if alg[0] == 0x30:
-            oid_t, _p = _next(alg[2], 0)
-            if oid_t[0] == 0x06:
-                algorithm = _HASH_OIDS.get(_oid(oid_t[2]))
-        digest = digest_t[2] if digest_t[0] == 0x04 else None
-        return digest, algorithm
-    except Exception:
-        return None, None
+    if len(digest[2]) != _HASH_LEN[algorithm]:
+        raise ValueError("incorrect embedded PE digest length")
+    return digest[2], algorithm
 
 
 def _parse_signer_info(data: bytes) -> dict[str, Any]:
     pos = 0
-    _ver, pos = _next(data, pos)
+    version, pos = _next(data, pos)
     sid, pos = _next(data, pos)
     digest_alg, pos = _next(data, pos)
     signed_attrs = None
     signed_attrs_raw = None
     if pos < len(data) and data[pos] == 0xA0:
-        tag, length, value, nxt = _read_tlv(data, pos)
-        signed_attrs = value
+        _, _, signed_attrs, nxt = _read_tlv(data, pos)
         # IMPLICIT [0] → SET OF for verification.
-        signed_attrs_raw = bytes((0x31, *data[pos + 1 : nxt]))
+        signed_attrs_raw = b"\x31" + data[pos + 1 : nxt]
         pos = nxt
     sig_alg, pos = _next(data, pos)
     signature_t, pos = _next(data, pos)
+    if version[0] != 0x02 or sid[0] not in {0x30, 0x80} or signature_t[0] != 0x04 or not signature_t[2]:
+        raise ValueError("invalid CMS signer fields")
     unsigned = b""
-    if pos < len(data) and data[pos] == 0xA1:
-        unsigned = _read_tlv(data, pos)[2]
+    if pos < len(data):
+        attrs_t, pos = _next(data, pos)
+        if attrs_t[0] != 0xA1 or pos != len(data):
+            raise ValueError("invalid CMS unsigned attributes")
+        unsigned = attrs_t[2]
     attrs = _attr_map(signed_attrs) if signed_attrs is not None else {}
     return {
         "sid": sid,
         "digest_algorithm": _alg_name(digest_alg),
         "signature_algorithm": _alg_name(sig_alg),
-        "signature": signature_t[2] if signature_t[0] == 0x04 else b"",
+        "signature": signature_t[2],
         "signed_attrs": attrs,
         "signed_attrs_raw": signed_attrs_raw,
         "signing_time": _parse_time(attrs.get(OID_SIGNING_TIME)),
         "timestamp_present": _has_timestamp(unsigned),
         "message_digest": attrs.get(OID_MESSAGE_DIGEST),
+        "content_type": attrs.get(OID_CONTENT_TYPE),
     }
 
 
@@ -333,23 +390,18 @@ def _attr_map(data: bytes) -> dict[str, bytes]:
     while pos < len(data):
         attr, pos = _next(data, pos)
         if attr[0] != 0x30:
-            continue
+            raise ValueError("invalid CMS signed attribute")
         oid_t, inner = _next(attr[2], 0)
-        if oid_t[0] != 0x06:
-            continue
+        valueset, end = _next(attr[2], inner)
+        if oid_t[0] != 0x06 or valueset[0] != 0x31 or end != len(attr[2]):
+            raise ValueError("invalid CMS signed attribute fields")
         oid = _oid(oid_t[2])
-        valueset, _p = _next(attr[2], inner)
         payload = valueset[2]
-        if payload:
-            first = _read_tlv(payload, 0)
-            if oid == OID_MESSAGE_DIGEST and first[0] == 0x04:
-                out[oid] = first[2]
-            elif oid == OID_SIGNING_TIME:
-                out[oid] = first[2]
-            else:
-                out[oid] = first[2]
-        else:
-            out[oid] = b""
+        first = _read_tlv(payload, 0)
+        expected_tag = {OID_MESSAGE_DIGEST: 0x04, OID_CONTENT_TYPE: 0x06}.get(oid)
+        if expected_tag is not None and (first[0] != expected_tag or first[3] != len(payload) or oid in out):
+            raise ValueError("invalid CMS content type or message digest attribute")
+        out[oid] = first[2]
     return out
 
 
@@ -381,13 +433,13 @@ def _oid_der(oid: str) -> bytes:
 
 
 def _alg_name(tlv: tuple[int, int, bytes, int]) -> str | None:
-    data = tlv[2] if tlv[0] == 0x30 else tlv[2]
-    if not data:
-        return None
-    first = _read_tlv(data, 0)
-    if first[0] == 0x06:
-        return _HASH_OIDS.get(_oid(first[2])) or _oid(first[2])
-    return None
+    if tlv[0] != 0x30:
+        raise ValueError("invalid AlgorithmIdentifier")
+    first = _read_tlv(tlv[2], 0)
+    if first[0] != 0x06:
+        raise ValueError("missing algorithm identifier")
+    oid = _oid(first[2])
+    return _HASH_OIDS.get(oid, oid)
 
 
 def _load_certs(data: bytes) -> list[Any]:
@@ -407,30 +459,28 @@ def _load_certs(data: bytes) -> list[Any]:
 
 
 def _match_signer(certs: list[Any], signer_info: dict[str, Any]) -> Any | None:
-    sid = signer_info.get("sid")
-    if not sid:
-        return certs[0]
-    tag, _ln, value, _n = sid if len(sid) == 4 else (sid[0], 0, sid[2], 0)
+    tag, _, value, _ = signer_info["sid"]
     if tag == 0x30:
-        _issuer_t, pos = _next(value, 0)
-        serial_t, _p = _next(value, pos)
-        serial = int.from_bytes(serial_t[2], "big") if serial_t[0] == 0x02 else None
-        if serial is not None:
-            for cert in certs:
-                if cert.serial_number == serial:
-                    return cert
-    if tag in {0x80, 0xA0}:
-        ski = value
-        from cryptography.x509.oid import ExtensionOID
+        issuer, pos = _next(value, 0)
+        serial, end = _next(value, pos)
+        if issuer[0] != 0x30 or serial[0] != 0x02 or not serial[2] or end != len(value):
+            raise ValueError("invalid CMS issuer and serial number")
+        serial_number = int.from_bytes(serial[2], "big", signed=True)
+        return next(
+            (cert for cert in certs if cert.serial_number == serial_number and cert.issuer.public_bytes() == value[:pos]),
+            None,
+        )
 
-        for cert in certs:
-            try:
-                ext = cert.extensions.get_extension_for_oid(ExtensionOID.SUBJECT_KEY_IDENTIFIER)
-                if ext.value.digest == ski:
-                    return cert
-            except Exception:
-                continue
-    return certs[0] if certs else None
+    from cryptography.x509.oid import ExtensionOID
+
+    for cert in certs:
+        try:
+            ext = cert.extensions.get_extension_for_oid(ExtensionOID.SUBJECT_KEY_IDENTIFIER)
+        except Exception:
+            continue
+        if ext.value.digest == value:
+            return cert
+    return None
 
 
 def _verify_signer(cert: Any, signed: dict[str, Any]) -> bool:
@@ -441,29 +491,39 @@ def _verify_signer(cert: Any, signed: dict[str, Any]) -> bool:
     signature = info.get("signature") or b""
     if not signature:
         return False
-    algorithm = info.get("digest_algorithm") or signed.get("digest_algorithm") or "sha256"
+    algorithm = info.get("digest_algorithm")
+    econtent = signed.get("signed_content")
+    if algorithm not in _HASH_LEN or econtent is None:
+        return False
     hash_impl = _hash_for(algorithm)
-    econtent = signed.get("econtent") or b""
-    message_digest = info.get("message_digest")
-    if message_digest is not None:
-        if hashlib.new(algorithm, econtent).digest() != message_digest:
-            return False
-        to_verify = info.get("signed_attrs_raw")
-        if not to_verify:
-            return False
-    else:
+    to_verify = info.get("signed_attrs_raw")
+    if to_verify is None:
         to_verify = econtent
+    else:
+        if _oid(info.get("content_type") or b"") != signed.get("content_type"):
+            return False
+        if hashlib.new(algorithm, econtent).digest() != info.get("message_digest"):
+            return False
     pub = cert.public_key()
     if isinstance(pub, rsa.RSAPublicKey):
+        signature_algorithm = info["signature_algorithm"]
+        rsa_hash = {
+            "1.2.840.113549.1.1.5": "sha1",
+            "1.2.840.113549.1.1.11": "sha256",
+            "1.2.840.113549.1.1.12": "sha384",
+            "1.2.840.113549.1.1.13": "sha512",
+        }.get(signature_algorithm)
+        if signature_algorithm == OID_RSA_ENCRYPTION or rsa_hash == algorithm:
+            scheme = padding.PKCS1v15()
+        elif signature_algorithm == "1.2.840.113549.1.1.10":
+            scheme = padding.PSS(mgf=padding.MGF1(hash_impl), salt_length=padding.PSS.MAX_LENGTH)
+        else:
+            return False
         try:
-            pub.verify(signature, to_verify, padding.PKCS1v15(), hash_impl)
+            pub.verify(signature, to_verify, scheme, hash_impl)
             return True
         except Exception:
-            try:
-                pub.verify(signature, to_verify, padding.PSS(mgf=padding.MGF1(hash_impl), salt_length=padding.PSS.MAX_LENGTH), hash_impl)
-                return True
-            except Exception:
-                return False
+            return False
     if isinstance(pub, ec.EllipticCurvePublicKey):
         try:
             pub.verify(signature, to_verify, ec.ECDSA(hash_impl))
@@ -494,7 +554,7 @@ def _hash_for(name: str):
         "sha384": hashes.SHA384(),
         "sha512": hashes.SHA512(),
     }
-    return mapping.get(name, hashes.SHA256())
+    return mapping[name]
 
 
 def _embedded_chain(certs: list[Any], leaf: Any) -> tuple[list[tuple[Any, str]], bool]:
@@ -584,6 +644,8 @@ def _read_tlv(data: bytes, offset: int) -> tuple[int, int, bytes, int]:
     if offset >= len(data):
         raise ValueError("DER truncated")
     tag = data[offset]
+    if tag == 0 or tag & 0x1F == 0x1F:
+        raise ValueError("invalid or unsupported DER tag")
     offset += 1
     if offset >= len(data):
         raise ValueError("DER truncated length")
@@ -596,8 +658,10 @@ def _read_tlv(data: bytes, offset: int) -> tuple[int, int, bytes, int]:
         if count == 0 or count > 4 or offset + count > len(data):
             raise ValueError("DER reserved or oversized length")
         length = int.from_bytes(data[offset : offset + count], "big")
+        if data[offset] == 0 or length < 0x80:
+            raise ValueError("nonminimal DER length")
         offset += count
-    if length < 0 or offset + length > len(data) or offset + length > _DER_CAP:
+    if offset + length > len(data) or offset + length > _DER_CAP:
         raise ValueError("DER value out of bounds")
     value = data[offset : offset + length]
     return tag, length, value, offset + length

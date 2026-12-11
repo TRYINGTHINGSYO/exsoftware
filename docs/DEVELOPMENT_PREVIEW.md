@@ -2,7 +2,21 @@
 
 ExSoftware inspects a file and compares software versions on your machine without executing submitted software. The redesigned workspace combines an inspection summary, an archive explorer, a dependency map, and side-by-side comparison. Evidence, inferences, coverage, and parser control states appear separately. [Northstar walkthrough](../examples/WALKTHROUGH.md) · [Workspace gallery](WORKSPACE.md).
 
-## Validation
+## Authenticode regression coverage
+
+The certificate parser reads the encoded DER length before removing PE alignment padding.
+The source tests include a fixed CMS fixture with a real zero byte at the end of its
+cryptographic signature. They check padding counted inside and outside the certificate
+entry length, malformed or truncated inputs, a changed CMS signature, and a changed PE
+payload. Legacy PKCS#7 and CMS encapsulation are both covered. The certificate table is
+walked and bounded before the first supported Authenticode entry is inspected.
+
+The report tracks the PE image digest and the cryptographic CMS signature independently.
+Windows root trust, catalog signing, and revocation are outside the preview's coverage.
+The source and Windows portable Actions workflows validate the exact candidate commit.
+The validation figures below record the earlier redesign checkpoint.
+
+## Redesign checkpoint validation
 
 - Windows 11 with Python 3.14.4. **363 passed, 18 skipped, zero failures** in **205.50 seconds**.
 - Ubuntu 24.04 under WSL2 with Python 3.12.3. **369 passed, 12 skipped, zero failures** in **44.95 seconds**.
