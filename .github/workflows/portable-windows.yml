@@ -1,0 +1,49 @@
+name: Verify Windows portable build
+
+on:
+  push:
+    branches: [main, 'publication/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.14.4'
+      - name: Build twice and compare ZIP digests
+        shell: pwsh
+        run: |
+          $env:PYTHONUTF8 = '1'
+          python packaging/build.py --output dist/a
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python packaging/build.py --output dist/b
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $first = (Get-FileHash -Algorithm SHA256 dist/a/ExSoftware-win-x64.zip).Hash.ToLowerInvariant()
+          $second = (Get-FileHash -Algorithm SHA256 dist/b/ExSoftware-win-x64.zip).Hash.ToLowerInvariant()
+          if ($first -ne $second) { throw 'Portable archives differ' }
+          "Matching SHA-256: $first" >> $env:GITHUB_STEP_SUMMARY
+      - name: Run portable integration and live denial probes
+        shell: pwsh
+        run: |
+          Expand-Archive dist/a/ExSoftware-win-x64.zip dist/verify
+          $notices = @{
+            'LICENSE' = 'LICENSE'
+            'NOTICE' = 'NOTICE'
+            'packaging/licenses/pyelftools-0.33-construct.LICENSE' = 'licenses/pyelftools-0.33-construct.LICENSE'
+          }
+          foreach ($source in $notices.Keys) {
+            $expected = (Get-Content -LiteralPath $source -Raw).Replace("`r`n", "`n")
+            $actual = Get-Content -LiteralPath (Join-Path dist/verify/ExSoftware $notices[$source]) -Raw
+            if ($expected -cne $actual) { throw "Portable notice differs: $source" }
+          }
+          & dist/verify/ExSoftware/runtime/python.exe -I packaging/smoke.py
+          exit $LASTEXITCODE

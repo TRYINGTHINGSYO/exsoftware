@@ -1,0 +1,381 @@
+{
+  "schema": "exsoftware.comparison",
+  "version": 1,
+  "notice": "Only recorded values are compared. Missing values may reflect parser failures, sampling or limits. Inferences do not establish behavior or safety.",
+  "before": {
+    "name": "before.py",
+    "type": "python",
+    "size": 50,
+    "hashes": {
+      "md5": "0afe6f5222558a0880681e443dbbd46b",
+      "sha1": "85c790739d655a444eebf5094261305000fb1838",
+      "sha256": "412d6adf6b5484d8b44c94f51850d7309bb112f2a45fa2b182256d43f644930b",
+      "sha512": "4696750740a764d7db87c74f8103653ba79401d5ee522a033783ada69d447252fcf0ad0222eae365e085cbeb811dba82ae7feaa0115cf02a37b523b2f519d34f"
+    },
+    "truncated": false,
+    "isolation": {
+      "mechanism": "appcontainer",
+      "capabilities": {
+        "process_boundary": "enforced",
+        "process_tree_limit": "enforced",
+        "filesystem_restriction": "enforced",
+        "network_restriction": "degraded",
+        "memory_limit": "enforced",
+        "cpu_limit": "enforced",
+        "wall_clock": "enforced",
+        "output_limit": "enforced",
+        "temporary_storage": "enforced",
+        "process_creation": "enforced"
+      },
+      "failed_worker_count": 0,
+      "fallback_used": false
+    },
+    "gaps": [
+      "Referenced URLs were not fetched. String presence is not a connection.",
+      "Whether this software was actually run is not established. Analysis is static only."
+    ],
+    "capabilities": []
+  },
+  "after": {
+    "name": "after.py",
+    "type": "python",
+    "size": 64,
+    "hashes": {
+      "md5": "08991fa4d8f31a1336a03eeac60c6a22",
+      "sha1": "c45bd06f50f216d5d3e7057cafafe85f4ed3041e",
+      "sha256": "90451a18849cdd0b0dff0043b81cf03458aff76f6bd370265e5b50ea1ca3b0ee",
+      "sha512": "94f376df717f835642e81766e059849a46d58de59e79683a867776904db7a755c23ee0baf3a73b6ba96db74c3e533495943d3f062667061f6d71b7c42f275020"
+    },
+    "truncated": false,
+    "isolation": {
+      "mechanism": "mixed",
+      "capabilities": {
+        "process_boundary": "enforced",
+        "process_tree_limit": "enforced",
+        "filesystem_restriction": "unsupported",
+        "network_restriction": "unsupported",
+        "memory_limit": "enforced",
+        "cpu_limit": "enforced",
+        "wall_clock": "enforced",
+        "output_limit": "enforced",
+        "temporary_storage": "enforced",
+        "process_creation": "enforced"
+      },
+      "failed_worker_count": 0,
+      "fallback_used": true
+    },
+    "gaps": [
+      "Referenced URLs were not fetched. String presence is not a connection.",
+      "Whether this software was actually run is not established. Analysis is static only."
+    ],
+    "capabilities": [
+      {
+        "id": "CAP.NETWORK.PY_SOCKET.001",
+        "version": "1.0.0",
+        "family": "NETWORK",
+        "title": "socket module imported",
+        "statement": "Imports Python socket, which can create network sockets.",
+        "not_established": "This does not establish that the behavior occurred at runtime.",
+        "certainty": "derived",
+        "confidence": "medium",
+        "artifact_id": "sha256:90451a18849cdd0b0dff0043b81cf03458aff76f6bd370265e5b50ea1ca3b0ee",
+        "explanation": "Python AST import of socket.",
+        "evidence": [],
+        "refs": {
+          "artifact_ids": [
+            "sha256:90451a18849cdd0b0dff0043b81cf03458aff76f6bd370265e5b50ea1ca3b0ee",
+            "name:python-module:socket"
+          ],
+          "observation_ids": [],
+          "evidence_ids": [
+            "ev-0004",
+            "ev-0005"
+          ],
+          "finding_ids": [
+            "fnd-0003"
+          ],
+          "relationship_ids": [
+            "rel-0004"
+          ],
+          "rule_ids": [
+            "CAP.NETWORK.PY_SOCKET.001"
+          ]
+        }
+      }
+    ]
+  },
+  "changes": [
+    {
+      "group": "Dependencies",
+      "kind": "reported",
+      "before": [],
+      "after": [
+        {
+          "value": [
+            "IMPORTS",
+            "socket"
+          ],
+          "count": 1,
+          "refs": [
+            {
+              "artifact_ids": [
+                "sha256:90451a18849cdd0b0dff0043b81cf03458aff76f6bd370265e5b50ea1ca3b0ee",
+                "name:python-module:socket"
+              ],
+              "observation_ids": [],
+              "evidence_ids": [],
+              "finding_ids": [],
+              "relationship_ids": [
+                "rel-0004"
+              ],
+              "rule_ids": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Inferred capabilities",
+      "kind": "inferred",
+      "before": [],
+      "after": [
+        {
+          "value": {
+            "confidence": "medium",
+            "id": "CAP.NETWORK.PY_SOCKET.001",
+            "statement": "Imports Python socket, which can create network sockets."
+          },
+          "count": 1,
+          "refs": [
+            {
+              "artifact_ids": [
+                "sha256:90451a18849cdd0b0dff0043b81cf03458aff76f6bd370265e5b50ea1ca3b0ee",
+                "name:python-module:socket"
+              ],
+              "observation_ids": [],
+              "evidence_ids": [
+                "ev-0004",
+                "ev-0005"
+              ],
+              "finding_ids": [
+                "fnd-0003"
+              ],
+              "relationship_ids": [
+                "rel-0004"
+              ],
+              "rule_ids": [
+                "CAP.NETWORK.PY_SOCKET.001"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "entropy / bytes_analyzed",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "root",
+            50
+          ],
+          "count": 1,
+          "refs": [
+            "run-0004"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "root",
+            64
+          ],
+          "count": 1,
+          "refs": [
+            "run-0004"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "entropy / shannon",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "root",
+            4.6811
+          ],
+          "count": 1,
+          "refs": [
+            "run-0004"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "root",
+            4.6694
+          ],
+          "count": 1,
+          "refs": [
+            "run-0004"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / ascii_count",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "root",
+            2
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "root",
+            3
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / stored_count",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "root",
+            2
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "root",
+            3
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / strings",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "interesting": true,
+              "length": 35,
+              "offset": 13,
+              "value": "SERVICE = \"https://example.test/v1\""
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "interesting": false,
+              "length": 13,
+              "offset": 12,
+              "value": "import socket"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "interesting": true,
+              "length": 35,
+              "offset": 27,
+              "value": "SERVICE = \"https://example.test/v2\""
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / urls",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "root",
+            {
+              "host": "example.test",
+              "offset": 13,
+              "scheme": "https",
+              "url": "https://example.test/v1"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "root",
+            {
+              "host": "example.test",
+              "offset": 27,
+              "scheme": "https",
+              "url": "https://example.test/v2"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1457 @@
+{
+  "schema": "exsoftware.comparison",
+  "version": 1,
+  "notice": "Only recorded values are compared. Missing values may reflect parser failures, sampling or limits. Inferences do not establish behavior or safety.",
+  "before": {
+    "name": "northstar-v1.zip",
+    "type": "zip",
+    "size": 895,
+    "hashes": {
+      "md5": "46ce30a32117f45b1d9effd1947f95ff",
+      "sha1": "70a87dda820767331d2e23721e3aeae344a4c35e",
+      "sha256": "1d33b3b3385b78f8d905c45c359ecc5512b9479f5a9177dee2bed6bfb050f9a1",
+      "sha512": "f6a2deb28d38dd0d0d7f80a39f7e8f574eb3cfce79167a99533ecbc96c70d47f7bbb97ed36a1e63e9850e78b5cb5406c28c3e2f6a3aa07a2af3988800915fc41"
+    },
+    "truncated": false,
+    "coverage": "complete_for_supported_static_analysis",
+    "isolation": {
+      "mechanism": "appcontainer",
+      "capabilities": {
+        "process_boundary": "enforced",
+        "process_tree_limit": "enforced",
+        "filesystem_restriction": "enforced",
+        "network_restriction": "degraded",
+        "memory_limit": "enforced",
+        "cpu_limit": "enforced",
+        "wall_clock": "enforced",
+        "output_limit": "enforced",
+        "temporary_storage": "enforced",
+        "process_creation": "enforced"
+      },
+      "worker_count": 49,
+      "failed_worker_count": 0,
+      "fallback_used": false
+    },
+    "gaps": [
+      "Referenced URLs were not fetched. String presence is not a connection.",
+      "Whether this software was actually run is not established. Analysis is static only."
+    ],
+    "capabilities": []
+  },
+  "after": {
+    "name": "northstar-v2.zip",
+    "type": "zip",
+    "size": 918,
+    "hashes": {
+      "md5": "aed3dadd19c72abc8d3b3a4da579459d",
+      "sha1": "bd0684ba2923780c122cd514841ee4e6d5f9a247",
+      "sha256": "542529608cb02565ffff0a2a0303fda907dcca2c81af8ea0ca181a653df37a97",
+      "sha512": "7c2fb75876476dbec753922797f2504497258ca72b9ea2cdd3172562c2fa38ed23e64cbf1b5c81c77fa7c3f3a841d1c0320bcf2a14a3cfa4773de73849a62761"
+    },
+    "truncated": false,
+    "coverage": "complete_for_supported_static_analysis",
+    "isolation": {
+      "mechanism": "appcontainer",
+      "capabilities": {
+        "process_boundary": "enforced",
+        "process_tree_limit": "enforced",
+        "filesystem_restriction": "enforced",
+        "network_restriction": "degraded",
+        "memory_limit": "enforced",
+        "cpu_limit": "enforced",
+        "wall_clock": "enforced",
+        "output_limit": "enforced",
+        "temporary_storage": "enforced",
+        "process_creation": "enforced"
+      },
+      "worker_count": 49,
+      "failed_worker_count": 0,
+      "fallback_used": false
+    },
+    "gaps": [
+      "Referenced URLs were not fetched. String presence is not a connection.",
+      "Whether this software was actually run is not established. Analysis is static only."
+    ],
+    "capabilities": [
+      {
+        "id": "CAP.NETWORK.PY_SOCKET.001",
+        "version": "1.0.0",
+        "family": "NETWORK",
+        "title": "socket module imported",
+        "statement": "Imports Python socket, which can create network sockets.",
+        "not_established": "This does not establish that the behavior occurred at runtime.",
+        "certainty": "derived",
+        "confidence": "medium",
+        "artifact_id": "sha256:19028bc5339da424242c7e8b6cfec428daa7aedbb396d8e120e231282d34278b",
+        "explanation": "Python AST import of socket.",
+        "evidence": [],
+        "refs": {
+          "artifact_ids": [
+            "sha256:19028bc5339da424242c7e8b6cfec428daa7aedbb396d8e120e231282d34278b",
+            "name:python-module:socket"
+          ],
+          "observation_ids": [],
+          "evidence_ids": [
+            "ev-0020",
+            "ev-0021"
+          ],
+          "finding_ids": [
+            "fnd-0013"
+          ],
+          "relationship_ids": [
+            "rel-0017"
+          ],
+          "rule_ids": [
+            "CAP.NETWORK.PY_SOCKET.001"
+          ]
+        }
+      }
+    ]
+  },
+  "summary": {
+    "identity": "different_sha256",
+    "size_delta": 23,
+    "reported_groups": 13,
+    "inferred_groups": 1,
+    "archive_paths": 5
+  },
+  "archive_changes": [
+    {
+      "path": [
+        "plugins/healthcheck.zip"
+      ],
+      "state": "content_changed",
+      "before": [
+        {
+          "value": {
+            "path": [
+              "plugins/healthcheck.zip"
+            ],
+            "parent": "root",
+            "member": "plugins/healthcheck.zip",
+            "size": 362,
+            "sha256": "a8d9eb2a496283a62413805b8949bcbd90c0d611112961a978b38621d8c1ae7b",
+            "extracted": true,
+            "reason": null
+          },
+          "ref": "rel-0006"
+        }
+      ],
+      "after": [
+        {
+          "value": {
+            "path": [
+              "plugins/healthcheck.zip"
+            ],
+            "parent": "root",
+            "member": "plugins/healthcheck.zip",
+            "size": 376,
+            "sha256": "029f598fee53a9a448e70ba39c4ad4ecf79690d15cf608b1dc84515fc3b237c6",
+            "extracted": true,
+            "reason": null
+          },
+          "ref": "rel-0006"
+        }
+      ]
+    },
+    {
+      "path": [
+        "plugins/healthcheck.zip",
+        "check.py"
+      ],
+      "state": "content_changed",
+      "before": [
+        {
+          "value": {
+            "path": [
+              "plugins/healthcheck.zip",
+              "check.py"
+            ],
+            "parent": [
+              "plugins/healthcheck.zip"
+            ],
+            "member": "check.py",
+            "size": 75,
+            "sha256": "42dda4b7b324cc0f702332cba258cab84099a7d1a4eb98773b688ea08c9a32d3",
+            "extracted": true,
+            "reason": null
+          },
+          "ref": "rel-0012"
+        }
+      ],
+      "after": [
+        {
+          "value": {
+            "path": [
+              "plugins/healthcheck.zip",
+              "check.py"
+            ],
+            "parent": [
+              "plugins/healthcheck.zip"
+            ],
+            "member": "check.py",
+            "size": 89,
+            "sha256": "19028bc5339da424242c7e8b6cfec428daa7aedbb396d8e120e231282d34278b",
+            "extracted": true,
+            "reason": null
+          },
+          "ref": "rel-0012"
+        }
+      ]
+    },
+    {
+      "path": [
+        "quickstart.txt"
+      ],
+      "state": "before_only",
+      "before": [
+        {
+          "value": {
+            "path": [
+              "quickstart.txt"
+            ],
+            "parent": "root",
+            "member": "quickstart.txt",
+            "size": 22,
+            "sha256": "2798d505713c53c35f9b02d1f03a45637ae0214aafc51eecc01a2b24124d3ed9",
+            "extracted": true,
+            "reason": null
+          },
+          "ref": "rel-0017"
+        }
+      ],
+      "after": []
+    },
+    {
+      "path": [
+        "release-notes.txt"
+      ],
+      "state": "after_only",
+      "before": [],
+      "after": [
+        {
+          "value": {
+            "path": [
+              "release-notes.txt"
+            ],
+            "parent": "root",
+            "member": "release-notes.txt",
+            "size": 25,
+            "sha256": "d8e035ffba3196d0ddfb95bb7238e9a4dd9822959268ade81c45461cded4f5f8",
+            "extracted": true,
+            "reason": null
+          },
+          "ref": "rel-0018"
+        }
+      ]
+    },
+    {
+      "path": [
+        "settings.json"
+      ],
+      "state": "content_changed",
+      "before": [
+        {
+          "value": {
+            "path": [
+              "settings.json"
+            ],
+            "parent": "root",
+            "member": "settings.json",
+            "size": 33,
+            "sha256": "28ca7fe0574b2737e445ad230e5545010cc2fc9da26b365b1d13433e23d283bb",
+            "extracted": true,
+            "reason": null
+          },
+          "ref": "rel-0019"
+        }
+      ],
+      "after": [
+        {
+          "value": {
+            "path": [
+              "settings.json"
+            ],
+            "parent": "root",
+            "member": "settings.json",
+            "size": 33,
+            "sha256": "e1441e61aef460d8bfa8cfeb9bd6a699b31b0957e219b36846cad3a2a69d17ba",
+            "extracted": true,
+            "reason": null
+          },
+          "ref": "rel-0020"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "group": "Archive members",
+      "kind": "reported",
+      "before": [
+        {
+          "value": {
+            "extracted": true,
+            "member": "check.py",
+            "parent": [
+              "plugins/healthcheck.zip"
+            ],
+            "path": [
+              "plugins/healthcheck.zip",
+              "check.py"
+            ],
+            "reason": null,
+            "sha256": "42dda4b7b324cc0f702332cba258cab84099a7d1a4eb98773b688ea08c9a32d3",
+            "size": 75
+          },
+          "count": 1,
+          "refs": [
+            "rel-0012"
+          ]
+        },
+        {
+          "value": {
+            "extracted": true,
+            "member": "plugins/healthcheck.zip",
+            "parent": "root",
+            "path": [
+              "plugins/healthcheck.zip"
+            ],
+            "reason": null,
+            "sha256": "a8d9eb2a496283a62413805b8949bcbd90c0d611112961a978b38621d8c1ae7b",
+            "size": 362
+          },
+          "count": 1,
+          "refs": [
+            "rel-0006"
+          ]
+        },
+        {
+          "value": {
+            "extracted": true,
+            "member": "quickstart.txt",
+            "parent": "root",
+            "path": [
+              "quickstart.txt"
+            ],
+            "reason": null,
+            "sha256": "2798d505713c53c35f9b02d1f03a45637ae0214aafc51eecc01a2b24124d3ed9",
+            "size": 22
+          },
+          "count": 1,
+          "refs": [
+            "rel-0017"
+          ]
+        },
+        {
+          "value": {
+            "extracted": true,
+            "member": "settings.json",
+            "parent": "root",
+            "path": [
+              "settings.json"
+            ],
+            "reason": null,
+            "sha256": "28ca7fe0574b2737e445ad230e5545010cc2fc9da26b365b1d13433e23d283bb",
+            "size": 33
+          },
+          "count": 1,
+          "refs": [
+            "rel-0019"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": {
+            "extracted": true,
+            "member": "check.py",
+            "parent": [
+              "plugins/healthcheck.zip"
+            ],
+            "path": [
+              "plugins/healthcheck.zip",
+              "check.py"
+            ],
+            "reason": null,
+            "sha256": "19028bc5339da424242c7e8b6cfec428daa7aedbb396d8e120e231282d34278b",
+            "size": 89
+          },
+          "count": 1,
+          "refs": [
+            "rel-0012"
+          ]
+        },
+        {
+          "value": {
+            "extracted": true,
+            "member": "plugins/healthcheck.zip",
+            "parent": "root",
+            "path": [
+              "plugins/healthcheck.zip"
+            ],
+            "reason": null,
+            "sha256": "029f598fee53a9a448e70ba39c4ad4ecf79690d15cf608b1dc84515fc3b237c6",
+            "size": 376
+          },
+          "count": 1,
+          "refs": [
+            "rel-0006"
+          ]
+        },
+        {
+          "value": {
+            "extracted": true,
+            "member": "release-notes.txt",
+            "parent": "root",
+            "path": [
+              "release-notes.txt"
+            ],
+            "reason": null,
+            "sha256": "d8e035ffba3196d0ddfb95bb7238e9a4dd9822959268ade81c45461cded4f5f8",
+            "size": 25
+          },
+          "count": 1,
+          "refs": [
+            "rel-0018"
+          ]
+        },
+        {
+          "value": {
+            "extracted": true,
+            "member": "settings.json",
+            "parent": "root",
+            "path": [
+              "settings.json"
+            ],
+            "reason": null,
+            "sha256": "e1441e61aef460d8bfa8cfeb9bd6a699b31b0957e219b36846cad3a2a69d17ba",
+            "size": 33
+          },
+          "count": 1,
+          "refs": [
+            "rel-0020"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Dependencies",
+      "kind": "reported",
+      "before": [],
+      "after": [
+        {
+          "value": {
+            "name": "socket",
+            "relationship": "IMPORTS",
+            "source": "plugins/healthcheck.zip \u203a check.py"
+          },
+          "count": 1,
+          "refs": [
+            "rel-0017"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Inferred capabilities",
+      "kind": "inferred",
+      "before": [],
+      "after": [
+        {
+          "value": {
+            "confidence": "medium",
+            "id": "CAP.NETWORK.PY_SOCKET.001",
+            "source": "plugins/healthcheck.zip \u203a check.py",
+            "statement": "Imports Python socket, which can create network sockets."
+          },
+          "count": 1,
+          "refs": [
+            {
+              "artifact_ids": [
+                "sha256:19028bc5339da424242c7e8b6cfec428daa7aedbb396d8e120e231282d34278b",
+                "name:python-module:socket"
+              ],
+              "observation_ids": [],
+              "evidence_ids": [
+                "ev-0020",
+                "ev-0021"
+              ],
+              "finding_ids": [
+                "fnd-0013"
+              ],
+              "relationship_ids": [
+                "rel-0017"
+              ],
+              "rule_ids": [
+                "CAP.NETWORK.PY_SOCKET.001"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "embedded / capped",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "quickstart.txt",
+            false
+          ],
+          "count": 1,
+          "refs": [
+            "run-0096"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "release-notes.txt",
+            false
+          ],
+          "count": 1,
+          "refs": [
+            "run-0096"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "embedded / hit_count",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "quickstart.txt",
+            0
+          ],
+          "count": 1,
+          "refs": [
+            "run-0096"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "release-notes.txt",
+            0
+          ],
+          "count": 1,
+          "refs": [
+            "run-0096"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "embedded / hits",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "root",
+            {
+              "description": "ZIP archive or ZIP-based document",
+              "detected_type": "zip",
+              "kind": "zip",
+              "magic_hex": "50 4b 03 04",
+              "offset": 491
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0016"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "description": "ZIP archive or ZIP-based document",
+              "detected_type": "zip",
+              "kind": "zip",
+              "magic_hex": "50 4b 03 04",
+              "offset": 557
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0016"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "root",
+            {
+              "description": "ZIP archive or ZIP-based document",
+              "detected_type": "zip",
+              "kind": "zip",
+              "magic_hex": "50 4b 03 04",
+              "offset": 505
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0016"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "description": "ZIP archive or ZIP-based document",
+              "detected_type": "zip",
+              "kind": "zip",
+              "magic_hex": "50 4b 03 04",
+              "offset": 577
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0016"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "entropy / bytes_analyzed",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            75
+          ],
+          "count": 1,
+          "refs": [
+            "run-0068"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            362
+          ],
+          "count": 1,
+          "refs": [
+            "run-0036"
+          ]
+        },
+        {
+          "value": [
+            "quickstart.txt",
+            22
+          ],
+          "count": 1,
+          "refs": [
+            "run-0084"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            895
+          ],
+          "count": 1,
+          "refs": [
+            "run-0004"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            89
+          ],
+          "count": 1,
+          "refs": [
+            "run-0068"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            376
+          ],
+          "count": 1,
+          "refs": [
+            "run-0036"
+          ]
+        },
+        {
+          "value": [
+            "release-notes.txt",
+            25
+          ],
+          "count": 1,
+          "refs": [
+            "run-0084"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            918
+          ],
+          "count": 1,
+          "refs": [
+            "run-0004"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "entropy / shannon",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            4.778
+          ],
+          "count": 1,
+          "refs": [
+            "run-0068"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            4.8094
+          ],
+          "count": 1,
+          "refs": [
+            "run-0036"
+          ]
+        },
+        {
+          "value": [
+            "quickstart.txt",
+            3.914
+          ],
+          "count": 1,
+          "refs": [
+            "run-0084"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            4.8922
+          ],
+          "count": 1,
+          "refs": [
+            "run-0004"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            4.7827
+          ],
+          "count": 1,
+          "refs": [
+            "run-0068"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            4.8326
+          ],
+          "count": 1,
+          "refs": [
+            "run-0036"
+          ]
+        },
+        {
+          "value": [
+            "release-notes.txt",
+            3.5591
+          ],
+          "count": 1,
+          "refs": [
+            "run-0084"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            4.9107
+          ],
+          "count": 1,
+          "refs": [
+            "run-0004"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / ascii_count",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            2
+          ],
+          "count": 1,
+          "refs": [
+            "run-0069"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            5
+          ],
+          "count": 1,
+          "refs": [
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "quickstart.txt",
+            1
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            18
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            3
+          ],
+          "count": 1,
+          "refs": [
+            "run-0069"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            8
+          ],
+          "count": 1,
+          "refs": [
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "release-notes.txt",
+            1
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            17
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / pattern_hit_counts",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "quickstart.txt",
+            {}
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "release-notes.txt",
+            {}
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / stored_count",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            2
+          ],
+          "count": 1,
+          "refs": [
+            "run-0069"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            5
+          ],
+          "count": 1,
+          "refs": [
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "quickstart.txt",
+            1
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            18
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            3
+          ],
+          "count": 1,
+          "refs": [
+            "run-0069"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            8
+          ],
+          "count": 1,
+          "refs": [
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "release-notes.txt",
+            1
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            17
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / strings",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            {
+              "encoding": "ascii",
+              "length": 61,
+              "value": "UPDATE_FEED = \"https://updates.example.test/v1/manifest.json\""
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0069"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            {
+              "encoding": "ascii",
+              "length": 61,
+              "value": "UPDATE_FEED = \"https://updates.example.test/v1/manifest.json\""
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "quickstart.txt",
+            {
+              "encoding": "ascii",
+              "length": 21,
+              "value": "Prototype quickstart."
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 16,
+              "value": "quickstart.txtPK"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 35,
+              "value": "quickstart.txtPrototype quickstart."
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 4,
+              "value": "!\\AI"
+            }
+          ],
+          "count": 2,
+          "refs": [
+            "run-0005",
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 4,
+              "value": "!\\P6"
+            }
+          ],
+          "count": 2,
+          "refs": [
+            "run-0005",
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 45,
+              "value": "settings.json{\"version\": 1, \"mode\": \"manual\"}"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 61,
+              "value": "UPDATE_FEED = \"https://updates.example.test/v1/manifest.json\""
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "settings.json",
+            {
+              "encoding": "ascii",
+              "length": 32,
+              "value": "{\"version\": 1, \"mode\": \"manual\"}"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0101"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            {
+              "encoding": "ascii",
+              "length": 13,
+              "value": "import socket"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0069"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            {
+              "encoding": "ascii",
+              "length": 61,
+              "value": "UPDATE_FEED = \"https://updates.example.test/v2/manifest.json\""
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0069"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            {
+              "encoding": "ascii",
+              "length": 13,
+              "value": "import socket"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            {
+              "encoding": "ascii",
+              "length": 5,
+              "value": "!\\!29"
+            }
+          ],
+          "count": 2,
+          "refs": [
+            "run-0037",
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            {
+              "encoding": "ascii",
+              "length": 61,
+              "value": "UPDATE_FEED = \"https://updates.example.test/v2/manifest.json\""
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "release-notes.txt",
+            {
+              "encoding": "ascii",
+              "length": 24,
+              "value": "Prototype release notes."
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 13,
+              "value": "import socket"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 19,
+              "value": "release-notes.txtPK"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 41,
+              "value": "release-notes.txtPrototype release notes."
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 45,
+              "value": "settings.json{\"version\": 2, \"mode\": \"manual\"}"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 5,
+              "value": "!\\!29"
+            }
+          ],
+          "count": 2,
+          "refs": [
+            "run-0005",
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "encoding": "ascii",
+              "length": 61,
+              "value": "UPDATE_FEED = \"https://updates.example.test/v2/manifest.json\""
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        },
+        {
+          "value": [
+            "settings.json",
+            {
+              "encoding": "ascii",
+              "length": 32,
+              "value": "{\"version\": 2, \"mode\": \"manual\"}"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0101"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / urls",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            {
+              "host": "updates.example.test",
+              "scheme": "https",
+              "url": "https://updates.example.test/v1/manifest.json"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0069"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            {
+              "host": "updates.example.test",
+              "scheme": "https",
+              "url": "https://updates.example.test/v1/manifest.json"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "host": "updates.example.test",
+              "scheme": "https",
+              "url": "https://updates.example.test/v1/manifest.json"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "plugins/healthcheck.zip \u203a check.py",
+            {
+              "host": "updates.example.test",
+              "scheme": "https",
+              "url": "https://updates.example.test/v2/manifest.json"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0069"
+          ]
+        },
+        {
+          "value": [
+            "plugins/healthcheck.zip",
+            {
+              "host": "updates.example.test",
+              "scheme": "https",
+              "url": "https://updates.example.test/v2/manifest.json"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0037"
+          ]
+        },
+        {
+          "value": [
+            "root",
+            {
+              "host": "updates.example.test",
+              "scheme": "https",
+              "url": "https://updates.example.test/v2/manifest.json"
+            }
+          ],
+          "count": 1,
+          "refs": [
+            "run-0005"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "strings / utf16le_count",
+      "kind": "reported",
+      "before": [
+        {
+          "value": [
+            "quickstart.txt",
+            0
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "value": [
+            "release-notes.txt",
+            0
+          ],
+          "count": 1,
+          "refs": [
+            "run-0085"
+          ]
+        }
+      ]
+    }
+  ]
+}

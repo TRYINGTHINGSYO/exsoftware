@@ -1,0 +1,68 @@
+name: Source checks
+
+on:
+  push:
+    branches: [main, 'publication/**']
+  pull_request:
+    branches: [main, 'publication/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests / ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        python-version: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install and check dependencies
+        run: |
+          python -m pip install -e ".[dev]"
+          python -m pip check
+      - name: Run the full suite including security regressions
+        run: python -m pytest -q -ra --tb=short
+
+  dependency-audit:
+    name: Audit resolved runtime and locked Windows dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.14'
+      - name: Capture the resolved runtime dependency set
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/exsoftware-audit-env"
+          runtime="$RUNNER_TEMP/exsoftware-audit-env/bin/python"
+          "$runtime" -m pip install .
+          "$runtime" -m pip check
+          "$runtime" -m pip freeze --exclude exsoftware > "$RUNNER_TEMP/exsoftware-runtime.txt"
+          test -s "$RUNNER_TEMP/exsoftware-runtime.txt"
+      - name: Audit both dependency sets
+        shell: bash
+        run: |
+          python -m pip install pip-audit==2.10.1
+          status=0
+          python -m pip_audit --strict --disable-pip --no-deps -r "$RUNNER_TEMP/exsoftware-runtime.txt" || status=1
+          python -m pip_audit --strict --disable-pip --require-hashes -r packaging/windows.lock || status=1
+          exit "$status"

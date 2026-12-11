@@ -1,0 +1,209 @@
+"""Single-user loopback HTTP adapter. Keep filesystem selection in the CLI."""
+from __future__ import annotations
+
+import hmac
+import os
+import re
+import secrets
+import webbrowser
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
+from starlette.formparsers import MultiPartException, MultiPartParser
+
+from . import __version__
+from .context import DEFAULT_MAX_BYTES
+from .pipeline import ComparisonAnalysis, analyze_bytes
+
+STATIC_DIR = Path(__file__).resolve().parent / "ui" / "static"
+TOKEN = os.environ.get("EXSOFTWARE_TOKEN") or secrets.token_urlsafe(32)
+app = FastAPI(title="ExSoftware", version=__version__, docs_url=None, redoc_url=None)
+busy = False
+upload_stage = None
+
+
+@app.middleware("http")
+async def local_only(request: Request, call_next):
+    headers = request.headers
+    host = headers.get("host", "")
+    if (not request.client or request.client.host not in ("127.0.0.1", "::1")
+            or len(headers.getlist("host")) != 1
+            or not re.fullmatch(r"(127\.0\.0\.1|localhost|\[::1\])(:[0-9]{1,5})?", host)
+            or headers.getlist("origin") not in ([], ["http://" + host])
+            or headers.get("sec-fetch-site") not in (None, "none", "same-origin")):
+        return JSONResponse({"detail": "Loopback and same origin required."}, 403)
+    if request.scope["path"] not in ("/", "/api/health") and not request.scope["path"].startswith("/static/"):
+        if not hmac.compare_digest(headers.get("authorization", "").encode(), ("Bearer " + TOKEN).encode()):
+            return JSONResponse({"detail": "Open the private launch link again."}, 401)
+    response = await call_next(request)
+    response.headers.update({
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+    })
+    return response
+
+
+@app.get("/api/health")
+def health():
+    return dict(ok=True, static_only=True, executes_files=False, schema_version=1,
+                engine_version=__version__, sandbox=False, containment="static-parser")
+
+
+@app.get("/api/security-status")
+def security_status():
+    from .isolate.status import inspect_isolation
+    return inspect_isolation()
+
+
+@app.get("/api/progress")
+async def analysis_progress():
+    return {"stage": upload_stage}
+
+
+class TooLarge(MultiPartException):
+    pass
+
+
+class UploadParser(MultiPartParser):
+    """Limit headers and individual file bytes before Starlette spools them."""
+
+    def on_part_begin(self):
+        super().on_part_begin()
+        self.header_bytes = self.file_bytes = 0
+
+    def on_header_field(self, data, start, end):
+        self.check_header(end - start)
+        super().on_header_field(data, start, end)
+
+    def on_header_value(self, data, start, end):
+        self.check_header(end - start)
+        super().on_header_value(data, start, end)
+
+    def check_header(self, size):
+        self.header_bytes += size
+        if self.header_bytes > 8192:
+            raise TooLarge("Multipart headers exceed 8 KiB.")
+
+    def on_part_data(self, data, start, end):
+        self.file_bytes += end - start
+        if self.file_bytes > self.limit:
+            raise TooLarge("File exceeds analysis limit.")
+        super().on_part_data(data, start, end)
+
+    finished = False
+
+    def on_end(self):
+        self.finished = True
+
+
+async def inspect_uploads(request, names, limit, combine):
+    global busy, upload_stage
+    if busy:
+        raise HTTPException(429, "Another inspection is running.")
+    if not request.headers.get("content-type", "").lower().startswith("multipart/form-data;"):
+        raise HTTPException(415, "Expected multipart/form-data.")
+    budget = len(names) * limit + 65536
+    length = request.headers.get("content-length", "0")
+    if not length.isdecimal() or len(length) > 18 or int(length) > budget:
+        raise HTTPException(413, "Request exceeds upload limit.")
+
+    async def bounded():
+        remaining = budget
+        async for chunk in request.stream():
+            remaining -= len(chunk)
+            if remaining < 0:
+                raise TooLarge("Request exceeds upload limit.")
+            yield chunk
+
+    if len(request.headers["content-type"]) > 1024:
+        raise HTTPException(400, "Content-Type too long.")
+    parser = UploadParser(request.headers, bounded(), max_files=len(names), max_fields=0)
+    parser.limit = limit
+    busy = True
+    upload_stage = "Reading files"
+    try:
+        try:
+            form = await parser.parse()
+        except TooLarge as exc:
+            raise HTTPException(413, exc.message) from exc
+        except (MultiPartException, ValueError, KeyError, LookupError, AssertionError) as exc:
+            raise HTTPException(400, "Malformed multipart upload.") from exc
+        if not parser.finished or set(form) != set(names):
+            raise HTTPException(400, "Expected complete file fields " + ", ".join(names))
+        reports = []
+        comparison = ComparisonAnalysis() if len(names) == 2 else None
+
+        def inspect(data, name, side):
+            def publish(stage):
+                global upload_stage
+                upload_stage = f"{side.capitalize()} · {stage}" if comparison else stage
+
+            report = analyze_bytes(data, name=name, max_bytes=limit, comparison=comparison, progress=publish)
+            if comparison:
+                from .compare import comparison_input
+                return comparison_input(report)
+            return report.to_dict()
+
+        for key in names:
+            file = form[key]
+            name = (file.filename or "upload").replace(chr(92), "/").split("/")[-1]
+            data = await file.read(limit + 1)
+            if len(data) > limit:
+                raise HTTPException(413, "File exceeds analysis limit.")
+            reports.append(await run_in_threadpool(inspect, data, name, key))
+            del data
+        upload_stage = "Comparing recorded evidence" if comparison else "Preparing the report"
+        return await run_in_threadpool(lambda: JSONResponse(combine(*reports)))
+    finally:
+        upload_stage = None
+        busy = False
+        # Also close partial spools on disconnect, cancellation and decoder errors.
+        for spool in parser._files_to_close_on_error:
+            spool.close()
+
+
+@app.post("/api/analyze")
+async def analyze_upload(request: Request, max_bytes: int = Query(DEFAULT_MAX_BYTES, ge=1, le=DEFAULT_MAX_BYTES)):
+    return await inspect_uploads(request, ["file"], max_bytes, lambda report: report)
+
+
+@app.post("/api/compare")
+async def compare_uploads(request: Request, max_bytes: int = Query(DEFAULT_MAX_BYTES, ge=1, le=DEFAULT_MAX_BYTES)):
+    from .compare import compare
+    return await inspect_uploads(request, ["before", "after"], max_bytes, compare)
+
+
+@app.post("/api/analyze-path")
+def analyze_local_path():
+    raise HTTPException(410, "Server paths are disabled. Upload a file or use exsoftware analyze locally.")
+
+
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/")
+def index():
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+def run_server(*, host="127.0.0.1", port=8745, open_browser=True):
+    import uvicorn
+
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        raise ValueError("Only loopback hosts are supported.")
+    host = "127.0.0.1" if host == "localhost" else host
+    config = uvicorn.Config(app, host=host, port=port, proxy_headers=False, access_log=False,
+                            limit_concurrency=16, ws="none")
+    # Bind before disclosing the fragment to a browser on this port.
+    with config.bind_socket() as sock:
+        authority = "[::1]" if host == "::1" else host
+        url = f"http://{authority}:{sock.getsockname()[1]}/#{TOKEN}"
+        print("Private launch link (keep secret)", url, flush=True)
+        if open_browser:
+            webbrowser.open(url)
+        uvicorn.Server(config).run(sockets=[sock])

@@ -1,0 +1,36 @@
+[
+  {
+    "report": "northstar-v1.inspection.json",
+    "worker_count": 49,
+    "completed_analyzer_count": 47,
+    "analyzer_launches": {
+      "embedded": 7,
+      "entropy": 7,
+      "filesystem": 7,
+      "hashes": 7,
+      "identity": 7,
+      "script": 5,
+      "strings": 7
+    },
+    "parent_analyzer_elapsed_sum_seconds": 45.536,
+    "child_analyzer_elapsed_sum_seconds": 0.489,
+    "sum_of_longest_analyzer_per_artifact_seconds": 7.148
+  },
+  {
+    "report": "northstar-v2.inspection.json",
+    "worker_count": 49,
+    "completed_analyzer_count": 47,
+    "analyzer_launches": {
+      "embedded": 7,
+      "entropy": 7,
+      "filesystem": 7,
+      "hashes": 7,
+      "identity": 7,
+      "script": 5,
+      "strings": 7
+    },
+    "parent_analyzer_elapsed_sum_seconds": 53.924,
+    "child_analyzer_elapsed_sum_seconds": 0.557,
+    "sum_of_longest_analyzer_per_artifact_seconds": 8.513
+  }
+]

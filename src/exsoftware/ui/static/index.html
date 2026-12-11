@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExSoftware | Local static analysis</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark" data-icon="logo"></span><div>ExSoftware<small>Static analysis</small></div></div>
+      <nav aria-label="Workspace">
+        <div class="nav-heading">WORKSPACE</div>
+        <button type="button" data-page="home" aria-current="page"><span data-icon="overview"></span>Overview</button>
+        <button type="button" data-page="inspect"><span data-icon="file"></span>Inspect File</button>
+        <button type="button" data-page="compare"><span data-icon="compare"></span>Compare Versions</button>
+        <button type="button" data-page="history"><span data-icon="history"></span>Analysis History</button>
+        <div class="nav-heading">SUPPORT</div>
+        <button type="button" data-page="settings"><span data-icon="settings"></span>Settings</button>
+        <button type="button" data-page="docs"><span data-icon="book"></span>Documentation</button>
+      </nav>
+      <div class="sidebar-bottom"><span data-icon="shield"></span><div>Local workspace<small>Static inspection only</small></div></div>
+    </aside>
+    <div class="app">
+      <header class="top">
+        <button id="menu" class="icon-button" type="button" aria-label="Workspace navigation" aria-expanded="false" aria-controls="sidebar" title="Workspace navigation"><span data-icon="menu"></span></button>
+        <div class="breadcrumbs" aria-label="Current workspace"><span class="crumb-root">Workspace</span><span aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong><span class="crumb-file" id="current-file" hidden></span></div>
+        <div class="top-actions">
+          <button id="new-analysis" class="primary" type="button"><span data-icon="plus"></span><span>New analysis</span></button>
+          <button id="context-jump" class="icon-button" type="button" aria-label="View selection details" title="View selection details" hidden><span data-icon="details"></span></button>
+          <button id="theme" type="button" class="icon-button" aria-label="Switch theme" title="Switch theme"><span data-icon="theme"></span></button>
+        </div>
+      </header>
+      <div class="progress-panel" id="progress-panel" hidden>
+        <div><strong id="progress-phase">Analysis in progress</strong><span id="elapsed" aria-hidden="true"></span></div>
+        <progress id="progress" aria-label="Analysis in progress"></progress>
+      </div>
+      <main id="workspace" tabindex="-1">
+        <p id="operation-error" class="error-banner" role="alert" hidden></p>
+        <div class="workspace-layout" id="workspace-layout">
+          <div class="workspace-content">
+            <section id="home" aria-labelledby="home-title">
+              <div class="workspace-heading"><h1 id="home-title" tabindex="-1">Inspect software locally</h1><p>See what a file contains or review what changed between two versions.</p></div>
+            </section>
+            <section id="intake" class="intake" aria-label="Choose files">
+              <div class="intake-grid">
+                <article id="inspect-tile" class="launch-card">
+                  <div class="launch-icon" data-icon="file"></div>
+                  <h2>Inspect a file</h2><p>Review file identity, contents, and supporting evidence.</p>
+                  <button class="drop" type="button" id="dropzone" aria-label="Choose a file to inspect">
+                    <span data-icon="upload"></span><strong>Drop a file here</strong><span>or browse files</span>
+                  </button>
+                  <input type="file" id="file-input" hidden>
+                  <div class="launch-note"><span data-icon="info"></span>Up to 64 MiB per file</div>
+                </article>
+                <article id="compare-tile" class="launch-card">
+                  <div class="launch-icon compare-icon" data-icon="compare"></div>
+                  <h2>Compare versions</h2><p>Trace changed content, dependencies, and inferred capabilities.</p>
+                  <button id="open-compare" class="compare-intro" type="button">
+                    <span data-icon="compare"></span><strong>Choose two files</strong><span>or drop both in before → after order</span>
+                  </button>
+                  <form id="versions" hidden>
+                    <label class="slot" data-slot="before"><span data-icon="file"></span><span class="slot-label">Before</span><span class="slot-name">Drop or choose the original</span><input type="file" name="before" required></label>
+                    <label class="slot" data-slot="after"><span data-icon="file"></span><span class="slot-label">After</span><span class="slot-name">Drop or choose the update</span><input type="file" name="after" required></label>
+                    <button id="compare-button" type="submit" class="primary"><span data-icon="compare"></span>Compare versions</button>
+                  </form>
+                </article>
+              </div>
+            </section>
+            <section id="home-notes" class="home-notes" aria-label="Local inspection">
+              <div><span class="note-icon" data-icon="lock"></span><div><strong>Files stay on this device</strong><p>Reports are generated by the local service.</p></div></div>
+              <div><span class="note-icon" data-icon="shield"></span><div><strong>Static evidence</strong><p>Submitted software is never executed.</p></div></div>
+            </section>
+            <section id="comparison" tabindex="-1" hidden aria-label="Version comparison"></section>
+            <section id="report" tabindex="-1" hidden aria-label="Inspection report">
+              <div id="identity-bar"></div>
+              <div class="tabs" role="tablist" aria-label="Inspection views">
+                <button class="tab active" type="button" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Overview</button>
+                <button class="tab" type="button" id="tab-composition" role="tab" aria-selected="false" aria-controls="panel-composition" data-tab="composition" tabindex="-1">Composition</button>
+                <button class="tab" type="button" id="tab-graph" role="tab" aria-selected="false" aria-controls="panel-graph" data-tab="graph" tabindex="-1">Graph</button>
+                <button class="tab" type="button" id="tab-findings" role="tab" aria-selected="false" aria-controls="panel-findings" data-tab="findings" tabindex="-1">Findings</button>
+                <button class="tab" type="button" id="tab-evidence" role="tab" aria-selected="false" aria-controls="panel-evidence" data-tab="evidence" tabindex="-1">Evidence</button>
+                <button class="tab" type="button" id="tab-security" role="tab" aria-selected="false" aria-controls="panel-security" data-tab="security" tabindex="-1">Security</button>
+                <button class="tab" type="button" id="tab-details" role="tab" aria-selected="false" aria-controls="panel-details" data-tab="details" tabindex="-1">Technical details</button>
+              </div>
+              <section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></section>
+              <section class="panel" id="panel-composition" role="tabpanel" aria-labelledby="tab-composition" tabindex="0" hidden></section>
+              <section class="panel" id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" tabindex="0" hidden></section>
+              <section class="panel" id="panel-findings" role="tabpanel" aria-labelledby="tab-findings" tabindex="0" hidden></section>
+              <section class="panel" id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" tabindex="0" hidden></section>
+              <section class="panel" id="panel-security" role="tabpanel" aria-labelledby="tab-security" tabindex="0" hidden></section>
+              <section class="panel" id="panel-details" role="tabpanel" aria-labelledby="tab-details" tabindex="0" hidden></section>
+            </section>
+            <section id="history-view" class="standalone" aria-labelledby="history-title" hidden>
+              <div class="workspace-heading"><h1 id="history-title" tabindex="-1">Analysis history</h1><p>The six most recent reports in this tab. Close or reload the tab to clear them.</p></div>
+              <div id="history-list"></div>
+            </section>
+            <section id="settings-view" class="standalone" aria-labelledby="settings-title" hidden>
+              <div class="workspace-heading"><h1 id="settings-title" tabindex="-1">Settings</h1><p>Customize the local workspace.</p></div>
+              <div class="setting-row"><div><h2>Appearance</h2><p>Choose a theme or follow your system preference.</p></div>
+                <label class="visually-hidden" for="theme-preference">Appearance</label><select id="theme-preference"><option value="system">System</option><option value="dark">Dark</option><option value="light">Light</option></select></div>
+              <div class="setting-row"><div><h2>Report history</h2><p>This clears the history list. The latest open reports stay available until you close or reload the tab.</p></div><button id="clear-history" type="button">Clear history</button></div>
+            </section>
+            <section id="docs-view" class="standalone" aria-labelledby="docs-title" hidden>
+              <div class="workspace-heading"><h1 id="docs-title" tabindex="-1">Documentation</h1><p>A guide to the local analysis workspace.</p></div>
+              <div class="docs-list">
+                <details open><summary>Inspect a file</summary><p>Drop a file or browse to select it. Start with Overview, then use Composition to explore files and Graph to follow references. Open Findings or Evidence for the underlying observations.</p></details>
+                <details><summary>Compare two versions</summary><p>Select the original in Before and the update in After. The change tree compares recorded entries. An entry listed on one side may reflect incomplete coverage. Matching hashes confirm matching bytes only for the content actually hashed.</p></details>
+                <details><summary>Understand containment and coverage</summary><p>Enforced describes a reported parser control. Degraded describes incomplete enforcement evidence. Unsupported means a control is unavailable. Failed means a required restriction or check failed. Controls and file coverage vary by platform and run. Inspect the Security tab for the recorded status.</p><p>Windows routed containment between separate machines remains unverified. Linux network restriction and complete process-creation denial remain unresolved in the verified WSL2 environment.</p></details>
+                <details><summary>Keyboard and exports</summary><p>Use Tab to move between controls, the arrow keys to move between report tabs, and Enter or Space to activate buttons. Export JSON for structured evidence or text for review. Check both for sensitive strings and paths before sharing.</p></details>
+              </div>
+            </section>
+          </div>
+          <aside id="context-panel" class="context-panel" tabindex="-1" aria-label="Selection details" hidden></aside>
+        </div>
+      </main>
+      <footer class="statusbar"><span class="status-brand"><span data-icon="activity"></span>ExSoftware 0.6.0</span><span id="status" role="status">Ready for local analysis</span></footer>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+  <script src="/static/review.js"></script>
+  <script src="/static/workspace.js"></script>
+</body>
+</html>

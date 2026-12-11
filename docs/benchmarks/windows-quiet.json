@@ -1,0 +1,118 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.4",
+  "logical_cpus": 16,
+  "visible_ram_mib": 64669,
+  "rss_sample_seconds": 0.02,
+  "baseline_revision": null,
+  "strings": {
+    "current": {
+      "runs": [
+        {
+          "wall_seconds": 1.116,
+          "sampled_tree_rss_mib": 30.12,
+          "analyzer_seconds": 0.827,
+          "fixture_bytes": 1128000
+        },
+        {
+          "wall_seconds": 1.107,
+          "sampled_tree_rss_mib": 30.21,
+          "analyzer_seconds": 0.846,
+          "fixture_bytes": 1128000
+        },
+        {
+          "wall_seconds": 1.161,
+          "sampled_tree_rss_mib": 30.2,
+          "analyzer_seconds": 0.892,
+          "fixture_bytes": 1128000
+        },
+        {
+          "wall_seconds": 1.089,
+          "sampled_tree_rss_mib": 30.16,
+          "analyzer_seconds": 0.831,
+          "fixture_bytes": 1128000
+        },
+        {
+          "wall_seconds": 1.072,
+          "sampled_tree_rss_mib": 29.99,
+          "analyzer_seconds": 0.816,
+          "fixture_bytes": 1128000
+        }
+      ],
+      "median_wall_seconds": 1.107,
+      "median_tree_rss_mib": 30.16,
+      "median_analyzer_seconds": 0.831
+    },
+    "baseline": {
+      "runs": [
+        {
+          "wall_seconds": 1.153,
+          "sampled_tree_rss_mib": 46.77,
+          "analyzer_seconds": 0.847,
+          "fixture_bytes": 1128000
+        },
+        {
+          "wall_seconds": 1.094,
+          "sampled_tree_rss_mib": 46.95,
+          "analyzer_seconds": 0.803,
+          "fixture_bytes": 1128000
+        },
+        {
+          "wall_seconds": 1.096,
+          "sampled_tree_rss_mib": 47.31,
+          "analyzer_seconds": 0.806,
+          "fixture_bytes": 1128000
+        },
+        {
+          "wall_seconds": 1.066,
+          "sampled_tree_rss_mib": 46.87,
+          "analyzer_seconds": 0.798,
+          "fixture_bytes": 1128000
+        },
+        {
+          "wall_seconds": 1.077,
+          "sampled_tree_rss_mib": 46.68,
+          "analyzer_seconds": 0.804,
+          "fixture_bytes": 1128000
+        }
+      ],
+      "median_wall_seconds": 1.094,
+      "median_tree_rss_mib": 46.87,
+      "median_analyzer_seconds": 0.804
+    }
+  },
+  "nested_zip_compare": {
+    "runs": [
+      {
+        "wall_seconds": 34.552,
+        "sampled_tree_rss_mib": 185.49,
+        "input_bytes": [
+          895,
+          918
+        ],
+        "output_bytes": 34603
+      },
+      {
+        "wall_seconds": 31.252,
+        "sampled_tree_rss_mib": 182.55,
+        "input_bytes": [
+          895,
+          918
+        ],
+        "output_bytes": 34603
+      },
+      {
+        "wall_seconds": 31.101,
+        "sampled_tree_rss_mib": 182.32,
+        "input_bytes": [
+          895,
+          918
+        ],
+        "output_bytes": 34603
+      }
+    ],
+    "median_wall_seconds": 31.252,
+    "median_tree_rss_mib": 182.55
+  },
+  "baseline_provenance": "Saved pre-optimization baseline. Its source revision is outside the publication snapshot."
+}
