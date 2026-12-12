@@ -18,6 +18,7 @@ from exsoftware.isolate.bootstrap import (
     ACK_NAME,
     BOOTSTRAP_HOOK_ENV,
     BOOTSTRAP_PROTOCOL,
+    BOOTSTRAP_PROTOCOL_VERSION,
     ack_contradictions,
     apply_validated_ack,
     attach_bootstrap_ack,
@@ -29,11 +30,7 @@ from exsoftware.isolate.ole_runner import IsolatedOleRunner
 from exsoftware.isolate.policy import IsolationPolicy
 from exsoftware.isolate.protocol import TEST_ENV
 from exsoftware.isolate.runner import IsolatedAnalyzerRunner
-from exsoftware.isolate.test_analyzers import (
-    IsolateHangAnalyzer,
-    IsolateOkAnalyzer,
-    IsolateSegfaultAnalyzer,
-)
+from exsoftware.isolate._qa.analyzers import IsolateHangAnalyzer, IsolateOkAnalyzer, IsolateSegfaultAnalyzer
 from exsoftware.isolate.unixcontain import apply_unix_policy
 from exsoftware.isolate.worker import main as worker_main
 from exsoftware.limits import RecursionLimits
@@ -43,12 +40,14 @@ LINUX_SUPPORT = {
     "platform": "linux",
     "landlock": True,
     "unshare_net": True,
+    "seccomp": True,
     "rlimit": True,
 }
 
 PROMOTABLE = (
     "filesystem_restriction",
     "network_restriction",
+    "process_creation",
     "memory_limit",
     "cpu_limit",
 )
@@ -75,13 +74,16 @@ def _caps(result) -> dict:
 def _valid_ack(**overrides: str) -> dict:
     payload = {
         "protocol": BOOTSTRAP_PROTOCOL,
-        "protocol_version": 1,
+        "protocol_version": BOOTSTRAP_PROTOCOL_VERSION,
         "filesystem": "applied",
         "network": "applied",
+        "process_creation": "applied",
         "memory": "applied",
         "cpu": "applied",
         "session": "applied",
     }
+    if "network" in overrides:
+        payload["process_creation"] = overrides["network"]
     payload.update(overrides)
     return payload
 
@@ -244,6 +246,7 @@ def test_apply_validated_ack_does_not_touch_process_tree():
         {
             "filesystem": "applied",
             "network": "applied",
+            "process_creation": "applied",
             "memory": "applied",
             "cpu": "applied",
             "session": "failed",
@@ -313,6 +316,7 @@ def _assert_ack_backed_caps(isolation: dict) -> None:
     mapping = {
         "filesystem": "filesystem_restriction",
         "network": "network_restriction",
+        "process_creation": "process_creation",
         "memory": "memory_limit",
         "cpu": "cpu_limit",
     }
@@ -368,7 +372,22 @@ def test_one_restriction_unsupported_hook(monkeypatch):
     assert isolation["bootstrap_ack"]["results"]["filesystem"] == "unsupported"
     assert isolation["capabilities"]["filesystem_restriction"] == "unsupported"
     assert isolation["capabilities"]["filesystem_restriction"] != "enforced"
+    if sys.platform == "linux":
+        assert result.status == "failed"
     _assert_ack_backed_caps(isolation)
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="Unix bootstrap ACK worker path")
+def test_required_seccomp_failure_refuses_sample_analysis(monkeypatch):
+    if sys.platform != "linux":
+        pytest.skip("Linux seccomp gate")
+    monkeypatch.setenv(TEST_ENV, "1")
+    monkeypatch.setenv(BOOTSTRAP_HOOK_ENV, "fail_seccomp")
+    result = _runner().run(IsolateOkAnalyzer, _ctx(), timeout=20)
+    assert result.status == "failed"
+    isolation = _isolation(result)
+    assert isolation["bootstrap_ack"]["results"]["network"] == "failed"
+    assert isolation["capabilities"]["process_creation"] == "failed"
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="Unix bootstrap ACK worker path")
@@ -381,6 +400,8 @@ def test_one_restriction_apply_failure_hook(monkeypatch):
     assert isolation["bootstrap_ack"]["results"]["memory"] == "failed"
     assert isolation["capabilities"]["memory_limit"] == "failed"
     assert isolation["capabilities"]["memory_limit"] != "enforced"
+    if sys.platform == "linux":
+        assert result.status == "failed"
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="Unix bootstrap ACK worker path")
@@ -499,3 +520,22 @@ def test_container_abort_after_ack_does_not_invent_enforcement(monkeypatch):
     assert result.status == "failed"
     assert result.isolation.get("bootstrap_ack", {}).get("status") == "ok"
     _assert_ack_backed_caps(result.isolation)
+
+
+def test_seeded_ack_type_and_state_mutations_reject_malformed_inputs():
+    import random
+
+    rng = random.Random(71026)
+    state_fields = ("filesystem", "network", "process_creation", "memory", "cpu", "session")
+    for _ in range(64):
+        payload = _valid_ack()
+        field = rng.choice(state_fields)
+        mutation = rng.randrange(3)
+        if mutation == 0:
+            del payload[field]
+        elif mutation == 1:
+            payload[field] = rng.choice((False, None, 0, [], {}, "not-a-state"))
+        else:
+            payload[str(rng.getrandbits(32))] = "applied"
+        with pytest.raises(ValueError):
+            validate_bootstrap_ack(payload)

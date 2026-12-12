@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import stat
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -19,27 +20,31 @@ class OversizedWorkspaceFile(OSError):
 
 
 def create_workspace() -> Path:
-    """Create a randomly named directory with owner-only access where the OS allows it."""
-    base = Path(tempfile.gettempdir()) / "exsoftware-isolate"
-    base.mkdir(parents=True, exist_ok=True)
-    path = Path(tempfile.mkdtemp(prefix="w-", dir=str(base)))
+    """Create a private workspace before staging any sample data."""
+    if sys.platform == "win32":
+        from .winacl import create_user_workspace
+
+        return create_user_workspace()
+
+    # A sticky, root-owned temporary parent prevents other accounts replacing
+    # the per-user directory between validation and later pathname operations.
+    temp = Path("/tmp")
+    st = temp.lstat()
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != 0 or not st.st_mode & stat.S_ISVTX:
+        raise PermissionError("workspace requires a root-owned sticky /tmp")
+    uid = os.geteuid()
+    base = temp / f"exsoftware-isolate-{uid}"
+    base.mkdir(mode=0o700, exist_ok=True)
+    owner = base.lstat()
+    if not stat.S_ISDIR(owner.st_mode) or owner.st_uid != uid or stat.S_IMODE(owner.st_mode) != 0o700:
+        raise PermissionError("workspace base must be owned by the current user with mode 0700")
+    path = Path(tempfile.mkdtemp(prefix="w-", dir=base))
     try:
-        _restrict_workspace(path)
-        if _is_reparse(path):
-            raise OSError("workspace resolved to a reparse point")
-    except Exception:
+        path.chmod(0o700)
+    except OSError:
         rmtree_retry(path)
         raise
     return path
-
-
-def _restrict_workspace(path: Path) -> None:
-    if os.name != "nt":
-        os.chmod(path, 0o700)
-        return
-    from .winacl import restrict_directory_to_current_user
-
-    restrict_directory_to_current_user(path)
 
 
 def _is_reparse(path: Path) -> bool:

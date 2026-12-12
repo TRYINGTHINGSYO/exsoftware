@@ -6,7 +6,6 @@ from typing import Any, Iterable
 
 from .content import content_id_from_digest, named_id
 from .models import (
-    AnalyzerError,
     AnalyzerResult,
     AnalyzerRun,
     Artifact,
@@ -567,6 +566,8 @@ class Investigation:
                 url = item.get("url") if isinstance(item, dict) else str(item)
                 host = item.get("host") if isinstance(item, dict) else None
                 offset = item.get("offset") if isinstance(item, dict) else None
+                if not isinstance(url, str) or not url:
+                    continue
                 target = self.add_named_artifact("url", url)
                 ev = self.add_evidence(
                     artifact_id=artifact_id,

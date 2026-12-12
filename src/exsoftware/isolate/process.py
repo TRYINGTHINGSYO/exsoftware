@@ -6,14 +6,12 @@ import os
 import signal
 import subprocess
 import sys
-import time
 from pathlib import Path
 from typing import Any
 
 from .output import BoundedStream
 from .policy import IsolationPolicy
 from .protocol import PROTOCOL_NAME, PROTOCOL_VERSION
-from .workspace import rmtree_retry
 
 
 def worker_executable() -> str:

@@ -7,6 +7,8 @@ See docs/ISOLATE_PROTOCOL.md.
 
 from __future__ import annotations
 
+import os
+from importlib.util import find_spec
 from typing import Any, Literal
 
 PROTOCOL_NAME = "exsoftware.isolate"
@@ -43,6 +45,10 @@ REASON_INVALID_RESPONSE = "invalid_analyzer_response"
 REASON_OVERSIZED = "oversized_analyzer_response"
 REASON_EMPTY_RESPONSE = "empty_analyzer_response"
 REASON_SPAWN_FAILED = "spawn_failed"
+
+
+def qa_hooks_enabled() -> bool:
+    return os.environ.get(TEST_ENV) == "1" and find_spec(f"{__package__}._qa") is not None
 
 
 def request_template(

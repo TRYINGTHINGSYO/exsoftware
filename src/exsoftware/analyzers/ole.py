@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import io
 
 from ..models import Evidence, Finding
 from .base import Analyzer

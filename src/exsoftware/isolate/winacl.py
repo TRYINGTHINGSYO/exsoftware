@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ctypes
+import secrets
 import subprocess
 import sys
 from ctypes import wintypes
@@ -67,6 +68,100 @@ def current_user_sid() -> str:
             kernel32.LocalFree(string_sid)
     finally:
         kernel32.CloseHandle(token)
+
+
+class SECURITY_ATTRIBUTES(ctypes.Structure):
+    _fields_ = [
+        ("length", wintypes.DWORD),
+        ("descriptor", ctypes.c_void_p),
+        ("inherit_handle", wintypes.BOOL),
+    ]
+
+
+def _descriptor_from_sddl(sddl: str) -> ctypes.c_void_p:
+    from_sddl = advapi32.ConvertStringSecurityDescriptorToSecurityDescriptorW
+    from_sddl.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p)
+    from_sddl.restype = wintypes.BOOL
+    descriptor = ctypes.c_void_p()
+    if not from_sddl(sddl, 1, ctypes.byref(descriptor), None):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return descriptor
+
+
+def create_user_workspace() -> Path:
+    """Create an owner-only directory beneath the account's known LocalAppData."""
+    from .workspace import _is_reparse, rmtree_retry
+
+    get_local = ctypes.WinDLL("shell32").SHGetFolderPathW
+    get_local.argtypes = (
+        wintypes.HWND, ctypes.c_int, wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR,
+    )
+    folder = ctypes.create_unicode_buffer(260)
+    if get_local(None, 0x001C, None, 0, folder) != 0:
+        raise OSError("could not locate LocalAppData for the current account")
+    base = Path(folder.value)
+    if not base.is_absolute() or not base.is_dir() or _is_reparse(base):
+        raise PermissionError("LocalAppData must be an absolute, non-reparse directory")
+
+    sid = current_user_sid()
+    owner = "SY" if sid == "S-1-5-18" else sid
+    expected_dacl = "D:P" + "".join(f"(A;OICI;FA;;;{principal})" for principal in dict.fromkeys((owner, "SY")))
+    descriptor = _descriptor_from_sddl(f"O:{owner}{expected_dacl}")
+
+    create = kernel32.CreateDirectoryW
+    create.argtypes = (wintypes.LPCWSTR, ctypes.POINTER(SECURITY_ATTRIBUTES))
+    create.restype = wintypes.BOOL
+    path = base / f"ExSoftware-Isolate-{secrets.token_hex(16)}"
+    try:
+        # Windows can serialize a numeric SID as an SDDL alias, such as LA.
+        # Compare both descriptors in Windows' string representation.
+        expected_security = _security_sddl(descriptor)
+        attrs = SECURITY_ATTRIBUTES(ctypes.sizeof(SECURITY_ATTRIBUTES), descriptor, False)
+        if not create(str(path), ctypes.byref(attrs)):
+            raise ctypes.WinError(ctypes.get_last_error())
+    finally:
+        kernel32.LocalFree(descriptor)
+    try:
+        actual = _directory_security(path).replace("D:PAI(", "D:P(")
+        if _is_reparse(path) or actual != expected_security:
+            raise PermissionError("workspace ownership or ACL did not match the private policy")
+    except OSError:
+        rmtree_retry(path)
+        raise
+    return path
+
+
+def _directory_security(path: Path) -> str:
+    owner_and_dacl = 0x00000005
+    get_security = advapi32.GetFileSecurityW
+    get_security.argtypes = (
+        wintypes.LPCWSTR, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(wintypes.DWORD),
+    )
+    get_security.restype = wintypes.BOOL
+    needed = wintypes.DWORD()
+    get_security(str(path), owner_and_dacl, None, 0, ctypes.byref(needed))
+    if ctypes.get_last_error() != ERROR_INSUFFICIENT_BUFFER:
+        raise ctypes.WinError(ctypes.get_last_error())
+    security = ctypes.create_string_buffer(needed.value)
+    if not get_security(str(path), owner_and_dacl, security, needed, ctypes.byref(needed)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return _security_sddl(security)
+
+
+def _security_sddl(descriptor) -> str:
+    owner_and_dacl = 0x00000005
+    to_sddl = advapi32.ConvertSecurityDescriptorToStringSecurityDescriptorW
+    to_sddl.argtypes = (
+        ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(wintypes.LPWSTR), ctypes.c_void_p,
+    )
+    to_sddl.restype = wintypes.BOOL
+    result = wintypes.LPWSTR()
+    if not to_sddl(descriptor, 1, owner_and_dacl, ctypes.byref(result), None):
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        return result.value or ""
+    finally:
+        kernel32.LocalFree(result)
 
 
 def _icacls(args: list[str]) -> subprocess.CompletedProcess[bytes]:

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import sys
 import traceback
+from contextvars import copy_context
 from copy import deepcopy
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -101,6 +103,18 @@ def _analyze_context(
     progress: Callable[[str], None] | None = None,
 ) -> Report:
     limits = limits or RecursionLimits()
+    if sys.platform == "win32" and limits.isolate_analyzers:
+        from .isolate.winruntime import analysis_runtime_snapshot
+
+        with analysis_runtime_snapshot():
+            return _analyze_with_limits(ctx, limits, comparison, progress)
+    return _analyze_with_limits(ctx, limits, comparison, progress)
+
+
+def _analyze_with_limits(
+    ctx: AnalysisContext, limits: RecursionLimits, comparison: ComparisonAnalysis | None,
+    progress: Callable[[str], None] | None,
+) -> Report:
     ctx.limits = limits
     inv = Investigation()
     ctx.investigation = inv
@@ -187,10 +201,15 @@ def _run_analyzers(
         runner = IsolatedAnalyzerRunner(limits)
         pending = []
         cache_keys = {}
+        cache_context = None
+        if comparison and ctx.source == "archive-member":
+            cache_context = (
+                limits, ctx.artifact_id, ctx.name, ctx.depth, ctx.max_bytes,
+                json.dumps(ctx.identity.to_dict(), sort_keys=True),
+            )
         for spec, run, timeout in isolated_jobs:
-            if comparison and ctx.source == "archive-member" and spec.name in _REUSABLE_MEMBER_ANALYZERS:
-                key = (limits, spec.name, spec.version, ctx.artifact_id, ctx.name, ctx.depth, ctx.max_bytes,
-                       json.dumps(ctx.identity.to_dict(), sort_keys=True))
+            if comparison is not None and cache_context is not None and spec.name in _REUSABLE_MEMBER_ANALYZERS:
+                key = (spec.name, spec.version, *cache_context)
                 cached = comparison.get(key)
                 if cached is not None:
                     results[run.id] = cached
@@ -206,7 +225,7 @@ def _run_analyzers(
             else:
                 with ThreadPoolExecutor(max_workers=workers) as pool:
                     futures = {
-                        pool.submit(runner.run, spec, ctx, timeout=timeout): run.id
+                        pool.submit(copy_context().run, runner.run, spec, ctx, timeout=timeout): run.id
                         for spec, run, timeout in isolated_jobs
                     }
                     for future in as_completed(futures):
@@ -217,6 +236,7 @@ def _run_analyzers(
             if (result.status == "completed" and not result.errors and isolation.get("pid") is not None
                     and isolation.get("workdir_removed") is True
                     and isolation.get("capabilities", {}).get("process_boundary") == "enforced"):
+                assert comparison is not None
                 comparison.remember(key, result, len(json.dumps(result.to_dict(), ensure_ascii=True)))
     else:
         from .analyzers.loader import load_analyzer_class
@@ -304,6 +324,7 @@ def _maybe_open_container(
             inv.record_limit("max_depth", "Recursion depth cap reached", {"depth": ctx.depth, "name": ctx.name})
         return []
 
+    assert ctx.analyzed_hashes is not None
     checksum = ctx.analyzed_hashes["sha256"]
     key = (limits, "zip", ctx.artifact_id, checksum)
     result = comparison.get(key) if comparison else None

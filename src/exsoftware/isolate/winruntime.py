@@ -24,6 +24,8 @@ import shutil
 import sys
 import tempfile
 import threading
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
@@ -31,6 +33,7 @@ from typing import Callable
 from .acl_prep import PROCESS_ACL_CACHE
 
 _LOCK = threading.Lock()
+_analysis_fingerprint: ContextVar[str | None] = ContextVar("analysis_app_fingerprint", default=None)
 
 # Bump when the staged layout changes so fat historical copies are rebuilt.
 # Layout 5: identity includes a fingerprint of staged exsoftware package contents.
@@ -180,6 +183,16 @@ def application_package_fingerprint(package_root: Path | None = None) -> str:
             digest.update(f"unreadable:{exc}".encode("utf-8", errors="replace"))
         digest.update(b"\0")
     return digest.hexdigest()
+
+
+@contextmanager
+def analysis_runtime_snapshot():
+    """Pin the application generation for all workers in one analysis."""
+    token = _analysis_fingerprint.set(application_package_fingerprint())
+    try:
+        yield
+    finally:
+        _analysis_fingerprint.reset(token)
 
 
 def staged_python_root(*, sid: str | None = None) -> Path:
@@ -590,10 +603,14 @@ def _stage_cpython_tree(
                 PROCESS_ACL_CACHE.record_failure(exc)
                 raise
             if not ok:
-                exc = OSError("failed to apply inheritable AppContainer ACE before runtime copy")
-                PROCESS_ACL_CACHE.record_failure(exc)
-                raise exc
+                failure = OSError("failed to apply inheritable AppContainer ACE before runtime copy")
+                PROCESS_ACL_CACHE.record_failure(failure)
+                raise failure
         copy_runtime(source, staging)
+        if _analysis_fingerprint.get() is not None:
+            app = staging / "Lib" / "site-packages" / "exsoftware"
+            if application_package_fingerprint(app) != app_fingerprint:
+                raise OSError("Application source changed while staging the analysis runtime")
         _write_runtime_marker(staging, source, app_fingerprint=app_fingerprint)
         if appcontainer_sid:
             (staging / acl_sid_marker_name(appcontainer_sid)).write_text("ok", encoding="utf-8")
@@ -615,7 +632,7 @@ def _stage_cpython_tree(
 def ensure_staged_cpython(*, appcontainer_sid: str | None = None) -> Path:
     """Return a user-owned copy of the base interpreter directory."""
     source = python_install_root()
-    app_fingerprint = application_package_fingerprint()
+    app_fingerprint = _analysis_fingerprint.get() or application_package_fingerprint()
     sid = appcontainer_sid
     if sid is None and sys.platform == "win32":
         try:

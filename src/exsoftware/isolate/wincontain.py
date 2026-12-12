@@ -631,7 +631,6 @@ def launch_restricted_token(
 
 def query_child_token(child: WindowsChild) -> dict[str, Any]:
     token = wintypes.HANDLE()
-    PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
     handle = child.hProcess
     if not advapi32.OpenProcessToken(handle, TOKEN_QUERY, ctypes.byref(token)):
         return {"token_query": False, "error": ctypes.get_last_error()}

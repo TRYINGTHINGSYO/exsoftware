@@ -56,6 +56,8 @@ Untrusted bytes are parsed in disposable, least-privilege child processes. The p
 
 This is **not** a sandbox in the malware-analysis sense. There is no guest OS, no execution of the sample, and no claim of perfect isolation.
 
+On Linux, an isolated worker refuses to parse input if its separate session, Landlock filesystem restriction, or configured memory or CPU limit cannot be applied. The validated bootstrap record explains the setup failure. On Linux x86-64, the worker also requires the system libseccomp library and attaches an irrevocable socket and process filter before parsing. The kernel denies socket creation and child-process creation, and the parent passes no socket handles. The live probes check explicit kernel denial separately from the bootstrap acknowledgement. Use benign inputs when verifying the preview.
+
 ## What remains possible (assume this is incomplete)
 
 - Kernel vulnerabilities

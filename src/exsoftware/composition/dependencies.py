@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ..models import Artifact, Relationship, Report
+from ..models import Relationship, Report
 from .model import graph_ref
 
 WINDOWS_SYSTEM = frozenset(

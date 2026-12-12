@@ -1,6 +1,12 @@
 # Network containment and release readiness
 
-**Portable binary distribution remains on hold.** See the [development preview preflight](DEVELOPMENT_PREVIEW.md) for the current preview scope and regression results. The rebuilt Windows ZIP is suitable for local QA. The Windows Filtering Platform (WFP) lab confirmed both directions of UDP denial over IPv4 and IPv6 within one Windows guest, including traffic addressed outside the standard loopback ranges. A test across separate machines on a private virtual switch remains open. The shipped application continues to report degraded network containment when its own observations cannot establish denial.
+> **v0.6.0 beta** — See [the current distribution review](BETA_DISTRIBUTION.md). The historical holds and earlier package hashes below describe development snapshots.
+
+> This page records development-preview validation. See [v0.6.0 security limitations](SECURITY_LIMITATIONS.md) for the current smoke tests and the previous build’s cross-guest WFP evidence.
+
+See [Windows binary distribution gates](WINDOWS_DISTRIBUTION.md) for the current native redistribution and lab status.
+
+**The portable preview was held at this stage.** See the [development preview preflight](DEVELOPMENT_PREVIEW.md) for the current preview scope and regression results. The rebuilt Windows ZIP is suitable for local QA. The Windows Filtering Platform (WFP) lab confirmed both directions of UDP denial over IPv4 and IPv6 within one Windows guest, including traffic addressed outside the standard loopback ranges. A test across separate machines on a private virtual switch remains open. The shipped application continues to report degraded network containment when its own observations cannot establish denial.
 
 ## Redesigned portable candidate
 

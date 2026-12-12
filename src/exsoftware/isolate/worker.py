@@ -27,6 +27,7 @@ from .protocol import (
     PROTOCOL_VERSION,
     RESPONSE_ENV,
     TEST_ENV,
+    qa_hooks_enabled,
     WORKDIR_ENV,
 )
 from .bootstrap import ACK_NAME, BOOTSTRAP_HOOK_ENV, write_bootstrap_ack
@@ -281,7 +282,12 @@ def resolve_analyzer_class(analyzer_id: str):
     if cls is not None:
         return cls
     if os_environ_get(TEST_ENV) == "1":
-        from .test_analyzers import TEST_ANALYZERS
+        from .diagnostic_analyzers import DIAGNOSTIC_ANALYZERS
+
+        if analyzer_id in DIAGNOSTIC_ANALYZERS:
+            return DIAGNOSTIC_ANALYZERS[analyzer_id]
+    if qa_hooks_enabled():
+        from ._qa.analyzers import TEST_ANALYZERS
 
         for item in TEST_ANALYZERS:
             if item.name == analyzer_id:
@@ -376,7 +382,7 @@ def _run_unix_bootstrap(workdir: Path) -> None:
 
     from .unixcontain import apply_unix_restrictions, unix_runtime_allow_paths
 
-    hook = os.environ.get(BOOTSTRAP_HOOK_ENV) if os.environ.get(TEST_ENV) == "1" else None
+    hook = os.environ.get(BOOTSTRAP_HOOK_ENV) if qa_hooks_enabled() else None
     if hook == "crash":
         os.abort()
     if hook == "hang":
@@ -393,6 +399,8 @@ def _run_unix_bootstrap(workdir: Path) -> None:
     )
     if hook == "unsupported_filesystem":
         results = {**results, "filesystem": "unsupported"}
+    if hook == "fail_seccomp":
+        results = {**results, "network": "failed", "process_creation": "failed"}
     if hook == "fail_memory":
         results = {**results, "memory": "failed"}
     if hook == "skip_ack":
@@ -418,6 +426,18 @@ def _run_unix_bootstrap(workdir: Path) -> None:
         _UNIX_BOOTSTRAP_COMPLETE = True
         return
     write_bootstrap_ack(workdir, results)
+    if sys.platform == "linux":
+        required = ["session", "filesystem", "network", "process_creation"]
+        if _optional_int(limits.get("max_memory_bytes")) is not None:
+            required.append("memory")
+        if _optional_float(limits.get("max_cpu_seconds")) is not None:
+            required.append("cpu")
+        missing = [name for name in required if results[name] != "applied"]
+        if missing:
+            raise ProtocolError(
+                "Required Linux worker protections unavailable: " + ", ".join(missing),
+                code="containment_required",
+            )
     _UNIX_BOOTSTRAP_COMPLETE = True
 
 

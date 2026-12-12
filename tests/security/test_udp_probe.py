@@ -5,7 +5,7 @@ import pytest
 from exsoftware.isolate.network_capability import (
     bind_udp_receivers, classify_udp_outcome, make_udp_tokens, receive_udp_probe, udp_control,
 )
-from exsoftware.isolate.test_analyzers import _send_udp_probe
+from exsoftware.isolate.diagnostic_analyzers import _send_udp_probe
 
 
 CONTROLS = {"positive_received": True, "nonmatching_received": True}

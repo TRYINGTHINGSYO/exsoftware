@@ -19,6 +19,7 @@ from ..content import digest_bytes
 from ..context import AnalysisContext
 from ..limits import RecursionLimits
 from ..models import FileIdentity
+from .bootstrap import attach_bootstrap_ack
 from .output import BoundedStream, finish_streams
 from .policy import IsolationPolicy
 from .process import child_env, close_job, create_output_streams, spawn_worker, terminate_tree, wait_or_timeout
@@ -33,7 +34,7 @@ from .protocol import (
     request_template,
 )
 from .snapshot import identity_for_child, parent_context_extra
-from .test_analyzers import IsolateNetworkListenAnalyzer
+from .diagnostic_analyzers import IsolateNetworkListenAnalyzer
 from .validate import ProtocolError, validate_response
 from .workspace import OversizedWorkspaceFile, create_workspace, read_workspace_file, rmtree_retry
 
@@ -189,7 +190,7 @@ def build_probe_completeness(observed: dict[str, Any]) -> dict[str, Any]:
     if observed.get("ready_validation_error"):
         info["incomplete_reason"] = f"ready file rejected: {observed['ready_validation_error']}"
         return info
-    if not info["listen_comm_ready"]:
+    if not info["listen_comm_ready"] and not observed.get("listen_socket_creation_denied"):
         info["incomplete_reason"] = "listen helper never became ready"
         return info
 
@@ -430,6 +431,8 @@ def probe_host_to_worker_listen(
         )
         observed["mechanism"] = spawn_meta.get("mechanism") or policy.mechanism
         observed["token_is_appcontainer"] = bool(spawn_meta.get("token_is_appcontainer"))
+        if "unix_support" in spawn_meta:
+            observed["unix_support"] = spawn_meta["unix_support"]
         observed["capabilities"] = policy.capabilities()
         observed["spawn_meta"] = {
             key: spawn_meta.get(key)
@@ -490,6 +493,7 @@ def probe_host_to_worker_listen(
 
         rc = wait_or_timeout(proc, policy.timeout_seconds)
         observed["returncode"] = rc
+        attach_bootstrap_ack(observed, policy, workdir, timed_out=rc is None, returncode=rc)
         finalize_listen_comm_from_helper(
             observed,
             returncode=rc,
@@ -931,7 +935,7 @@ def classify_udp_outcome(
                       and not control.get("error") for control in (before, after))
     if not completed or receiver_error or not controls_ok or not isinstance(attempt, dict):
         return "incomplete"
-    if (attempt.get("stage") == "send" and attempt.get("result") == "error"
+    if (attempt.get("stage") in {"socket", "send"} and attempt.get("result") == "error"
             and (attempt.get("winerror") == 10013 or attempt.get("errno") in (errno.EACCES, errno.EPERM))):
         return "denied"
     return "incomplete"

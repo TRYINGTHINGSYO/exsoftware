@@ -12,7 +12,7 @@ from exsoftware.isolate import process, workspace
 from exsoftware.isolate.inventory import aggregate_worker_isolation, worker_isolation_record
 from exsoftware.isolate.policy import CAPABILITIES, IsolationPolicy
 from exsoftware.isolate.runner import IsolatedAnalyzerRunner
-from exsoftware.isolate.test_analyzers import IsolateHangAnalyzer
+from exsoftware.isolate._qa.analyzers import IsolateHangAnalyzer
 from exsoftware.limits import RecursionLimits
 
 
@@ -58,13 +58,18 @@ def test_workspace_creation_failure_does_not_claim_unestablished_protections(mon
 def test_workspace_permission_failure_is_reported_and_partial_directory_removed(
     monkeypatch, tmp_path: Path
 ):
-    base = tmp_path / "temporary-root"
+    workdirs = []
 
-    def fail_permissions(path: Path):
+    def fail_permissions(path, *args):
+        workdirs.append(path)
         raise OSError("synthetic ACL preparation failure")
 
-    monkeypatch.setattr(workspace.tempfile, "gettempdir", lambda: str(base))
-    monkeypatch.setattr(workspace, "_restrict_workspace", fail_permissions)
+    if sys.platform == "win32":
+        from exsoftware.isolate import winacl
+
+        monkeypatch.setattr(winacl, "_directory_security", fail_permissions)
+    else:
+        monkeypatch.setattr(type(tmp_path), "chmod", fail_permissions)
 
     result = _runner().run(HashAnalyzer, _ctx(), timeout=5)
     isolation = _isolation(result)
@@ -72,8 +77,9 @@ def test_workspace_permission_failure_is_reported_and_partial_directory_removed(
     assert result.status == "failed"
     assert isolation["capabilities"]["temporary_storage"] == "failed"
     assert "synthetic ACL preparation failure" in isolation["spawn_error"]
-    created = base / "exsoftware-isolate"
-    assert not list(created.glob("w-*"))
+    assert len(workdirs) == 1
+    assert not workdirs[0].exists()
+
 
 
 def test_pipe_creation_failure_preserves_workspace_but_not_output_claim(monkeypatch):

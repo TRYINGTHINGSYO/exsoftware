@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import socket
 import sys
 from collections.abc import Callable
@@ -36,7 +37,7 @@ from .probe_evidence import (
 )
 from .protocol import REASON_SPAWN_FAILED
 from .runner import IsolatedAnalyzerRunner
-from .test_analyzers import (
+from .diagnostic_analyzers import (
     IsolateNetworkAnalyzer,
     IsolateReadOutsideAnalyzer,
     IsolateSpawnAnalyzer,
@@ -330,6 +331,21 @@ def _finalize(
 
     host_to_worker_v4_outcome = listen_comm.get("host_to_worker_v4_outcome") or "incomplete"
     host_to_worker_v6_outcome = listen_comm.get("host_to_worker_v6_outcome") or "unavailable"
+    listener = listen_comm.get("details") or {}
+    # On Linux, confirmed denial at socket creation precludes a ready endpoint.
+    # Require the same enforced worker mechanisms and explicit kernel errors.
+    socket_denied = (
+        report.get("platform") == "linux"
+        and net.get("mechanism") == listen_comm.get("mechanism") == "unix-preexec"
+        and all((probe.get("capabilities") or {}).get("network_restriction") == "enforced"
+                for probe in (net, listen_comm))
+        and listen_comm.get("listen_comm_completed") is True
+        and not listen_comm.get("ready_endpoints")
+        and not (listen_bind_ok or listen_bind_v6_ok)
+        and listener.get("listen_errno") == listener.get("listen_v6_errno") == errno.EPERM
+    )
+    if socket_denied:
+        host_to_worker_v4_outcome = host_to_worker_v6_outcome = "denied"
 
     report["observed"]["read_outside_succeeded"] = read_ok
     report["observed"]["write_outside_succeeded"] = write_ok
@@ -357,6 +373,7 @@ def _finalize(
     report["observed"]["network_analyzer_failed"] = network_analyzer_failed
     report["observed"]["listen_comm_completed"] = bool(listen_comm.get("listen_comm_completed"))
     report["observed"]["listen_comm_ready"] = bool(listen_comm.get("listen_comm_ready"))
+    report["observed"]["listen_socket_creation_denied"] = socket_denied
     report["observed"]["listen_comm_probe_error"] = listen_comm.get("probe_error")
     report["observed"]["ready_validation_error"] = listen_comm.get("ready_validation_error")
     report["observed"]["probe_error"] = listen_comm.get("probe_error")

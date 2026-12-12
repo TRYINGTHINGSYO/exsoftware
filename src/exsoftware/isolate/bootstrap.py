@@ -3,10 +3,10 @@
 Child-provided ACK bytes are a hostile attestation of apply results. The parent
 performs a bounded no-follow read and strict schema validation, then checks
 consistency with host feature detection. That is not independent proof that
-Landlock, a network namespace, or rlimits took effect: a compromised worker
+Landlock, seccomp, or rlimits took effect: a compromised worker
 can still claim ``applied``. Missing, truncated, malformed, contradictory,
 timed-out, or crash-before-ACK evidence must never produce an enforced
-capability for those four restrictions.
+capability for these restrictions.
 
 Process-tree/session enforcement remains parent-visible
 (``Popen(start_new_session=True)``) and is not granted from the ACK.
@@ -23,25 +23,27 @@ from .policy import IsolationPolicy
 from .workspace import OversizedWorkspaceFile, read_workspace_file
 
 BOOTSTRAP_PROTOCOL = "exsoftware.isolate.bootstrap"
-BOOTSTRAP_PROTOCOL_VERSION = 1
+BOOTSTRAP_PROTOCOL_VERSION = 2
 ACK_NAME = "bootstrap.ack"
 ACK_MAX_BYTES = 4096
 BOOTSTRAP_HOOK_ENV = "EXSOFTWARE_ISOLATE_BOOTSTRAP_HOOK"
 
-ACK_RESULT_KEYS = ("filesystem", "network", "memory", "cpu", "session")
+ACK_RESULT_KEYS = ("filesystem", "network", "process_creation", "memory", "cpu", "session")
 ACK_STATES = frozenset({"applied", "unsupported", "failed"})
 ACK_REQUIRED_KEYS = frozenset(("protocol", "protocol_version", *ACK_RESULT_KEYS))
 
 CAPABILITY_BY_ACK_KEY = {
     "filesystem": "filesystem_restriction",
     "network": "network_restriction",
+    "process_creation": "process_creation",
     "memory": "memory_limit",
     "cpu": "cpu_limit",
 }
 
 SUPPORT_FLAG_BY_ACK_KEY = {
     "filesystem": "landlock",
-    "network": "unshare_net",
+    "network": "seccomp",
+    "process_creation": "seccomp",
     "memory": "rlimit",
     "cpu": "rlimit",
 }
@@ -50,19 +52,22 @@ PROMOTABLE = frozenset(CAPABILITY_BY_ACK_KEY)
 
 _ENFORCE_REASONS = {
     "filesystem": "Schema-validated child ACK attested Landlock applied",
-    "network": "Schema-validated child ACK attested CLONE_NEWNET applied",
+    "network": "Schema-validated child ACK attested the Linux seccomp socket filter loaded",
+    "process_creation": "Schema-validated child ACK attested the Linux seccomp process filter loaded",
     "memory": "Schema-validated child ACK attested RLIMIT_AS applied",
     "cpu": "Schema-validated child ACK attested RLIMIT_CPU applied",
 }
 _UNSUPPORTED_REASONS = {
     "filesystem": "Schema-validated child ACK attested Landlock unsupported",
-    "network": "Schema-validated child ACK attested CLONE_NEWNET unsupported",
+    "network": "Schema-validated child ACK attested the Linux seccomp socket filter is unsupported",
+    "process_creation": "Schema-validated child ACK attested the Linux seccomp process filter is unsupported",
     "memory": "Schema-validated child ACK attested RLIMIT_AS unsupported",
     "cpu": "Schema-validated child ACK attested RLIMIT_CPU unsupported",
 }
 _FAILED_REASONS = {
     "filesystem": "Schema-validated child ACK attested Landlock apply failed",
-    "network": "Schema-validated child ACK attested CLONE_NEWNET apply failed",
+    "network": "Schema-validated child ACK attested the Linux seccomp socket filter did not load",
+    "process_creation": "Schema-validated child ACK attested the Linux seccomp process filter did not load",
     "memory": "Schema-validated child ACK attested RLIMIT_AS apply failed",
     "cpu": "Schema-validated child ACK attested RLIMIT_CPU apply failed",
 }
@@ -137,6 +142,8 @@ def ack_contradictions(results: dict[str, str], unix_support: dict[str, Any] | N
             problems.append(
                 f"{key} reported applied but parent feature {flag!r} is unavailable"
             )
+    if results.get("network") != results.get("process_creation"):
+        problems.append("seccomp socket and process results disagree")
     return problems
 
 
@@ -158,7 +165,7 @@ def apply_validated_ack(
     ``session`` is recorded by the caller as evidence only. ``process_tree_limit``
     stays under parent-visible ``start_new_session`` control.
     """
-    for key in ("filesystem", "network", "memory", "cpu"):
+    for key in CAPABILITY_BY_ACK_KEY:
         capability = CAPABILITY_BY_ACK_KEY[key]
         state = results[key]
         if state == "applied":

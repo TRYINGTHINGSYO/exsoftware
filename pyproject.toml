@@ -36,6 +36,7 @@ exsoftware = "exsoftware.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+exclude = ["exsoftware.isolate._qa*"]
 
 [tool.setuptools.package-data]
 exsoftware = ["ui/static/*"]

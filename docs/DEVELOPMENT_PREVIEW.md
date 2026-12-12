@@ -1,5 +1,7 @@
 # ExSoftware 0.6.0 source development preview
 
+> This page records the earlier source preview. See [v0.6.0 security limitations](SECURITY_LIMITATIONS.md) for the release verification.
+
 ExSoftware inspects a file and compares software versions on your machine without executing submitted software. The redesigned workspace combines an inspection summary, an archive explorer, a dependency map, and side-by-side comparison. Evidence, inferences, coverage, and parser control states appear separately. [Northstar walkthrough](../examples/WALKTHROUGH.md) · [Workspace gallery](WORKSPACE.md).
 
 ## Authenticode regression coverage

@@ -29,6 +29,12 @@ LANDLOCK_ACCESS_FS_REFER = 1 << 13
 LANDLOCK_ACCESS_FS_TRUNCATE = 1 << 14
 
 LANDLOCK_RULE_PATH_BENEATH = 1
+LANDLOCK_CREATE_RULESET_VERSION = 1
+MINIMUM_ABI = 3  # Older ABIs cannot enforce TRUNCATE outside the workspace.
+
+
+class UnsupportedLandlock(OSError):
+    """The kernel cannot enforce the complete required filesystem policy."""
 
 READ_EXEC = (
     LANDLOCK_ACCESS_FS_EXECUTE
@@ -61,15 +67,21 @@ class landlock_path_beneath_attr(ctypes.Structure):
     _fields_ = [("allowed_access", ctypes.c_uint64), ("parent_fd", ctypes.c_int32)]
 
 
+def _require_supported_abi(libc: ctypes.CDLL) -> None:
+    abi = libc.syscall(SYS_LANDLOCK_CREATE_RULESET, None, 0, LANDLOCK_CREATE_RULESET_VERSION)
+    if abi < 0:
+        raise UnsupportedLandlock(ctypes.get_errno(), "Landlock ABI query failed")
+    if abi < MINIMUM_ABI:
+        raise UnsupportedLandlock(f"Landlock ABI {abi} is below required ABI {MINIMUM_ABI}")
+
+
 def landlock_available() -> bool:
     if sys.platform != "linux":
         return False
-    libc = ctypes.CDLL(None, use_errno=True)
-    attr = landlock_ruleset_attr(HANDLED)
-    fd = libc.syscall(SYS_LANDLOCK_CREATE_RULESET, ctypes.byref(attr), ctypes.sizeof(attr), 0)
-    if fd < 0:
+    try:
+        _require_supported_abi(ctypes.CDLL(None, use_errno=True))
+    except UnsupportedLandlock:
         return False
-    os.close(fd)
     return True
 
 
@@ -77,6 +89,7 @@ def apply_landlock(workdir: Path, allow_paths: list[Path]) -> None:
     if sys.platform != "linux":
         raise OSError("landlock is Linux-only")
     libc = ctypes.CDLL(None, use_errno=True)
+    _require_supported_abi(libc)
     if libc.prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0:
         raise OSError(ctypes.get_errno(), "PR_SET_NO_NEW_PRIVS failed")
     attr = landlock_ruleset_attr(HANDLED)

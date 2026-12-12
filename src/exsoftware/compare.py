@@ -209,25 +209,66 @@ PATH_LABEL = {"content_changed": "Different recorded content", "before_only": "L
 
 
 def render_text(diff):
-    lines = ["ExSoftware / Version comparison", diff["notice"]]
-    summary = diff.get("summary", {})
-    if summary:
-        lines.extend([IDENTITY_LABEL[summary["identity"]], f'{summary["size_delta"]:+,} bytes'])
+    summary = diff["summary"]
+    lines = [
+        "ExSoftware / Version comparison",
+        f'{IDENTITY_LABEL[summary["identity"]]} ({summary["size_delta"]:+,} bytes)',
+        diff["notice"],
+    ]
     for side in ("before", "after"):
         version = diff[side]
-        lines.extend(["", f'{side.upper()}  {version["name"]}',
-                      f'{version["type"]} / {version["size"]:,} bytes / {version.get("coverage", "unknown")}',
-                      f'SHA-256  {version["hashes"].get("sha256", "unavailable")}',
-                      "Parser containment  " + canonical(version["isolation"]),
-                      *("  " + gap for gap in version["gaps"])])
-    if diff.get("archive_changes"):
-        lines.extend(["", "Archive paths"])
-        for entry in diff["archive_changes"]:
-            lines.append("  " + PATH_LABEL[entry["state"]] + " / " + " > ".join(entry["path"]))
-    for change in diff["changes"]:
-        lines.extend(["", f"[{change['kind']}] {change['group']}"])
-        for side in ("before", "after"):
-            lines.extend(side + " " + canonical(row) for row in change[side])
+        iso = version["isolation"]
+        controls = iso.get("capabilities") or {}
+        containment = ", ".join(
+            f"{name.replace('_', ' ')} {state}" for name, state in sorted(controls.items())
+        ) or "unavailable"
+        lines.extend([
+            f'{side.title()}  {_display(version["name"])} '
+            f'({version["type"]}, {version["size"]:,} bytes, coverage {version["coverage"]})',
+            f"  Containment  {containment}",
+        ])
+        if version["gaps"]:
+            lines.append(f'  {len(version["gaps"])} coverage note(s)')
+            lines.extend("    " + _display(gap) for gap in version["gaps"][:2])
+
+    for group in ("Inferred capabilities", "Dependencies"):
+        change = next((item for item in diff["changes"] if item["group"] == group), None)
+        if change:
+            lines.extend(["", group])
+            for side in ("after", "before"):
+                items = change[side]
+                for row in items[:5]:
+                    value = row["value"]
+                    scope = value["source"]
+                    if isinstance(scope, dict):
+                        scope = scope["path"]
+                    label = value.get("statement") or value["name"]
+                    lines.append(f"  {side.title()}  {_display(label)} ({_display(scope)})")
+                if len(items) > 5:
+                    lines.append(f"  {side.title()}  {len(items) - 5} more")
+
+    paths = diff["archive_changes"]
+    if paths:
+        lines.extend(["", f"Archive paths ({len(paths)} changed)"])
+        for entry in paths[:8]:
+            lines.append(f'  {PATH_LABEL[entry["state"]]} / {_display(" > ".join(entry["path"]))}')
+        if len(paths) > 8:
+            lines.append(f"  {len(paths) - 8} more paths")
+
+    other = [change for change in diff["changes"]
+             if change["group"] not in {"Inferred capabilities", "Dependencies", "Archive members"}]
+    if other:
+        lines.extend(["", f"Other evidence changes ({len(other)} groups)"])
+        for change in other[:5]:
+            lines.append(f'  {change["group"]} ({len(change["before"])} before, {len(change["after"])} after)')
     if not diff["changes"]:
-        lines.append("No differences in the selected evidence. Check hashes and coverage above.")
+        lines.append("No differences in the selected evidence. Check file identity and coverage above.")
+    lines.append("Use --json for hashes, full differences, and evidence references.")
     return "\n".join(lines)
+
+
+def _display(value: str) -> str:
+    """Keep untrusted names and evidence on a single terminal line."""
+    prefix = value[:160]
+    cleaned = "".join(char if char.isprintable() else ascii(char)[1:-1] for char in prefix)
+    return cleaned + ("..." if len(value) > len(prefix) else "")

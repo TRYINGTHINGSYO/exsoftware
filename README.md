@@ -4,12 +4,26 @@
 
 ExSoftware is a local static analysis tool for inspecting files and comparing two versions side by side. Follow a changed member into a nested archive, trace a new import to its source, and see which parts of the file the parsers could cover. Use the browser workspace or export a report from the command line.
 
-[![Source checks on preview](https://github.com/TRYINGTHINGSYO/exsoftware/actions/workflows/ci.yml/badge.svg?branch=preview&event=push)](https://github.com/TRYINGTHINGSYO/exsoftware/actions/workflows/ci.yml?query=branch%3Apreview)
 [![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2870b2)](LICENSE)
 [![Python 3.11 and newer](https://img.shields.io/badge/python-3.11%2B-3776ab)](pyproject.toml)
-[![Prerelease v0.6.0-preview.1](https://img.shields.io/badge/prerelease-v0.6.0--preview.1-6b52a3)](https://github.com/TRYINGTHINGSYO/exsoftware/releases/tag/v0.6.0-preview.1)
 
-**[Download the source prerelease](https://github.com/TRYINGTHINGSYO/exsoftware/releases/tag/v0.6.0-preview.1)** · [Try the Northstar walkthrough](examples/WALKTHROUGH.md) · [Browse the workspace guide](docs/WORKSPACE.md) · [Open an example comparison report](examples/reports/northstar-update.comparison.json)
+**[Install ExSoftware on Windows](docs/INSTALL.md)** · [Try the Northstar walkthrough](examples/WALKTHROUGH.md) · [Browse the workspace guide](docs/WORKSPACE.md)
+
+## Windows x64 · v0.6.0 beta
+
+**[Download the portable ZIP](https://github.com/TRYINGTHINGSYO/exsoftware/releases/download/v0.6.0/ExSoftware-win-x64.zip)** · [SHA-256 file](https://github.com/TRYINGTHINGSYO/exsoftware/releases/download/v0.6.0/ExSoftware-win-x64.zip.sha256) · [Release notes](https://github.com/TRYINGTHINGSYO/exsoftware/releases/tag/v0.6.0)
+
+**Unsigned beta.** The build has no independent attestation. The runtime reported **degraded network verification**. This ZIP passed both standard-user smoke tests. Its cross-guest verification stopped before the matrix. The earlier 16 passes apply only to `8470917`. Use an independently isolated environment if network separation is required. [Verification scope](docs/SECURITY_LIMITATIONS.md)
+
+1. In the download folder, run `(Get-FileHash .\ExSoftware-win-x64.zip -Algorithm SHA256).Hash` in PowerShell. Stop if it differs from the SHA-256 below.
+2. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) **14.51.36247.0 or newer**. Python is included.
+3. Extract the entire ZIP into a new writable folder. Run `ExSoftware.cmd` as a standard user and open the private local link it prints. Keep the terminal open while working. Close it to stop the service.
+
+```text
+4b915c4db39e9f41afac17d47b95f9d27ec6b12a41cbf476a89da3713d1aaf22
+```
+
+[Installation details](docs/INSTALL.md) · [Redistribution notices](docs/BETA_DISTRIBUTION.md) · [Private vulnerability reporting](SECURITY.md)
 
 ## See it in action
 
@@ -27,7 +41,7 @@ Open Northstar v2 in the light workspace to review its file identity, archive st
 
 ## Run from source
 
-Download and extract the [source prerelease](https://github.com/TRYINGTHINGSYO/exsoftware/releases/tag/v0.6.0-preview.1), then open a terminal in the extracted directory. ExSoftware requires Python 3.11 or newer. Hosted checks cover Python 3.11 and 3.14 on Ubuntu 24.04 and Windows Server 2025.
+Download and extract the v0.6.0 source archive, then open a terminal in that directory. ExSoftware requires Python 3.11 or newer. The GitHub test matrix covers Python 3.11 and 3.14 on Ubuntu 24.04 and Windows Server 2025. [Release downloads](https://github.com/TRYINGTHINGSYO/exsoftware/releases/tag/v0.6.0)
 
 **Windows PowerShell**
 
@@ -39,7 +53,7 @@ py -3.14 -m venv .venv
 
 **Linux or WSL**
 
-Use a Python installation with virtual environment support. On Ubuntu, install the matching `python3-venv` package if needed.
+Use a Python installation with virtual environment support. The Linux parser workers require x86-64 and the system libseccomp library. On Ubuntu, install libseccomp2 if it is missing. Install the matching `python3-venv` package if needed.
 
 ```sh
 python3 -m venv .venv
@@ -61,11 +75,13 @@ exsoftware compare examples/northstar-v1.zip examples/northstar-v2.zip --json -o
 exsoftware security-status
 ```
 
+Choose a new report path for `--output`. An existing file or link is preserved. An analysis that encounters parser failures returns a nonzero exit status and can still produce a partial report with diagnostic evidence.
+
 ## What the reports can tell you
 
 - **Evidence.** Inspect SHA-256 hashes, executable metadata, imports, selected strings, and changes in supported ZIP-family member paths. Evidence references trace observations back to recorded fields.
 - **Inferred capabilities.** Rules interpret observations and show their basis. A socket import supports an inference about possible network use. Runtime behavior requires separate evidence.
-- **Coverage.** Parsers inspect PE, ELF, Mach-O, ZIP-family archives, OLE documents, PDF, images, and scripts. Depth varies by format, input, and resource budgets. Authenticode reports the embedded image digest and CMS signature checks separately from certificate trust. Windows trust-chain validation, catalog signing, and revocation are outside the preview's coverage.
+- **Coverage.** Parsers inspect PE, ELF, Mach-O, ZIP-family archives, OLE documents, PDF, images, and scripts. Depth varies by format, input, and resource budgets. Authenticode reports the embedded image digest and CMS signature checks separately from certificate trust. Windows trust-chain validation, catalog signing, and revocation are outside v0.6.0 coverage.
 
 See the [report schema](docs/SCHEMA.md), [comparison format](docs/COMPARISON.md), and [API documentation](docs/API.md).
 
@@ -76,13 +92,14 @@ Use ExSoftware for local file inspection and evidence-linked review of two versi
 - **Ghidra** provides a reverse-engineering workspace for disassembly, decompilation, and program analysis. [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
 - **capa** applies a dedicated ruleset to identify executable capabilities. It also accepts supported dynamic reports. [capa](https://mandiant.github.io/capa/)
 - **diffoscope** recursively compares files, archives, and directories, with detailed output for reproducible-build investigations. [diffoscope](https://diffoscope.org/)
+- **malcontent** uses YARA-X and risk-weighted differences to look for supply-chain threats. Use ExSoftware alongside it for local, evidence-linked review of named entries in a vendor ZIP and explicit parser coverage. [malcontent](https://github.com/chainguard-dev/malcontent)
 - **VirusTotal** aggregates scanner results and other signals through an online service. Public submissions and their results are shared according to its service model. [VirusTotal documentation](https://docs.virustotal.com/docs/how-it-works)
 
 ## Security and containment
 
-ExSoftware parses files without executing submitted programs. The browser service binds to loopback and uses a private session token. Parser reports distinguish enforced, degraded, unsupported, and failed controls. Static inspection cannot determine whether a file is safe to run. Use benign inputs while evaluating the preview and review exports for private paths or strings before sharing them.
+ExSoftware parses files without executing submitted programs. The browser service binds to loopback and uses a private session token. Parser reports distinguish enforced, degraded, unsupported, and failed controls. Static inspection cannot determine whether a file is safe to run. Review exports for private paths or strings before sharing them.
 
-Windows tests observed filesystem and child-process denial, while runtime network containment remains **degraded**. Independent UDP denial evidence is limited to tested paths inside one Windows guest. Windows traffic routed between machines remains unverified. On Linux under WSL2, network restriction and complete process-creation denial remain unverified. [Security model](docs/SECURITY_MODEL.md) · [Containment evidence](docs/RELEASE_READINESS.md) · [Report a vulnerability](SECURITY.md)
+Both Windows x64 QA guests passed standard-user smoke tests on `834b246`. The runtime network self-check reported **degraded**. The 16 cross-guest WFP passes belong to the previous `8470917` ZIP. The current cross-guest run aborted before the matrix. Linux workers require Landlock ABI 3 or later and the supported x86-64 seccomp policy. [Verification scope and limitations](docs/SECURITY_LIMITATIONS.md) · [Report a vulnerability](SECURITY.md)
 
 ## Develop and contribute
 

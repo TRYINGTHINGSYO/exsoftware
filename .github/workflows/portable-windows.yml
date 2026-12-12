@@ -35,15 +35,20 @@ jobs:
         shell: pwsh
         run: |
           Expand-Archive dist/a/ExSoftware-win-x64.zip dist/verify
-          $notices = @{
-            'LICENSE' = 'LICENSE'
-            'NOTICE' = 'NOTICE'
-            'packaging/licenses/pyelftools-0.33-construct.LICENSE' = 'licenses/pyelftools-0.33-construct.LICENSE'
+          $crtFiles = Get-ChildItem dist/verify/ExSoftware -Recurse -Include vcruntime140.dll,vcruntime140_1.dll
+          if ($crtFiles) { throw "Portable ZIP contains the separate Microsoft runtime" }
+          & dist/verify/ExSoftware/CheckRuntime.cmd
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $notices = @{ 'LICENSE' = 'LICENSE'; 'NOTICE' = 'NOTICE' }
+          foreach ($notice in Get-ChildItem packaging/licenses -Filter '*.LICENSE' -File) {
+            $notices["packaging/licenses/$($notice.Name)"] = "licenses/$($notice.Name)"
           }
           foreach ($source in $notices.Keys) {
             $expected = (Get-Content -LiteralPath $source -Raw).Replace("`r`n", "`n")
             $actual = Get-Content -LiteralPath (Join-Path dist/verify/ExSoftware $notices[$source]) -Raw
             if ($expected -cne $actual) { throw "Portable notice differs: $source" }
           }
+          $shortcutSource = Get-Content -Raw -LiteralPath dist/verify/ExSoftware/DesktopShortcut.py
+          if ($shortcutSource.Contains("`r")) { throw "Python shortcut helper has noncanonical line endings" }
           & dist/verify/ExSoftware/runtime/python.exe -I packaging/smoke.py
           exit $LASTEXITCODE
