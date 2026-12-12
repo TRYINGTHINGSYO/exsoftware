@@ -1,6 +1,6 @@
 # Product readiness
 
-**Ready for local evaluation and contributor review. Public release remains on hold.**
+**The [v0.6.0 beta](BETA_DISTRIBUTION.md) is for evaluation. Stable distribution remains on hold.**
 
 The developed workflow answers a concrete question. Compare an old distribution with an update, follow changed entries to their nested archive paths, and inspect the dependency and other evidence that changed. Capability inferences and missing coverage stay visible alongside those differences.
 

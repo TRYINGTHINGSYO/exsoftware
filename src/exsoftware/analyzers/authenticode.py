@@ -304,7 +304,7 @@ def _parse_signed_data(der: bytes) -> dict[str, Any]:
     }
 
 
-def _parse_encap(data: bytes) -> tuple[str | None, bytes | None]:
+def _parse_encap(data: bytes) -> tuple[str, bytes | None, bytes | None]:
     pos = 0
     oid_t, pos = _next(data, pos)
     if oid_t[0] != 0x06:
@@ -484,7 +484,6 @@ def _match_signer(certs: list[Any], signer_info: dict[str, Any]) -> Any | None:
 
 
 def _verify_signer(cert: Any, signed: dict[str, Any]) -> bool:
-    from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.asymmetric import dsa, ec, ed25519, padding, rsa
 
     info = signed.get("signer_info") or {}
@@ -513,6 +512,7 @@ def _verify_signer(cert: Any, signed: dict[str, Any]) -> bool:
             "1.2.840.113549.1.1.12": "sha384",
             "1.2.840.113549.1.1.13": "sha512",
         }.get(signature_algorithm)
+        scheme: padding.AsymmetricPadding
         if signature_algorithm == OID_RSA_ENCRYPTION or rsa_hash == algorithm:
             scheme = padding.PKCS1v15()
         elif signature_algorithm == "1.2.840.113549.1.1.10":

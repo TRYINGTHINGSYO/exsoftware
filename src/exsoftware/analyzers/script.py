@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 import re
+from typing import Any
 
 from ..models import Evidence, Finding
 from .base import Analyzer
@@ -30,6 +31,15 @@ _CALL_NOTES = {
     "ctypes.windll": "Calls native Windows DLLs.",
     "ctypes.cdll": "Calls native libraries.",
 }
+
+
+# Direct, unquoted pipeline syntax only. This is an evidence pattern, not a
+# shell parser. Avoid matching comments, quoted examples, or arbitrary commands.
+_DOWNLOAD_PIPE = re.compile(
+    r"(?m)^[ \t]*(?:curl|wget)(?:[ \t]+-[\w-]{1,40}){0,8}"
+    r"[ \t]+https?://[^\s|;'\x22\x60$<>\\]{1,1024}[ \t]*\|[ \t]*"
+    r"(?:sh|bash|dash)(?:[ \t]+-s)?[ \t]*(?=\r?$|#)",
+)
 
 
 class ScriptAnalyzer(Analyzer):
@@ -80,6 +90,27 @@ class ScriptAnalyzer(Analyzer):
         if kind == "batch":
             details["batch_flags"] = _batch_scan(text)
 
+        if kind == "shell":
+            evidence = []
+            last_offset, line = 0, 1
+            for match in _DOWNLOAD_PIPE.finditer(text):
+                line += text.count("\n", last_offset, match.start())
+                last_offset = match.start()
+                evidence.append(Evidence(
+                    kind="string", summary="Direct download-to-shell pipeline",
+                    analyzer=self.name, location=f"line {line}", value=match.group().strip()[:240],
+                ))
+                if len(evidence) == 20:
+                    break
+            if evidence:
+                findings.append(Finding(
+                    id="script.shell-download-pipe",
+                    title="Network download piped to a shell",
+                    summary="A direct shell pipeline can hand a network response to an interpreter.",
+                    category="script", severity="medium", confidence="medium", analyzer=self.name,
+                    tags=["capabilities"], evidence=evidence,
+                ))
+
         if not findings:
             findings.append(
                 Finding(
@@ -123,7 +154,7 @@ def _looks_js(text: str) -> bool:
 
 
 def _python_ast(text: str) -> dict:
-    info = {"parsed": False, "imports": [], "calls": [], "error": None}
+    info: dict[str, Any] = {"parsed": False, "imports": [], "calls": [], "error": None}
     try:
         tree = ast.parse(text)
     except SyntaxError as exc:
@@ -229,7 +260,7 @@ def _powershell_scan(text: str) -> dict:
 
 
 def _ps_findings(analyzer: ScriptAnalyzer, ps: dict) -> list[Finding]:
-    findings = []
+    findings: list[Finding] = []
     labels = {
         "iex": ("PowerShell Invoke-Expression", "Can run a string as PowerShell."),
         "encoded": ("EncodedCommand", "The real script is encoded and worth decoding separately."),

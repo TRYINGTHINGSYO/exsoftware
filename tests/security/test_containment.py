@@ -17,15 +17,8 @@ import pytest
 from exsoftware.content import content_id_from_bytes
 from exsoftware.context import load_from_bytes
 from exsoftware.isolate.runner import IsolatedAnalyzerRunner
-from exsoftware.isolate.test_analyzers import (
-    IsolateNetworkAnalyzer,
-    IsolateReadOutsideAnalyzer,
-    IsolateSpawnAnalyzer,
-    IsolateStderrFloodAnalyzer,
-    IsolateStdoutFloodAnalyzer,
-    IsolateSymlinkAnalyzer,
-    IsolateWriteOutsideAnalyzer,
-)
+from exsoftware.isolate.diagnostic_analyzers import IsolateNetworkAnalyzer, IsolateReadOutsideAnalyzer, IsolateSpawnAnalyzer, IsolateWriteOutsideAnalyzer
+from exsoftware.isolate._qa.analyzers import IsolateStderrFloodAnalyzer, IsolateStdoutFloodAnalyzer, IsolateSymlinkAnalyzer
 from exsoftware.limits import RecursionLimits
 
 

@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from .linux_seccomp import apply_parser_filter, seccomp_available
 from .policy import IsolationPolicy
 
 
@@ -44,9 +45,14 @@ def apply_unix_restrictions(
     Must run before hostile sample bytes are parsed. Failures are returned as
     ``failed`` / ``unsupported`` rather than swallowed into a silent success.
     """
+    # A network namespace is supplemental where already permitted. Attach the
+    # mandatory filter before Landlock limits access to the system library.
+    _apply_unshare_net()
+    seccomp = apply_parser_filter()
     results = {
         "session": _session_result(),
-        "network": _apply_unshare_net(),
+        "network": seccomp,
+        "process_creation": seccomp,
         "filesystem": _apply_landlock(workdir, allow_paths),
         "memory": _apply_rlimit_as(max_memory_bytes),
         "cpu": _apply_rlimit_cpu(max_cpu_seconds),
@@ -85,17 +91,13 @@ def _apply_landlock(workdir: Path, allow_paths: list[Path]) -> str:
     if sys.platform != "linux":
         return "unsupported"
     try:
-        from .landlock import apply_landlock, landlock_available
-    except Exception:
-        return "unsupported"
-    try:
-        available = landlock_available()
-    except Exception:
-        return "unsupported"
-    if not available:
+        from .landlock import UnsupportedLandlock, apply_landlock
+    except ImportError:
         return "unsupported"
     try:
         apply_landlock(workdir, allow_paths)
+    except UnsupportedLandlock:
+        return "unsupported"
     except OSError:
         return "failed"
     return "applied"
@@ -157,6 +159,7 @@ def describe_unix_support() -> dict[str, Any]:
     info: dict[str, Any] = {
         "platform": sys.platform,
         "unshare_net": False,
+        "seccomp": seccomp_available(),
         "landlock": False,
         "rlimit": False,
     }

@@ -848,6 +848,17 @@ def _python_caps(report: Report, aid: str, py: dict) -> list[CapHit]:
 
 def _script_caps(report: Report, aid: str) -> list[CapHit]:
     hits: list[CapHit] = []
+    shell = [item for item in report.findings
+             if item.artifact_id == aid and item.rule_id == "SCRIPT.SH.DOWNLOAD_PIPE.001"]
+    if shell:
+        hits.append(CapHit(
+            "CAP.SCRIPT_EXECUTION.SH_DOWNLOAD_PIPE.001", "SCRIPT_EXECUTION",
+            "Shell pipeline can interpret a network response",
+            "An identified pipeline connects a download command directly to a shell.",
+            BEHAVIOR_NOT, "derived", aid, "Direct pipeline text in shell source.",
+            graph_ref(artifact_ids=[aid], finding_ids=[item.id for item in shell if item.id],
+                      rule_ids=["SCRIPT.SH.DOWNLOAD_PIPE.001"]),
+        ))
     ps = [
         item
         for item in report.findings

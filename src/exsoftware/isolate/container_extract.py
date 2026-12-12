@@ -14,6 +14,7 @@ from typing import Any
 
 from ..identify import refine_zip_type_from_names
 from .container_protocol import BLOB_DIR, slot_name
+from .protocol import qa_hooks_enabled
 
 RECURSE_TYPES = {"zip", "jar", "apk", "wheel"}
 
@@ -26,7 +27,7 @@ def _is_traversal(name: str) -> bool:
 
 
 def run_extract(request: dict[str, Any], workdir: Path) -> dict[str, Any]:
-    hook = request.get("test_hook") if os.environ.get("EXSOFTWARE_ISOLATE_TEST") == "1" else None
+    hook = request.get("test_hook") if qa_hooks_enabled() else None
     if hook == "hang":
         while True:
             time.sleep(60)

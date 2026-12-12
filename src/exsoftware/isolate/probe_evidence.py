@@ -7,6 +7,7 @@ an OS containment capability of ``enforced``.
 
 from __future__ import annotations
 
+import errno
 from typing import Any
 
 from .protocol import REASON_SPAWN_FAILED
@@ -284,6 +285,8 @@ def evaluate_process_creation(
             "unsupported",
             "No OS containment mechanism; process creation cannot be enforced",
         )
+    if mech == "unix-preexec" and claimed == "enforced" and details.get("errno") != errno.EPERM:
+        return "degraded", "Process probe did not observe explicit kernel denial"
     if claimed in {"enforced", "degraded"}:
         return claimed, "CreateProcess/Popen failed in the child"
     return claimed, "CreateProcess/Popen failed in the child; no process-creation limit was claimed"

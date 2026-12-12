@@ -117,9 +117,9 @@ def apply_cached_grant(
         cache.record_failure(exc)
         raise
     if not ok:
-        exc = OSError(f"ACL grant failed for {key}")
-        cache.record_failure(exc)
-        raise exc
+        failure = OSError(f"ACL grant failed for {key}")
+        cache.record_failure(failure)
+        raise failure
     write_acl_success_marker(marker, succeeded=True)
     cache.record_success(key)
     return True

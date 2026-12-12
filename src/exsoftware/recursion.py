@@ -3,7 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .identify import identify_bytes, refine_zip_type_from_names
-from .limits import RecursionLimits
 from .models import Evidence, Finding
 
 ZIP_TYPES = {"zip", "jar", "apk", "wheel", "docx", "xlsx", "pptx"}

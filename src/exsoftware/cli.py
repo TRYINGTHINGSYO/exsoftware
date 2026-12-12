@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -33,11 +34,11 @@ def main(argv: list[str] | None = None) -> int:
     analyze.add_argument("--max-ratio", type=float, default=RecursionLimits.max_compression_ratio)
     analyze.add_argument("--timeout", type=float, default=RecursionLimits.analyzer_timeout_seconds)
 
-    compare = sub.add_parser("compare", help="Compare recorded evidence across two files")
-    compare.add_argument("before", type=Path)
-    compare.add_argument("after", type=Path)
-    compare.add_argument("--json", action="store_true")
-    compare.add_argument("-o", "--output", type=Path)
+    comparison_parser = sub.add_parser("compare", help="Compare recorded evidence across two files")
+    comparison_parser.add_argument("before", type=Path)
+    comparison_parser.add_argument("after", type=Path)
+    comparison_parser.add_argument("--json", action="store_true")
+    comparison_parser.add_argument("-o", "--output", type=Path)
 
     serve = sub.add_parser("serve", help="Open the local report UI")
     serve.add_argument("--host", default="127.0.0.1")
@@ -54,23 +55,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "compare":
         from .compare import compare, comparison_input, render_text as comparison_text
         try:
-            if args.output and args.output.resolve() in (args.before.resolve(), args.after.resolve()):
-                parser.error("Choose an output separate from the inputs")
+            if args.output is not None:
+                _require_new_output(args.output)
             comparison = ComparisonAnalysis()
             if not args.json and sys.stderr.isatty():
                 print("Inspecting the before version", file=sys.stderr)
-            before = comparison_input(analyze_path(args.before, comparison=comparison))
+            before_report = analyze_path(args.before, comparison=comparison)
             if not args.json and sys.stderr.isatty():
                 print("Inspecting the after version", file=sys.stderr)
-            after = comparison_input(analyze_path(args.after, comparison=comparison))
-            diff = compare(before, after)
+            after_report = analyze_path(args.after, comparison=comparison)
+            diff = compare(comparison_input(before_report), comparison_input(after_report))
             text = json.dumps(diff, indent=2) if args.json else comparison_text(diff)
-            if args.output:
-                with args.output.open("x", encoding="utf-8") as out:
-                    out.write(text + "\n")
+            if args.output is not None:
+                _write_new_output(args.output, text + "\n")
             else:
                 print(text)
-            return 0
+            return _analysis_status(before_report, after_report)
         except (OSError, ValueError) as exc:
             print(f"Comparison failed: {exc}", file=sys.stderr)
             return 1
@@ -86,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
 
 def _analyze(args: argparse.Namespace) -> int:
     path: Path = args.path
-    if not path.exists():
+    if not path.expanduser().exists():
         print(f"error: file not found: {path}", file=sys.stderr)
         return 2
     limits = RecursionLimits(
@@ -99,19 +99,62 @@ def _analyze(args: argparse.Namespace) -> int:
         analyzer_timeout_seconds=args.timeout,
     )
     try:
+        if args.output is not None:
+            _require_new_output(args.output)
         report = analyze_path(path, max_bytes=args.max_bytes, limits=limits)
+        text = json.dumps(report.to_dict(), indent=2, default=str) if args.json else render_text(report)
+        if args.output is not None:
+            _write_new_output(args.output, text)
     except Exception as exc:
         print(f"error: analysis failed: {exc}", file=sys.stderr)
         return 1
-    text = json.dumps(report.to_dict(), indent=2, default=str) if args.json else render_text(report)
-    if args.output:
-        args.output.write_text(text, encoding="utf-8")
     if args.json and not args.output:
         print(text)
     elif not args.json:
         print(text)
     elif args.json and args.output:
         print(f"wrote {args.output}")
+    return _analysis_status(report)
+
+
+def _require_new_output(path: Path) -> None:
+    # NTFS streams can be created on an existing input under a different name.
+    if sys.platform == "win32":
+        is_reserved = getattr(os.path, "isreserved", None)
+        reserved = is_reserved(str(path)) if is_reserved is not None else path.is_reserved()
+        if reserved or ":" in str(path)[len(path.drive):]:
+            raise ValueError(f"Report output must be a regular file path: {path}")
+    try:
+        path.lstat()
+    except FileNotFoundError:
+        return
+    raise FileExistsError(f"Report output already exists. Choose a new path: {path}")
+
+
+def _write_new_output(path: Path, text: str) -> None:
+    # Exclusive creation is the actual guard, including names created after
+    # the early check and hard links that resolve to a different pathname.
+    _require_new_output(path)
+    with path.open("x", encoding="utf-8") as out:
+        out.write(text)
+
+
+def _analysis_status(*reports: Report) -> int:
+    failures = {"failed", "timeout", "terminated"}
+    failed = sum(
+        run.status in failures or bool(run.errors or run.details.get("error"))
+        for report in reports
+        for run in report.analyzer_runs
+    )
+    failed += sum(
+        worker.get("status") in failures
+        for report in reports
+        for worker in report.limits.get("isolation", {}).get("workers", ())
+        if worker.get("worker_type") != "analyzer"
+    )
+    if failed:
+        print(f"Analysis incomplete. {failed} analysis operation(s) failed. See the report for details.", file=sys.stderr)
+        return 1
     return 0
 
 

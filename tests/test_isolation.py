@@ -19,16 +19,7 @@ from exsoftware.context import load_from_bytes
 from exsoftware.isolate.process import pid_alive
 from exsoftware.isolate.protocol import PROTOCOL_NAME, PROTOCOL_VERSION
 from exsoftware.isolate.runner import IsolatedAnalyzerRunner
-from exsoftware.isolate.test_analyzers import (
-    IsolateExitAnalyzer,
-    IsolateHangAnalyzer,
-    IsolateInvalidJsonAnalyzer,
-    IsolateOversizedAnalyzer,
-    IsolateRaiseAnalyzer,
-    IsolateSegfaultAnalyzer,
-    IsolateSpawnHangAnalyzer,
-    IsolateWrongProtocolAnalyzer,
-)
+from exsoftware.isolate._qa.analyzers import IsolateExitAnalyzer, IsolateHangAnalyzer, IsolateInvalidJsonAnalyzer, IsolateOversizedAnalyzer, IsolateRaiseAnalyzer, IsolateSegfaultAnalyzer, IsolateSpawnHangAnalyzer, IsolateWrongProtocolAnalyzer
 from exsoftware.isolate.validate import ProtocolError, validate_response
 from exsoftware.limits import RecursionLimits
 from exsoftware.models import ANALYZER_STATUSES, Report
