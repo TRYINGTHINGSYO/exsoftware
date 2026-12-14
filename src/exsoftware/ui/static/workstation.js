@@ -278,7 +278,7 @@
     <p>${esc(ins.op+" "+ins.args)} · ${ins.kind} · ${incoming.length} incoming references to ${esc(fn.name)} ${a.view?"from decoded rows on this page":"in primary build"}</p>${query}
     <details><summary>Provenance and evidence IDs</summary><p>Instruction &nbsp; ${ins.id}<br>Function &nbsp; ${(side?match(fn):fn).id}<br>Binary &nbsp; ${r.sha256}<br>Run &nbsp; ${r.id}<br>Capstone package ${esc(r.config.package)} · binding ${esc(r.binding)} · ${esc(isolation.mechanism)} · network verification ${esc(isolation.capabilities.network_restriction)}<br>${id?`Ghidra ${esc(id.engine)} · matched by digest and entry address · external isolation unknown · ${id.document_sha256}`:"No Ghidra export"}</p></details>
     ${h?`<details open><summary>Haxy · ${esc(h.repository)} · ${h.archived?"archived":"imported"} · build association unverified</summary><p>${esc(h.source.path)} · lines ${h.source.lines.join("–")} · parent ${h.source.parent_index} · ${h.source.snapshot_commit}</p><pre>${esc(h.excerpt)}</pre></details>`:""}
-    ${a.session&&!a.view?`<details><summary>Local explanation</summary><p>Send up to 24 instructions per side to local Ollama with qwen3.5:4b. Only saved reviews are eligible. No automatic downloads.</p><div class="lab-links"><label><input type="checkbox" id="lab-gpu"> Partial GPU</label><button id="lab-ask">${b?.session&&match(fn)?"Explain change":"Explain function"}</button></div></details>`:""}`;
+    ${a.session&&!a.view?`<details><summary>Local explanation</summary><p>Send up to 24 instructions per side to local Ollama with qwen3.5:4b. Function explanations sample entry, exit and control flow; change explanations retain the initial rows. Samples may omit critical logic. Only saved reviews are eligible. No automatic downloads.</p><div class="lab-links"><label><input type="checkbox" id="lab-gpu"> Partial GPU</label><button id="lab-ask">${b?.session&&match(fn)?"Explain change":"Explain function"}</button></div></details>`:""}`;
   }
   function reportLine(r,n){
     const amount=r.view?r.total.toLocaleString()+" candidates":r.functions.length+" functions";
@@ -344,7 +344,8 @@
     if(x.id==="lab-ask")task(async()=>{
       const other=b?.session && match(fn)?b.session:"";
       const result=await api(`explain?session=${a.session}&symbol=${fn.id}&other=${other}&gpu=${el("gpu").checked}`,null,true);
-      el("note").innerHTML=`<strong>Local interpretation · ${esc(result.model)}</strong><p>${esc(result.inference)}</p>
+      const coverage=(result.coverage||[]).map(c=>`${c.side===0?"Selected/Before":"After"}: ${c.provided}/${c.decoded} decoded instructions${c.partial?" (partial decoding)":""}`).join(" · ");
+      el("note").innerHTML=`<strong>Local interpretation · ${esc(result.model)}</strong><p>Evidence context: ${esc(coverage)}</p><p>${esc(result.inference)}</p>
         <p>Uncertainty · ${esc(result.uncertainty)}</p><p>Observed instructions · citations checked, interpretation unverified</p><div class="lab-links">`+
         result.sources.map(s=>{
           const f=s.side?match(fn):fn, n=f.instructions.findIndex(i=>i.id===s.id);
