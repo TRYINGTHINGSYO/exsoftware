@@ -13,3 +13,11 @@ Relevant partials are independent stripped discovery (all three deferred), uncer
 Implementation 21e60a9ff6a6dc0cbbe26c54e12fc60a69f67beb. Enabled workstation branch push and PR checks. Matrix installs dev and workstation extras. Runtime audit includes workstation packages. Windows Python 3.14.4 with Capstone 5.0.9 and psutil 7.2.2 passed 10 workstation tests and the Node graph regression. Hosted execution awaits the push. No local blocker.
 
 Next action — collect untouched analyzer and browser baselines for three independent stripped programs and frozen 10/50/100 MiB builds before any budget edit.
+
+## 2 · Unmodified baseline
+
+Implementation 4c8f13d21f2e87a1165ef3200980e3af7a1319b7. Before any limit edits, b8040a0 produced 26 cold attempts and 10 cached repeats. See docs/benchmarks/phase-3a-before.json for identities, settings and individual process-tree measurements. CPack returned 237 candidates with gaps. qBittorrent, Deno and 50/100 MiB synthetic uploads all failed with HTTP 413. No real-world labels. The 10 MiB build returned 144 starts (53 correct, 91 extras, 11,493 missed) at 12,000 instructions. Parent cProfile measured 1.734 s waiting in 2.208 s. Primary unwind fragments and chained ranges need distinguishing. Ten workstation tests and builder/harness lint passed. GitHub run 49238935069 started for checkpoint 1.
+
+Local frozen inputs are in work/fixtures and work/programs of A:/Conversation Files/2026-12-14/files-pasted-by-the-user-exsoftware. Use identical bytes for repeat trials. No file-cache flush. No binary checked into Git.
+
+Next action — introduce separate bounded input, discovery, detail and response budgets without relaxing process controls.
