@@ -1,0 +1,163 @@
+{
+  "revision": "e3e0b11102cf2af2d89e9df62220c5d41262999f",
+  "windows_suite": {
+    "passed": 470,
+    "skipped": 32,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 147.743
+  },
+  "core_smoke": "Pass. Inspection, comparison, report downloads, graph, history, settings and authentication checks in tests/browser_smoke.py. Fresh venv resolved the current checkout for isolated Python.",
+  "function_lab": {
+    "seconds_including_screenshots": 5.188423199986573,
+    "passed": true,
+    "browser": "148.0.7778.96"
+  },
+  "comparison": {
+    "base": "c76703c",
+    "before_sha256": "0d5c47ee6e16d46100ddcea0029f42bb9a880137704437e3c6313d65b9055dd9",
+    "after_sha256": "0d5c47ee6e16d46100ddcea0029f42bb9a880137704437e3c6313d65b9055dd9",
+    "summary": {
+      "identity": "different_sha256",
+      "size_delta": 23,
+      "reported_groups": 13,
+      "inferred_groups": 1,
+      "archive_paths": 5
+    }
+  },
+  "old_db": {
+    "sessions": 10,
+    "functions": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "documents": [
+      [
+        "exsoftware.ghidra",
+        "haxy.citation"
+      ],
+      [
+        "exsoftware.ghidra"
+      ],
+      [],
+      [
+        "exsoftware.ghidra"
+      ],
+      [],
+      [
+        "exsoftware.ghidra",
+        "haxy.citation"
+      ],
+      [
+        "exsoftware.ghidra"
+      ],
+      [],
+      [
+        "exsoftware.ghidra"
+      ],
+      []
+    ]
+  },
+  "large_restart": {
+    "passed": true,
+    "count": 113665,
+    "va": "0x142d7a120",
+    "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+    "instruction_count": 212,
+    "function_id": "3a1eef21fc7e2f9e79bf13bf8d49aa7e9c38db9861643eadca29e1ac0f6ff42f",
+    "signature": "efb1a5af3dd9f5d5d916aa5e4da30a84c5f17c96cd65655ad5fec548417568fc"
+  },
+  "cancellation": {
+    "file": "100.exe.bin",
+    "bytes": 104897536,
+    "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+    "trials": [
+      {
+        "trial": 1,
+        "rss": {
+          "peak_bytes": 681353216,
+          "samples": 91,
+          "max_children": 8,
+          "denied": 0
+        },
+        "worker_pid": 20132,
+        "stage": "Indexing functions and decoding preview \u00b7 2.2 s \u00b7 169.8 MiB \u00b7 0 child processes",
+        "ui_s": 0.20301,
+        "banner": "Cancelled. No new result was saved.",
+        "resources": {
+          "stage": null,
+          "rss_mib": 171.6,
+          "children": 0
+        },
+        "probe": 415,
+        "workspace_removed": true,
+        "worker_exited": true,
+        "cancel_s": 0.22152,
+        "sessions": 0,
+        "analyses": 0,
+        "decoded": 0
+      },
+      {
+        "trial": 2,
+        "rss": {
+          "peak_bytes": 660176896,
+          "samples": 28,
+          "max_children": 8,
+          "denied": 0
+        },
+        "worker_pid": 14096,
+        "stage": "Hashing binary and checking decoder \u00b7 0.4 s \u00b7 164.8 MiB \u00b7 0 child processes",
+        "ui_s": 0.1944,
+        "banner": "Cancelled. No new result was saved.",
+        "resources": {
+          "stage": null,
+          "rss_mib": 168.1,
+          "children": 0
+        },
+        "probe": 415,
+        "workspace_removed": true,
+        "worker_exited": true,
+        "cancel_s": 0.2128,
+        "sessions": 0,
+        "analyses": 0,
+        "decoded": 0
+      },
+      {
+        "trial": 3,
+        "rss": {
+          "peak_bytes": 676528128,
+          "samples": 29,
+          "max_children": 8,
+          "denied": 0
+        },
+        "worker_pid": 20228,
+        "stage": "Indexing functions and decoding preview \u00b7 0.6 s \u00b7 185.4 MiB \u00b7 2 child processes",
+        "ui_s": 0.1853,
+        "banner": "Cancelled. No new result was saved.",
+        "resources": {
+          "stage": null,
+          "rss_mib": 168.1,
+          "children": 0
+        },
+        "probe": 415,
+        "workspace_removed": true,
+        "worker_exited": true,
+        "cancel_s": 0.20663,
+        "sessions": 0,
+        "analyses": 0,
+        "decoded": 0
+      }
+    ],
+    "median_s": 0.2128,
+    "worst_s": 0.22152
+  },
+  "environment_notes": "Initial sandboxed attempts could not start the browser. Reran both walkthroughs with the installed Chromium and the original AppContainer worker policy. Windows network status remains degraded."
+}
