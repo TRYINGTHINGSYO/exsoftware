@@ -20,6 +20,14 @@ If the current Python already has the dependencies, open **Start Function Lab.cm
 4. Select **Save evidence locally** before opening to retain decoded bytes, engines, settings, sidecar text, references and snapshots in the SQLite database at `~/.exsoftware/reviews/review-v1.sqlite3`. Override the directory with `EXSOFTWARE_REVIEW_DIR` before launch. No original file is stored wholesale. The database is plaintext. Protect it like source code. **Saved reviews** reopens recent single-build sessions. Reopen the first session and select the other build again to compare. The ordinary clear-history action only clears the original in-memory history.
 5. The local explanation control under an instruction requires a saved review, a separately installed local Ollama service at 127.0.0.1 port 11434 and locally installed qwen3.5:4b. Set OLLAMA_NO_CLOUD=1 for the server. Both sides must be saved and uniquely matched to request a change summary. Up to 24 instructions per side are sent only on request. CPU is the default. Partial GPU requests 12 layers, with actual allocation determined by Ollama. No automatic downloads. Click a cited address to verify each interpretation. The model can misread valid evidence.
 
+## Review a comparison report
+
+Choose **Open comparison report** in Function Lab or drop a saved BinDiff or Diaphora result database onto that button. Use a closed, standalone SQLite file up to 4 MiB. The view is separate from your binary review. It requires no source, symbols, build identifiers or installed comparison tools.
+
+Search either address, either name or a supplied description. Filter by the provider's category or the review status. Select a row to inspect the two reported endpoints. **Close report** discards the imported fields and returns to the previous review. Reports are never added to the saved evidence store. Cancel stops the current import and keeps the previous report available.
+
+The rows come from the external report. ExSoftware neither creates matches nor determines which instructions changed. There is no linked disassembly in this view. A ratio is distinct from a confidence score. Ambiguous endpoints, missing metadata, partial imports and unmatched rows require independent review. See [formats, licenses, limits and isolation](PHASE_3B_PROVIDERS.md).
+
 ## Large reviews
 
 Open the binary as usual. Larger indexes show at most 64 candidates per page. Search by name or hexadecimal address across the entire recovered index. Select a candidate to request its instructions from a fresh contained worker. Page and search do not launch workers. The service retains at most two live paged views. Expired views require reopening. Instruction-text search, unique-name comparison and local explanations require a fully loaded review.

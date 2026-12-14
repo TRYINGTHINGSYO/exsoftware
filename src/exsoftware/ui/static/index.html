@@ -79,11 +79,13 @@
             <section id="lab" hidden aria-labelledby="lab-title">
               <div class="lab-row">
                 <div><h1 id="lab-title" tabindex="-1">Function Lab</h1>
-                  <p>Static review · PE and ELF · 128 MiB per file</p></div>
+                  <p>PE and ELF · 128 MiB per binary · 4 MiB per comparison report</p></div>
                 <div class="lab-row">
                   <button id="lab-open" class="primary"><span data-icon="upload"></span>Open binary</button>
                   <button id="lab-compare" disabled><span data-icon="compare"></span>Compare binary</button>
                   <button id="lab-import" disabled>Import evidence</button>
+                  <button id="lab-results">Open comparison report</button>
+                  <input type="file" hidden id="lab-results-file" accept=".BinDiff,.diaphora,.db,.sqlite,.sqlite3">
                   <input type="file" multiple hidden id="lab-file">
                 </div>
               </div>
@@ -95,6 +97,35 @@
                 <output id="lab-meter" aria-live="polite"></output>
               </div>
               <div id="lab-banner" role="status"></div>
+              <section id="lab-evidence" aria-label="Imported comparison" hidden>
+                <div class="lab-info">
+                  <strong id="lab-source"></strong>
+                  <span id="lab-coverage"></span>
+                  <button id="lab-return">Close report</button>
+                </div>
+                <div id="lab-warning" class="lab-coverage" role="status"></div>
+                <div class="ev-layout">
+                  <aside class="lab-card">
+                    <div class="lab-label">Reported functions</div>
+                    <div class="ev-filter">
+                      <input id="lab-find" maxlength="128" type="search" placeholder="Find name, address or description" aria-label="Search imported results">
+                      <select id="lab-filter" aria-label="Filter imported results"></select>
+                      <div class="lab-row">
+                        <button id="lab-back" aria-label="Previous result page">Previous</button>
+                        <output id="lab-range-ev" aria-live="polite"></output>
+                        <button id="lab-forward" aria-label="Next result page">Next</button>
+                      </div>
+                    </div>
+                    <div id="lab-matches"></div>
+                  </aside>
+                  <article id="lab-pair" class="lab-card" aria-label="Reported pair" aria-live="polite"></article>
+                </div>
+                <details class="lab-block">
+                  <summary>Report identity and limits</summary>
+                  <p id="lab-digest"></p>
+                  <p>Only the saved result fields are shown. Names and descriptions longer than 180 characters are shortened. The file hash identifies the report alone. No binary identity, behavior or match has been verified. Imports stay in this tab until closed or replaced.</p>
+                </details>
+              </section>
               <div id="lab-summary"></div>
               <div id="lab-body" class="lab-layout" hidden>
                 <aside class="lab-card">
@@ -119,6 +150,7 @@
                 <h2>Choose a build to inspect</h2>
                 <p>Open a local executable to recover function candidates, follow direct calls and inspect the bytes behind each instruction. The program is never launched.</p>
                 <p>For pseudocode, select the executable together with its Ghidra JSON export, or import the export later. A Haxy citation can be attached as source context. Each new binary replaces the current selection on that side.</p>
+                <p>To review existing matches, drop a standalone BinDiff or Diaphora results database on Open comparison report (up to 4 MiB). No provider runs here.</p>
                 <p>Saving is optional. Saved reviews include decoded bytes, imported code and excerpts. They remain in your local review database after you close this tab.</p>
               </section>
             </section>
@@ -170,6 +202,7 @@
   <script src="/static/app.js"></script>
   <script src="/static/review.js"></script>
   <script src="/static/workspace.js"></script>
+  <script src="/static/comparison.js"></script>
   <script src="/static/workstation.js"></script>
 </body>
 </html>

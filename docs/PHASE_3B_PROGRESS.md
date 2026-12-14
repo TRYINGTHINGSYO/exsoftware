@@ -33,3 +33,13 @@ Baseline checkpoint `3e813288ec9a04b9489c932e155f79a216c02e0e`. The revised requ
 56 focused tests passed, including 18 importer tests. AppContainer read Google's published 99-row BinDiff fixture without truncation and both generated samples. These measurements concern format compatibility only. At the baseline checkpoint, separate comparisons of single-build discovery with each complete linker map found 15,793 of 87,188 starts absent in 5.4.2 and 15,840 of 87,368 in 5.4.3. No inference of cross-version identity. The previous Phase 3A rerun passed 52 browser observations, three cancellations, restart, Phase 2 replay, graph and 472 Windows tests with 32 skips. Repeat after the UI commit.
 
 Next action — add searchable evidence review with bounded pagination, paired provider fields, uncertainty and cancellation. Verify in the real browser and retain the independent program for a future frozen matcher.
+
+## 5 · Function Lab report review and freeze
+
+Reader checkpoint `4b41174fc42b8bd92633345dca1b5548041d2743`. The review is separate from the two live binary slots. It displays reported names, addresses and supplied metadata side by side, searches 64-row pages, filters categories and flags uncertainty. It does not attach a report to a binary, decode paired instructions or produce change labels.
+
+Chromium verified picker and drop, paging, address and name search, filters, literal markup, mobile width, malformed replacement, close and cancellation. Three actual clicks on live imports took 0.20583, 0.19788 and 0.20363 s through cleanup, idle probe and UI availability. Nine import measurements finished on the upstream BinDiff fixture and two generated schemas. [Timing and sampled RSS](benchmarks/phase-3b-import.json). JS syntax and browser harness lint passed.
+
+Freeze the code and limits at this checkpoint for independent validation. No matching settings exist. Do not tune the reader after seeing the second program. Keep automatic matching metrics not verified.
+
+Next action — check coexistence with independent release builds, rerun Phase 3A and the existing workflows, and verify hosted CI on the last pushed SHA.

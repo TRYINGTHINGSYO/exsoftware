@@ -1,0 +1,288 @@
+{
+  "cancellations": [
+    0.20583,
+    0.19788,
+    0.20363
+  ],
+  "trials": [
+    {
+      "file": "provider.BinDiff",
+      "sha256": "3a45be5ee7fa8ee9c01d941c01d2b64bf3ed7e97a419438028ae4ec17a016317",
+      "trial": 1,
+      "rows": 99,
+      "partial": false,
+      "seconds": 0.39609,
+      "rss": {
+        "peak_bytes": 667488256,
+        "samples": 15,
+        "max_children": 8,
+        "denied": 0
+      },
+      "isolation": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 316.14,
+        "child_ms": 13.449
+      }
+    },
+    {
+      "file": "provider.BinDiff",
+      "sha256": "3a45be5ee7fa8ee9c01d941c01d2b64bf3ed7e97a419438028ae4ec17a016317",
+      "trial": 2,
+      "rows": 99,
+      "partial": false,
+      "seconds": 0.40365,
+      "rss": {
+        "peak_bytes": 665878528,
+        "samples": 15,
+        "max_children": 8,
+        "denied": 0
+      },
+      "isolation": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 306.5,
+        "child_ms": 13.354
+      }
+    },
+    {
+      "file": "provider.BinDiff",
+      "sha256": "3a45be5ee7fa8ee9c01d941c01d2b64bf3ed7e97a419438028ae4ec17a016317",
+      "trial": 3,
+      "rows": 99,
+      "partial": false,
+      "seconds": 0.3894,
+      "rss": {
+        "peak_bytes": 668020736,
+        "samples": 15,
+        "max_children": 8,
+        "denied": 0
+      },
+      "isolation": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 305.96,
+        "child_ms": 13.529
+      }
+    },
+    {
+      "file": "example.diaphora",
+      "sha256": "89c3e9aded49496ba6256f33eae5c80a15b3574b2b2396f60f81c81e69e1adfc",
+      "trial": 1,
+      "rows": 6,
+      "partial": false,
+      "seconds": 0.40429,
+      "rss": {
+        "peak_bytes": 667627520,
+        "samples": 15,
+        "max_children": 8,
+        "denied": 0
+      },
+      "isolation": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 309.7,
+        "child_ms": 12.548
+      }
+    },
+    {
+      "file": "example.diaphora",
+      "sha256": "89c3e9aded49496ba6256f33eae5c80a15b3574b2b2396f60f81c81e69e1adfc",
+      "trial": 2,
+      "rows": 6,
+      "partial": false,
+      "seconds": 0.37454,
+      "rss": {
+        "peak_bytes": 668647424,
+        "samples": 14,
+        "max_children": 8,
+        "denied": 0
+      },
+      "isolation": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 303.72,
+        "child_ms": 12.991
+      }
+    },
+    {
+      "file": "example.diaphora",
+      "sha256": "89c3e9aded49496ba6256f33eae5c80a15b3574b2b2396f60f81c81e69e1adfc",
+      "trial": 3,
+      "rows": 6,
+      "partial": false,
+      "seconds": 0.39007,
+      "rss": {
+        "peak_bytes": 668831744,
+        "samples": 15,
+        "max_children": 8,
+        "denied": 0
+      },
+      "isolation": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 304.55,
+        "child_ms": 12.898
+      }
+    },
+    {
+      "file": "large.BinDiff",
+      "sha256": "7588d0f7d84adaf0e8ec28017625b3007d804b0be35af674e3bd048efa7d063c",
+      "trial": 1,
+      "rows": 8192,
+      "partial": true,
+      "seconds": 0.64934,
+      "rss": {
+        "peak_bytes": 675385344,
+        "samples": 24,
+        "max_children": 8,
+        "denied": 0
+      },
+      "isolation": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 403.63,
+        "child_ms": 72.654
+      }
+    },
+    {
+      "file": "large.BinDiff",
+      "sha256": "7588d0f7d84adaf0e8ec28017625b3007d804b0be35af674e3bd048efa7d063c",
+      "trial": 2,
+      "rows": 8192,
+      "partial": true,
+      "seconds": 0.62296,
+      "rss": {
+        "peak_bytes": 700796928,
+        "samples": 24,
+        "max_children": 8,
+        "denied": 0
+      },
+      "isolation": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 394.12,
+        "child_ms": 68.448
+      }
+    },
+    {
+      "file": "large.BinDiff",
+      "sha256": "7588d0f7d84adaf0e8ec28017625b3007d804b0be35af674e3bd048efa7d063c",
+      "trial": 3,
+      "rows": 8192,
+      "partial": true,
+      "seconds": 0.64726,
+      "rss": {
+        "peak_bytes": 706445312,
+        "samples": 24,
+        "max_children": 8,
+        "denied": 0
+      },
+      "isolation": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 405.38,
+        "child_ms": 65.451
+      }
+    }
+  ]
+}

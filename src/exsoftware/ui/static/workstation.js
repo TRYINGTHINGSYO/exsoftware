@@ -40,10 +40,10 @@
     const cfg={headers:auth()};
     if(file || post) cfg.method="POST";
     if(file){cfg.body=new FormData();cfg.body.append("file",file)}
-    const controlled=path.startsWith("analyze?")||path.startsWith("decode/");
+    const controlled=path.startsWith("analyze?")||path.startsWith("decode/")||path==="comparison";
     if(controlled){
       job=crypto.randomUUID().replaceAll("-","");
-      path+="&job="+job;
+      path+=(path.includes("?")?"&":"?")+"job="+job;
       el("cancel").disabled=false;
       el("cancel").hidden=false;
     }
@@ -68,14 +68,16 @@
           x.rss_mib && x.rss_mib+" MiB · "+x.children+" child processes"].filter(Boolean).join(" · ");
       } catch {}
     },200);
+    el("evidence").inert=true;
     el("body").inert=true;
     try {await job()}
     catch(e){el("banner").textContent=e.message}
     finally {
-      clearInterval(poll);working=false;el("body").inert=false;
+      clearInterval(poll);working=false;el("body").inert=false;el("evidence").inert=false;
       el("meter").textContent=(el("banner").textContent?"Stopped after ":"Finished in ")+((performance.now()-started)/1000).toFixed(2)+" s";
     }
   }
+  setupComparisonEvidence(el, api, task);
   function open(which) {
     if(working)return;
     intent=which;
