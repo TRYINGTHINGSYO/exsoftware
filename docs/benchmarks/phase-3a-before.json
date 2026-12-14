@@ -1,0 +1,1391 @@
+{
+  "revision": "b8040a019b218b4f751fec7f75616f2681085a3d",
+  "host": "Windows x64, Ryzen 7 7800X3D, 67810459648 bytes RAM, Python 3.14.4, Capstone 5.0.9",
+  "method": "Select to rendered page or error. Fresh server, browser and database, then same browser reload and matching persisted upload. OS cache primed by SHA read. Sample entire process tree RSS at target 20 ms including automation. Synthetic truth by unique linker VA. No warm run after rejection.",
+  "fixtures": [
+    {
+      "file": "10.exe.bin",
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "size": 10569728,
+      "sections": {
+        ".text": {
+          "virtual_bytes": 9601066,
+          "rva": 4096,
+          "file_bytes": 9601536,
+          "offset": 1024
+        },
+        ".rdata": {
+          "virtual_bytes": 591108,
+          "rva": 9609216,
+          "file_bytes": 591360,
+          "offset": 9602560
+        },
+        ".pdata": {
+          "virtual_bytes": 375516,
+          "rva": 10203136,
+          "file_bytes": 375808,
+          "offset": 10193920
+        }
+      },
+      "executable_bytes": 9601066,
+      "before_strip_sha256": "3f5ac4041427cb6580c193d9b92679827aceda8fbab041716364c33c119f48bd",
+      "map_sha256": "5a0a533587ca908ee48f3717924536da1d58112f68cd5ed8a98a363711288f7b",
+      "truth_sha256": "1f285f17543dc3c145faba8d86d9cb52960325f6a7d5e4a1ed2e3479ea95d745",
+      "functions": 11546,
+      "groups": 119,
+      "compiler": "MSVC 19.50.35730 x64",
+      "compiler_sha256": "6641bee08a3cbafe204aa03b280ad634d7a88b1c03a06fbfec22aaf55d1e4ec2",
+      "linker_sha256": "2c26c8b28ca5e47ef0c0e89a7264cf4fe6685d26ec0b0a3188e2383bc4b7e08f",
+      "compile_flags": [
+        "/nologo",
+        "/c",
+        "/TC",
+        "/Zl",
+        "/O2",
+        "/Gy-",
+        "/GS-",
+        "/GL-",
+        "/WX"
+      ],
+      "link_flags": [
+        "/nologo",
+        "/nodefaultlib",
+        "/machine:x64",
+        "/entry:start",
+        "/subsystem:console",
+        "/incremental:no",
+        "/opt:noicf",
+        "/opt:noref",
+        "/debug:none",
+        "/Brepro"
+      ],
+      "benchmark": "Optimized synthetic telemetry schemas. Function ground truth is the unique set of VAs from LINK /MAP before stripping."
+    },
+    {
+      "file": "50.exe.bin",
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "size": 52475904,
+      "sections": {
+        ".text": {
+          "virtual_bytes": 47673978,
+          "rva": 4096,
+          "file_bytes": 47674368,
+          "offset": 1024
+        },
+        ".rdata": {
+          "virtual_bytes": 2934648,
+          "rva": 47681536,
+          "file_bytes": 2934784,
+          "offset": 47675392
+        },
+        ".pdata": {
+          "virtual_bytes": 1865688,
+          "rva": 50618368,
+          "file_bytes": 1865728,
+          "offset": 50610176
+        }
+      },
+      "executable_bytes": 47673978,
+      "before_strip_sha256": "857b9381bfaedb0651454a065c6a22f85b44fdf6050c77682956d824ecdffd44",
+      "map_sha256": "ff9df103ba9af108e145d51c75a0f72f53b21d49f62fa926278f6490bbeecd27",
+      "truth_sha256": "64a08ac48764ce46bac73feadd822fcf15b750486902f3b9ec34f15e21cf894b",
+      "functions": 57432,
+      "groups": 592,
+      "compiler": "MSVC 19.50.35730 x64",
+      "compiler_sha256": "6641bee08a3cbafe204aa03b280ad634d7a88b1c03a06fbfec22aaf55d1e4ec2",
+      "linker_sha256": "2c26c8b28ca5e47ef0c0e89a7264cf4fe6685d26ec0b0a3188e2383bc4b7e08f",
+      "compile_flags": [
+        "/nologo",
+        "/c",
+        "/TC",
+        "/Zl",
+        "/O2",
+        "/Gy-",
+        "/GS-",
+        "/GL-",
+        "/WX"
+      ],
+      "link_flags": [
+        "/nologo",
+        "/nodefaultlib",
+        "/machine:x64",
+        "/entry:start",
+        "/subsystem:console",
+        "/incremental:no",
+        "/opt:noicf",
+        "/opt:noref",
+        "/debug:none",
+        "/Brepro"
+      ],
+      "benchmark": "Optimized synthetic telemetry schemas. Function ground truth is the unique set of VAs from LINK /MAP before stripping."
+    },
+    {
+      "file": "100.exe.bin",
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "size": 104897536,
+      "sections": {
+        ".text": {
+          "virtual_bytes": 95310090,
+          "rva": 4096,
+          "file_bytes": 95310336,
+          "offset": 1024
+        },
+        ".rdata": {
+          "virtual_bytes": 5859544,
+          "rva": 95318016,
+          "file_bytes": 5859840,
+          "offset": 95311360
+        },
+        ".pdata": {
+          "virtual_bytes": 3726000,
+          "rva": 101179392,
+          "file_bytes": 3726336,
+          "offset": 101171200
+        }
+      },
+      "executable_bytes": 95310090,
+      "before_strip_sha256": "2f6943773711e7e1dffe4e00d4a6e0a74d7e3a4a7b2d84631db43f8edfc2467f",
+      "map_sha256": "5a87bf0a471279a08c4783092e897196a03fe1398bde8add4bb2c057345ce809",
+      "truth_sha256": "ac1679b88092b55942a221de0a4742c7f2b3a6d080e00fb1b9ef635b68e386fb",
+      "functions": 114862,
+      "groups": 1184,
+      "compiler": "MSVC 19.50.35730 x64",
+      "compiler_sha256": "6641bee08a3cbafe204aa03b280ad634d7a88b1c03a06fbfec22aaf55d1e4ec2",
+      "linker_sha256": "2c26c8b28ca5e47ef0c0e89a7264cf4fe6685d26ec0b0a3188e2383bc4b7e08f",
+      "compile_flags": [
+        "/nologo",
+        "/c",
+        "/TC",
+        "/Zl",
+        "/O2",
+        "/Gy-",
+        "/GS-",
+        "/GL-",
+        "/WX"
+      ],
+      "link_flags": [
+        "/nologo",
+        "/nodefaultlib",
+        "/machine:x64",
+        "/entry:start",
+        "/subsystem:console",
+        "/incremental:no",
+        "/opt:noicf",
+        "/opt:noref",
+        "/debug:none",
+        "/Brepro"
+      ],
+      "benchmark": "Optimized synthetic telemetry schemas. Function ground truth is the unique set of VAs from LINK /MAP before stripping."
+    }
+  ],
+  "programs": [
+    {
+      "name": "CPack",
+      "file": "cpack.bin",
+      "version": "4.4.4",
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "size_bytes": 13538896,
+      "executable_sections": {
+        ".text": {
+          "raw": 10836480,
+          "mapped": 10836444
+        }
+      },
+      "executable_raw_bytes": 10836480,
+      "executable_mapped_file_bytes": 10836444,
+      "coff_symbol_table_pointer": 0,
+      "coff_symbols": 0,
+      "debug_directory": [
+        {
+          "type": 13,
+          "size": 1068
+        }
+      ],
+      "exception_directory_bytes": 314640,
+      "license": "BSD-3-Clause (CMake)",
+      "license_url": "https://cmake.org/licensing/",
+      "source_url": "https://gitlab.kitware.com/cmake/cmake/-/tree/v4.4.4"
+    },
+    {
+      "name": "qBittorrent",
+      "file": "qbittorrent.bin",
+      "version": "5.1.4",
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "size_bytes": 42179072,
+      "executable_sections": {
+        ".text": {
+          "raw": 23458304,
+          "mapped": 23458092
+        }
+      },
+      "executable_raw_bytes": 23458304,
+      "executable_mapped_file_bytes": 23458092,
+      "coff_symbol_table_pointer": 0,
+      "coff_symbols": 0,
+      "debug_directory": [
+        {
+          "type": 2,
+          "size": 40,
+          "external_pdb_reference_only": "qbittorrent.pdb"
+        },
+        {
+          "type": 12,
+          "size": 20
+        },
+        {
+          "type": 13,
+          "size": 1252
+        }
+      ],
+      "exception_directory_bytes": 825156,
+      "license": "GPL-3.0-or-later binary with OpenSSL exception",
+      "license_url": "https://raw.githubusercontent.com/qbittorrent/qBittorrent/release-5.1.4/COPYING",
+      "source_url": "https://github.com/qbittorrent/qBittorrent/tree/release-5.1.4"
+    },
+    {
+      "name": "Deno",
+      "file": "deno.bin",
+      "version": "2.8.3",
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "size_bytes": 101070112,
+      "executable_sections": {
+        ".text": {
+          "raw": 65229312,
+          "mapped": 65229240
+        },
+        "malloc_h": {
+          "raw": 512,
+          "mapped": 416
+        }
+      },
+      "executable_raw_bytes": 65229824,
+      "executable_mapped_file_bytes": 65229656,
+      "coff_symbol_table_pointer": 0,
+      "coff_symbols": 0,
+      "debug_directory": [
+        {
+          "type": 2,
+          "size": 33,
+          "external_pdb_reference_only": "deno.pdb"
+        },
+        {
+          "type": 12,
+          "size": 20
+        },
+        {
+          "type": 13,
+          "size": 1376
+        }
+      ],
+      "exception_directory_bytes": 1488444,
+      "license": "MIT",
+      "license_url": "https://raw.githubusercontent.com/denoland/deno/v2.8.3/LICENSE.md",
+      "source_url": "https://github.com/denoland/deno/releases/tag/v2.8.3"
+    }
+  ],
+  "profile": "Separate 10 MiB cProfile observation 2.208 s total, 1.734 s waiting, 0.188 s wire decoding, 0.185 s normalization (inclusive). Worker returned 12,000 instructions.",
+  "trials": [
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 648130560,
+        "samples": 71,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 2.00208,
+      "page_s": 2.00208,
+      "rows": 237,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1607.16,
+        "child_ms": 1065.004
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 641732608,
+        "samples": 12,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.20154,
+      "page_s": 0.20154,
+      "rows": 237,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1607.16,
+        "child_ms": 1065.004
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 734429184,
+        "samples": 65,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.83816,
+      "page_s": 1.83816,
+      "rows": 237,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1503.63,
+        "child_ms": 1013.585
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 704126976,
+        "samples": 11,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.17083,
+      "page_s": 0.17083,
+      "rows": 237,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1503.63,
+        "child_ms": 1013.585
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 716263424,
+        "samples": 64,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.83342,
+      "page_s": 1.83342,
+      "rows": 237,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1497.17,
+        "child_ms": 1033.475
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 668823552,
+        "samples": 10,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.18777,
+      "page_s": 0.18777,
+      "rows": 237,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1497.17,
+        "child_ms": 1033.475
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 4,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 736755712,
+        "samples": 62,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.77087,
+      "page_s": 1.77087,
+      "rows": 237,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1441.02,
+        "child_ms": 989.494
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 4,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 704704512,
+        "samples": 10,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.17855,
+      "page_s": 0.17855,
+      "rows": 237,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1441.02,
+        "child_ms": 989.494
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 5,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 757354496,
+        "samples": 62,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.77146,
+      "page_s": 1.77146,
+      "rows": 237,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1434.94,
+        "child_ms": 987.85
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 5,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 697434112,
+        "samples": 9,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.15415,
+      "page_s": 0.15415,
+      "rows": 237,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1434.94,
+        "child_ms": 987.85
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ]
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 630738944,
+        "samples": 5,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.13817,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 637292544,
+        "samples": 6,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.1544,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 638132224,
+        "samples": 6,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.15355,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 4,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 643276800,
+        "samples": 6,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.1561,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 5,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 647790592,
+        "samples": 6,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.15453,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "deno.bin",
+      "bytes": 101070112,
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 653500416,
+        "samples": 11,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.28593,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "deno.bin",
+      "bytes": 101070112,
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 599707648,
+        "samples": 11,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.29417,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "deno.bin",
+      "bytes": 101070112,
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 602345472,
+        "samples": 10,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.27389,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 772562944,
+        "samples": 73,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 2.10301,
+      "page_s": 2.10301,
+      "rows": 144,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1788.9,
+        "child_ms": 1308.575
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 697004032,
+        "samples": 9,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.15338,
+      "page_s": 0.15338,
+      "rows": 144,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1788.9,
+        "child_ms": 1308.575
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 818061312,
+        "samples": 76,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 2.17076,
+      "page_s": 2.17076,
+      "rows": 144,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1841.12,
+        "child_ms": 1358.935
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 733757440,
+        "samples": 10,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.16957,
+      "page_s": 0.16957,
+      "rows": 144,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1841.12,
+        "child_ms": 1358.935
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 850444288,
+        "samples": 79,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 2.25569,
+      "page_s": 2.25569,
+      "rows": 144,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1892.12,
+        "child_ms": 1375.901
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 770560000,
+        "samples": 10,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.15586,
+      "page_s": 0.15586,
+      "rows": 144,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1892.12,
+        "child_ms": 1375.901
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 4,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 882503680,
+        "samples": 73,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 2.1241,
+      "page_s": 2.1241,
+      "rows": 144,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1792.57,
+        "child_ms": 1294.323
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 4,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 781070336,
+        "samples": 10,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.1732,
+      "page_s": 0.1732,
+      "rows": 144,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1792.57,
+        "child_ms": 1294.323
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 5,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 897306624,
+        "samples": 75,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 2.16907,
+      "page_s": 2.16907,
+      "rows": 144,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1840.64,
+        "child_ms": 1320.207
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 5,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 807391232,
+        "samples": 10,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.15581,
+      "page_s": 0.15581,
+      "rows": 144,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1840.64,
+        "child_ms": 1320.207
+      },
+      "gaps": [
+        "Function or instruction budget reached",
+        "Symbol budget reached"
+      ],
+      "tp": 53,
+      "fp": 91,
+      "fn": 11493
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 747700224,
+        "samples": 7,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.20282,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 747671552,
+        "samples": 6,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.17247,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 747311104,
+        "samples": 7,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.18729,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 4,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 748789760,
+        "samples": 7,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.1856,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 5,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 747483136,
+        "samples": 8,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.22158,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "100.exe.bin",
+      "bytes": 104897536,
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 493670400,
+        "samples": 10,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.28575,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "100.exe.bin",
+      "bytes": 104897536,
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 500133888,
+        "samples": 11,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.28881,
+      "error": "Request exceeds upload limit."
+    },
+    {
+      "file": "100.exe.bin",
+      "bytes": 104897536,
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 501792768,
+        "samples": 11,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 413,
+      "elapsed_s": 0.30503,
+      "error": "Request exceeds upload limit."
+    }
+  ]
+}
