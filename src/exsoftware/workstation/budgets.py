@@ -14,6 +14,7 @@ class Budgets:
     decoded_functions: int = 2048
     instructions: int = 16_384
     per_function: int = 2048
+    eager_candidates: int = 1024
     preview_instructions: int = 1800
     preview_functions: int = 3
     detail_bytes: int = 2 * 1024**2

@@ -185,3 +185,17 @@ def test_detail_quota_discloses_gap_and_keeps_first_observation(calls, monkeypat
     with pytest.raises(ValueError, match="matching binary"):
         service.detail(reopened["view"], "0x1001")
     assert calls == [None, 4096, 4097]
+
+
+def test_staged_runtime_tracks_both_parser_versions(tmp_path):
+    from exsoftware.isolate import winruntime
+
+    def location(pe, elf):
+        with winruntime.decoder_runtime(tmp_path, "identical", pe=pe, elf=elf):
+            return winruntime._staged_root(tmp_path, "app", "sid")
+
+    root = location("one", "two")
+    assert root == location("one", "two")
+    assert root != location("new", "two")
+    assert root != location("one", "new")
+    assert root != winruntime._staged_root(tmp_path, "app", "sid")

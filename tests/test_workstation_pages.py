@@ -96,3 +96,19 @@ def test_focus_only_reaches_review_decoder():
     ctx.extra["review_focus"] = True
     with pytest.raises(ValueError):
         parent_context_extra(ctx, analyzer_id="review.capstone")
+
+
+def test_modest_symbol_sets_keep_eager_review(monkeypatch):
+    from exsoftware.workstation import decoder
+
+    # Synthetic, single-byte returns. No executable is loaded or executed.
+    n = 96
+
+    def image(data, gaps):
+        symbols = {4096 + i: (f"named_{i}", 1, "symbol") for i in range(n)}
+        return "x86-64", 4096, [(4096, 2, n)], symbols, [], []
+
+    monkeypatch.setattr(decoder, "pe_image", image)
+    result = decoder.recover(b"MZ" + b"\xc3" * n)
+    assert "index" not in result and len(result["functions"]) == n
+    assert all(not f["partial"] for f in result["functions"])

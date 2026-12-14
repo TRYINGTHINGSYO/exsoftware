@@ -196,7 +196,7 @@ def recover(data, focus=None):
         gaps.add("Entry point outside mapped executable bytes")
     # Sparse stripped images rely on direct calls. Keep the eager traversal
     # budget for them even if the file is large.
-    preview = focus is None and len(names) > BUDGET.page_size
+    preview = focus is None and len(names) > BUDGET.eager_candidates
     if focus is not None:
         if type(focus) is not int or not region(focus):
             raise ValueError("Requested function is outside mapped executable bytes")
@@ -337,7 +337,7 @@ def recover(data, focus=None):
     )
     extra = {}
     if focus is None and (
-        preview or len(names) > BUDGET.page_size or len(names) > len(functions)
+        preview or len(names) > BUDGET.eager_candidates or len(names) > len(functions)
     ):
         from .catalog import RECORD, SOURCES
 

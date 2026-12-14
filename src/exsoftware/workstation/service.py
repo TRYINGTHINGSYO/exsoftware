@@ -216,7 +216,9 @@ def configuration():
 
 def decode(data, sha, key, root, config, focus=None):
     runtime = (
-        decoder_runtime(root, config["decoder_sha256"])
+        decoder_runtime(
+            root, config["decoder_sha256"], pe=config["pe"], elf=config["elf"]
+        )
         if os.name == "nt"
         else nullcontext()
     )

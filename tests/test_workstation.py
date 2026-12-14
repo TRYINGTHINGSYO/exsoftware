@@ -15,15 +15,10 @@ def test_core_registry_unchanged():
 
 
 @pytest.mark.parametrize(
-    "data",
-    [
-        b"",
-        b"hello",
-        type("Oversized", (), {"__len__": lambda self: service.MAX_INPUT + 1})(),
-    ],
-    ids=["empty", "text", "oversize"],
+    "data", [b"", b"hello", b"MZtoo large"], ids=["empty", "text", "oversize"]
 )
-def test_reject_out_of_scope(data):
+def test_reject_out_of_scope(data, monkeypatch):
+    monkeypatch.setattr(service, "MAX_INPUT", 6)
     with pytest.raises(ValueError):
         service.analyze(data, "program")
 

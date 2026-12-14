@@ -35,13 +35,13 @@ from .control import checkpoint
 
 _LOCK = threading.Lock()
 _analysis_fingerprint: ContextVar[str | None] = ContextVar("analysis_app_fingerprint", default=None)
-_decoder: ContextVar[tuple[Path, str] | None] = ContextVar("review_decoder", default=None)
+_decoder: ContextVar[tuple[Path, str, str, str] | None] = ContextVar("review_decoder", default=None)
 
 
 @contextmanager
-def decoder_runtime(package: Path, fingerprint: str):
+def decoder_runtime(package: Path, fingerprint: str, *, pe: str, elf: str):
     """Separate immutable generation for explicitly requested native decoding."""
-    token = _decoder.set((package, fingerprint))
+    token = _decoder.set((package, fingerprint, pe, elf))
     try:
         yield
     finally:
@@ -216,8 +216,12 @@ def _staged_root(base: Path, app: str, sid: str | None) -> Path:
     key_material = (
         f"atomic|{sys.version}|{base}|{sys.prefix}|layout={RUNTIME_LAYOUT_VERSION}|app={app}|sid={sid}"
     )
-    if _decoder.get():
-        key_material += "|capstone=" + _decoder.get()[1]
+    decoder = _decoder.get()
+    if decoder:
+        # A content cache miss after a parser upgrade must also stage a new
+        # AppContainer runtime, even when the interpreter path did not change.
+        _, fingerprint, pe, elf = decoder
+        key_material += f"|capstone={fingerprint}|pefile={pe}|pyelftools={elf}"
     key = hashlib.sha256(key_material.encode("utf-8")).hexdigest()[:16]
     return (
         Path(os.environ.get("TEMP") or os.environ.get("TMP") or os.getenv("LOCALAPPDATA") or ".")
@@ -624,11 +628,15 @@ def _stage_cpython_tree(
         copy_runtime(source, staging)
         decoder = _decoder.get()
         if decoder:
-            package, digest = decoder
+            package, digest, pe, elf = decoder
             target = staging / "Lib" / "site-packages" / "capstone"
             _copy_site_entry(package, target)
             if application_package_fingerprint(target) != digest:
                 raise OSError("Decoder package changed during staging")
+            from importlib.metadata import distributions
+            versions = {d.name.lower(): d.version for d in distributions(path=[str(target.parent)]) if d.name}
+            if versions.get("pefile") != pe or versions.get("pyelftools") != elf:
+                raise OSError("Parser versions changed during staging")
         if appcontainer_sid and sys.platform == "win32" and _install_root_is_running_interpreter(source):
             # Compile trusted source once in the private staging tree. Child
             # runtimes stay read-only. Never import staged modules here.
