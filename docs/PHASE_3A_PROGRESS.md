@@ -27,3 +27,11 @@ Next action — introduce separate bounded input, discovery, detail and response
 Implementation ac3685237fe0c667fd3300ddffb3829bb4002329. Shared immutable budgets permit a 128 MiB Function Lab upload. Eager responses stop at 2,048 functions, 16,384 instructions total and 2,048 per function. Reserved separate index, unwind, page and active review budgets for step 4. Core upload and sidecar limits unchanged. Same child controls, 30 s, 1 GiB, 8 MiB output, one process. Bumped adapter. Windows 11 workstation tests and Node pagination passed. This intermediate commit alone does not establish large-file recovery. A fully materialized exception table and monolithic decode can still exhaust a worker.
 
 Next action — implement compact bounded discovery, paged search and focused decoding. Preserve eager small reviews and label incomplete coverage.
+
+## 4 · Incremental analysis and browser
+
+Implementation 4452b1ea7a12f2308ebe20054125c33f1fc546a8. Worker now validates mapped x64 unwind ranges and merges only supported chained fragments. Compact candidate discovery and initial preview precede explicit, separately contained detail requests. Full-index name and VA search, 64-row pages, two live snapshots and candid coverage notices. Sparse input keeps bounded eager traversal. The index is fixed after initial traversal. Paged comparisons and full incoming references are unsupported. 
+
+Verified 32 focused tests, graph regression, JS syntax and lint. AppContainer smoke opened and decoded a middle candidate on all three independent programs and the 100 MiB build. One browser pilot reached 113,665 indexed candidates, paged, searched, and decoded 236 instructions. Full trials pending. Checkpoint 3 GitHub matrix and audit passed in run 49239420507. Earlier pushes superseded by branch concurrency can be cancelled.
+
+Next action — bind cached indexes to schema and all settings, persist checked per-function details, test invalidation and reopening without storing original uploads.
