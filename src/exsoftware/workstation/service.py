@@ -1,5 +1,8 @@
 """Opt-in coordinator. Only the existing contained workers parse executable bytes."""
 
+from collections import OrderedDict
+from threading import Lock
+from secrets import token_hex
 from contextlib import nullcontext
 from hashlib import sha256
 from importlib import metadata
@@ -13,7 +16,7 @@ from ..context import load_from_bytes
 from ..isolate.runner import IsolatedAnalyzerRunner
 from ..isolate.winruntime import application_package_fingerprint, decoder_runtime
 from ..limits import RecursionLimits
-from . import store
+from . import store, catalog
 from .budgets import BUDGET
 from .documents import address, check, require, text
 
@@ -38,9 +41,13 @@ MAX_INPUT = BUDGET.input_bytes
 MAX_DOCUMENT = 4 * 1024 * 1024
 
 
-def run(spec, data):
+def run(spec, data, *, focus=None, sha=None):
     ctx = load_from_bytes(data, name="input.bin", max_bytes=MAX_INPUT)
-    ctx.artifact_id = "sha256:" + sha256(data).hexdigest()
+    checksum = sha or sha256(data).hexdigest()
+    ctx.artifact_id = "sha256:" + checksum
+    ctx.analyzed_hashes = {"sha256": checksum}
+    if focus is not None:
+        ctx.extra["review_focus"] = focus
     result = IsolatedAnalyzerRunner(LIMITS).run(
         spec, ctx, timeout=LIMITS.analyzer_timeout_seconds
     )
@@ -87,6 +94,10 @@ def normalize(raw, data, key, sha):
     for field in ("imports", "exports", "gaps"):
         require(isinstance(raw[field], list) and len(raw[field]) <= 4096)
         out[field] = [text(v, 410) for v in raw[field]]
+    if "regions" in raw:
+        out["regions"] = catalog.regions(raw, len(data))
+    if "index" in raw:
+        out.update(index=raw["index"], names=raw["names"])
     total = 0
     starts = set()
     functions = []
@@ -112,6 +123,15 @@ def normalize(raw, data, key, sha):
                 and length
                 and data[pos : pos + length].hex() == rawhex
             )
+            if "regions" in out:
+                require(
+                    any(
+                        lo <= int(a, 16)
+                        and int(a, 16) + length <= lo + span
+                        and pos == off + int(a, 16) - lo
+                        for lo, off, span in out["regions"]
+                    )
+                )
             require(int(a, 16) >= end and (rows or a == va))
             end = int(a, 16) + length
             require(
@@ -159,11 +179,7 @@ def normalize(raw, data, key, sha):
     )
 
 
-def analyze(data, name, persist=False):
-    start = perf_counter()
-    if not 0 < len(data) <= MAX_INPUT or not data.startswith((b"MZ", b"\x7fELF")):
-        raise ValueError(f"Select a PE or ELF file up to {MAX_INPUT // 2**20} MiB")
-    sha = sha256(data).hexdigest()
+def configuration():
     try:
         package = metadata.distribution("capstone")
         if package.version != "5.0.9":
@@ -183,26 +199,115 @@ def analyze(data, name, persist=False):
         )
     except metadata.PackageNotFoundError as exc:
         raise ValueError("Install the workstation extra to enable decoding") from exc
+    return root, config
+
+
+def decode(data, sha, key, root, config, focus=None):
+    runtime = (
+        decoder_runtime(root, config["decoder_sha256"])
+        if os.name == "nt"
+        else nullcontext()
+    )
+    with runtime:
+        raw, isolation = run(CAP, data, focus=focus, sha=sha)
+    try:
+        report = normalize(raw, data, key, sha)
+        require("regions" in report)
+    except (KeyError, ValueError, TypeError, OverflowError) as exc:
+        raise ValueError("Rejected inconsistent decoder evidence") from exc
+    return dict(report, config=config, isolation=isolation)
+
+
+# Two active views at most, independent of the number of saved sessions.
+# Only an explicit file selection supplies the immutable bytes for new work.
+_views = OrderedDict()
+_lock = Lock()
+
+
+def publish(report, data=None, index=None):
+    if "index" not in report:
+        return report
+    index = index or catalog.Catalog(report)
+    token = token_hex(16)
+    result = {
+        k: v
+        for k, v in report.items()
+        if k not in ("index", "names", "regions", "functions")
+    }
+    result.update(index.page(), view=token)
+    with _lock:
+        _views[token] = (index, data, report["id"], report["config"], report["session"])
+        if len(_views) > BUDGET.active_reviews:
+            _views.popitem(last=False)
+    return result
+
+
+def active(token):
+    with _lock:
+        if token not in _views:
+            raise ValueError("Review expired. Reopen the file or saved review.")
+        _views.move_to_end(token)
+        return _views[token]
+
+
+def page(token, offset=0, q=""):
+    return active(token)[0].page(offset, q)
+
+
+def detail(token, start):
+    index, data, key, current, session = active(token)
+    va = int(address(start), 16)
+    index.locate(va)
+    preview = index.preview.get(hex(va))
+    if preview and not preview["partial"]:
+        return preview
+    if data is None:
+        if preview:
+            return preview
+        raise ValueError("Open the matching binary to decode this unsaved candidate.")
+    root, config = configuration()
+    if config != current:
+        raise ValueError("Decoder or settings changed. Reopen the binary.")
+    report = decode(data, index.sha, key, root, config, va)
+    if len(report["functions"]) != 1:
+        raise ValueError(
+            "Unable to decode this candidate. Its boundary may be uncertain."
+        )
+    fn = report["functions"][0]
+    require(fn["start"] == hex(va))
+    index.verify(fn)
+    return dict(fn, isolation=report["isolation"], gaps=report["gaps"])
+
+
+def reopen(session):
+    return publish(store.reopen(session))
+
+
+def analyze(data, name, persist=False):
+    start = perf_counter()
+    if not 0 < len(data) <= MAX_INPUT or not data.startswith((b"MZ", b"\x7fELF")):
+        raise ValueError(f"Select a PE or ELF file up to {MAX_INPUT // 2**20} MiB")
+    sha = sha256(data).hexdigest()
+    root, config = configuration()
     key = store.digest(sha, config)
     report = store.cached(key) if persist else None
     hit = report is not None
     if not hit:
-        with decoder_runtime(root, checksum) if os.name == "nt" else nullcontext():
-            raw, isolation = run(CAP, data)
-        try:
-            report = normalize(raw, data, key, sha)
-        except (KeyError, ValueError, TypeError, OverflowError) as exc:
-            raise ValueError("Rejected inconsistent decoder evidence") from exc
-        report.update(config=config, isolation=isolation)
+        report = decode(data, sha, key, root, config)
+    index = catalog.Catalog(report) if "index" in report else None
     name = Path(name).name[:200]
     session = store.save(report, name, hit) if persist else None
-    return dict(
-        report,
-        name=name,
-        cached=hit,
-        session=session,
-        documents=[],
-        elapsed_ms=round((perf_counter() - start) * 1000, 2),
+    return publish(
+        dict(
+            report,
+            name=name,
+            cached=hit,
+            session=session,
+            documents=[],
+            elapsed_ms=round((perf_counter() - start) * 1000, 2),
+        ),
+        data,
+        index,
     )
 
 

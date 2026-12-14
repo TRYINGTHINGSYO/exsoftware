@@ -5,6 +5,9 @@ server, evidence store and browser. Reading the SHA warms the OS file cache.
 """
 
 import argparse
+import base64
+import sqlite3
+import struct
 import hashlib
 import json
 import os
@@ -39,7 +42,63 @@ def monitor(stop, stats):
             return
 
 
-def measure(page, path, row):
+def exercise(page, row, dest):
+    def ready():
+        page.wait_for_function("""() => !document.querySelector('#lab-list').inert &&
+          !document.querySelector('#lab-body').inert""")
+        page.evaluate(
+            "() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))"
+        )
+        error = page.inner_text("#lab-banner")
+        if error:
+            raise ValueError(error)
+
+    if row["trial"] == 1 and row["mode"] == "cold":
+        page.screenshot(path=dest / (row["file"] + "-first.png"), animations="disabled")
+    start = time.perf_counter()
+    page.click("#lab-next")
+    ready()
+    row["next_s"] = round(time.perf_counter() - start, 5)
+    assert page.inner_text("#lab-range").startswith("65")
+    va = page.locator("#lab-list button span").first.inner_text().split()[0]
+    start = time.perf_counter()
+    page.fill("#lab-search", va)
+    ready()
+    row["search_s"] = round(time.perf_counter() - start, 5)
+    assert page.locator("#lab-list button").count() == 1
+    start = time.perf_counter()
+    page.click("#lab-list button")
+    ready()
+    row["decode_s"] = round(time.perf_counter() - start, 5)
+    assert va in page.inner_text("#lab-focus")
+    row.update(
+        selected=va, instructions=page.locator("#lab-content [data-ins]").count()
+    )
+    assert row["instructions"] > 0
+    page.evaluate("window.scrollTo(0,0); document.activeElement.blur()")
+
+
+def score(path, db, row):
+    # Independently read the entire stored candidate set after timing.
+    with sqlite3.connect(Path(db) / "review-v1.sqlite3") as connection:
+        (raw,) = connection.execute(
+            "SELECT body FROM analyses WHERE sha=?", (row["sha256"],)
+        ).fetchone()
+    connection.close()
+    report = json.loads(raw)
+    if "index" in report:
+        records = base64.b64decode(report["index"], validate=True)
+        found = {x[0] for x in struct.iter_unpack("<QIB", records)}
+        assert len(found) == row["total"]
+    else:
+        found = {int(f["start"], 16) for f in report["functions"]}
+    truth = path.with_name(path.name.removesuffix(".exe.bin") + ".truth.json")
+    if truth.is_file():
+        gold = set(json.loads(truth.read_text(encoding="utf8")))
+        row.update(tp=len(gold & found), fp=len(found - gold), fn=len(gold - found))
+
+
+def measure(page, path, row, dest):
     with page.expect_file_chooser() as picker:
         page.click("#lab-open")
     stop = threading.Event()
@@ -80,11 +139,10 @@ def measure(page, path, row):
         row.update(
             cached=result["cached"], worker=result["isolation"], gaps=result["gaps"]
         )
-        truth = path.with_name(path.name.removesuffix(".exe.bin") + ".truth.json")
-        if truth.is_file():
-            gold = set(json.loads(truth.read_text(encoding="utf8")))
-            found = {int(f["start"], 16) for f in result["functions"]}
-            row.update(tp=len(gold & found), fp=len(found - gold), fn=len(gold - found))
+        row["total"] = result.get("total", rows)
+        row["first_peak_bytes"] = rss["peak_bytes"]
+        if result.get("view") and row["total"] > 64:
+            exercise(page, row, dest)
         if row["cached"] != (row["mode"] == "warm"):
             raise ValueError("Unexpected cache state")
     finally:
@@ -129,7 +187,9 @@ def trial(pw, path, dest, n, sha):
                         page.goto(url)
                         page.click('[data-page="lab"]')
                         page.check("#lab-save")
-                        measure(page, path, row)
+                        measure(page, path, row, dest)
+                        if row.get("page_s"):
+                            score(path, db, row)
                         if errors:
                             row["error"] = str(errors)[:400]
                         if n == 1:

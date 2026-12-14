@@ -3,13 +3,15 @@
   const el = name => document.getElementById("lab-" + name);
   const base = "/api/workstation/";
   let a, b, fn, ins, mode = "Code", intent, working = false, side = 0;
+  let pageVersion = 0, pageTimer, currentQuery = "", reopened = false;
+  const decoded = f => !!f?.instructions?.length;
   const empty = msg => `<div class="lab-empty">${esc(msg)}</div>`;
   const byVA = (r,v) => r?.functions.find(f=>f.start===v);
   const code = (r,f) => r?.documents.find(d=>d.schema==="exsoftware.ghidra")?.functions.find(x=>x.address===f?.start)?.code?.trim();
   const badge = r => `${esc(r.name)} · ${r.sha256.slice(0,10)}`;
   const anchor = (r,f) => ["symbol","export"].includes(f.source) && r.functions.filter(s=>s.name===f.name).length===1;
   function match(f) {
-    if (!b || a.arch!==b.arch || !anchor(a,f)) return;
+    if (!b || a.view || b.view || a.arch!==b.arch || !anchor(a,f)) return;
     const g=b.functions.find(x=>x.name===f.name);
     if (g && anchor(b,g)) return g;
   }
@@ -65,7 +67,7 @@
   });
   el("saved").onchange=()=>task(async()=>{
     if(!el("saved").value)return;
-    a=await api("sessions/"+el("saved").value);b=null;reset();
+    a=await api("sessions/"+el("saved").value);b=null;reset(true);
   });
   el("file").onchange=()=>task(async()=>{
     const files=[...el("file").files], docs=files.filter(f=>/\.json$/i.test(f.name));
@@ -74,6 +76,7 @@
     let r=a;
     if(programs.length){
       r=await api("analyze?save="+el("save").checked,programs[0]);
+      if(intent==="compare" && r.view)throw Error("Comparison needs two fully loaded reviews. Use Open binary to browse this paged index.");
       if(intent==="compare"){b=r;mode="Compare";el("note").innerHTML="";render()}
       else {a=r;b=null;reset()}
     }
@@ -84,9 +87,35 @@
       render();
     }
   });
-  function reset(){
-    el("search").value="";mode="Code";side=0;
+  function reset(fromSession=false){
+    clearTimeout(pageTimer);
+    pageVersion++;
+    currentQuery="";
+    reopened=fromSession;
+    el("list").inert=false;
+    el("list").removeAttribute("aria-busy");
+    el("list").scrollTop=0;
+    el("pages").hidden=!a.view;
+    const search=el("search");
+    search.value="";
+    search.placeholder=a.view?"Find name or address":"Find function or code";
+    search.setAttribute("aria-label",a.view?"Search all candidate names and addresses":"Search names, addresses and instructions");
+    if(a.view)search.maxLength=128;else search.removeAttribute("maxlength");
+    mode="Code";side=0;
+    if(a.view)return select(a.functions.find(decoded));
     select(a.functions.find(f=>f.instructions.some(i=>i.kind==="call" && i.target) && f.instructions.some(i=>i.kind==="branch")) || a.functions[0]);
+  }
+  function choose(f,va){
+    if(el("list").inert || !f)return;
+    side=0;
+    if(!a.view || (decoded(f) && (!f.partial || f.isolation || reopened)))return select(f,va);
+    task(async()=>{
+      if(reopened)throw Error("Open the original binary with saving enabled to decode more candidates.");
+      const full=await api(`decode/${a.view}?va=${encodeURIComponent(f.start)}`,null,true);
+      if(full.start!==f.start || full.id!==f.id || !decoded(full))throw Error("No matching instruction evidence returned.");
+      Object.assign(f,full);
+      select(f,va);
+    });
   }
   function select(f,va){
     fn=f;ins=f?.instructions.find(i=>i.va===va)||f?.instructions[0];
@@ -96,13 +125,54 @@
   function list(){
     const q=el("search").value.toLowerCase();
     el("list").innerHTML=a.functions.map((f,n)=>{
-      if(q && ![f.name,f.start,f.id].some(x=>x.toLowerCase().includes(q)) &&
+      if(!a.view && q && ![f.name,f.start,f.id].some(x=>x.toLowerCase().includes(q)) &&
         !f.instructions.some(i=>(i.va+" "+i.op+" "+i.args).toLowerCase().includes(q)))return "";
-      return `<button data-idx="${n}" aria-pressed="${fn===f}">${esc(f.name)}<span>${f.start} · ${b?state(f):f.size+" B"}</span></button>`;
+      const label=b?state(f):decoded(f)?f.size+" B"+(f.partial?" · partial":""):f.source;
+      return `<button data-idx="${n}" aria-pressed="${fn===f}">${esc(f.name)}<span>${f.start} · ${esc(label)}</span></button>`;
     }).join("") || empty("No matching functions");
+    if(a.view){
+      const end=a.offset+a.functions.length;
+      el("count").textContent=(currentQuery?"Matches":"Candidates")+" · "+a.matches.toLocaleString();
+      el("range").textContent=a.matches?`${a.offset+1}–${end}`:"0";
+      el("prev").disabled=!a.offset;
+      el("next").disabled=end>=a.matches;
+      return;
+    }
     el("count").textContent="Functions · "+el("list").querySelectorAll("button").length+" / "+a.functions.length;
   }
-  el("search").oninput=list;
+  function requestPage(offset,delay=0){
+    clearTimeout(pageTimer);
+    const version=++pageVersion, q=el("search").value;
+    el("prev").disabled=el("next").disabled=true;
+    el("list").inert=true;
+    el("list").setAttribute("aria-busy","true");
+    el("count").textContent=delay?"Searching…":"Loading page…";
+    el("banner").textContent="";
+    pageTimer=setTimeout(async()=>{
+      try{
+        const page=await api(`page/${a.view}?${new URLSearchParams({offset,q})}`);
+        if(version!==pageVersion)return;
+        Object.assign(a,page);
+        currentQuery=q;
+        el("list").scrollTop=0;
+        mode="Code";
+        select(a.functions.find(decoded));
+      }catch(e){
+        if(version!==pageVersion)return;
+        el("search").value=currentQuery;
+        el("banner").textContent=e.message;
+        list();
+      }finally{
+        if(version===pageVersion){
+          el("list").inert=false;
+          el("list").removeAttribute("aria-busy");
+        }
+      }
+    },delay);
+  }
+  el("search").oninput=()=>a.view?requestPage(0,180):list();
+  el("prev").onclick=()=>requestPage(Math.max(0,a.offset-a.page_size));
+  el("next").onclick=()=>requestPage(a.offset+a.page_size);
   function pane(title,content){
     return `<section class="lab-column"><div class="lab-label">${title}</div>${content}</section>`;
   }
@@ -122,7 +192,7 @@
   }
   function refs(){
     const calls=fn.instructions.filter(i=>i.kind==="call" && i.target);
-    const incoming=a.functions.flatMap(f=>f.instructions.filter(i=>i.target===fn.start).map(i=>({f,i})));
+    const incoming=a.functions.filter(decoded).flatMap(f=>f.instructions.filter(i=>i.target===fn.start).map(i=>({f,i})));
     return {calls,incoming};
   }
   function graph(){
@@ -141,7 +211,8 @@
       const x=col?428:186, y1=col?h/2:y, y2=col?y:h/2;
       links.push(`<path d="M${x} ${y1} C${x+35} ${y1},${x+31} ${y2},${x+66} ${y2} m-6 -4 l6 4 -6 4"/>`);
     });
-    return pane("Incoming references → selected function → direct calls · up to 16 per side",
+    return pane("Incoming references → selected function → direct calls · up to 16 per side"+
+      (a.view?" · Incoming edges from decoded rows on this page only. Search other targets by address.":""),
       `<div class="lab-scroll"><svg class="lab-graph" viewBox="0 0 680 ${h}" aria-label="Call graph">${links.join("")+nodes.join("")}</svg></div>`);
   }
   function flow(){
@@ -169,31 +240,43 @@
     const {incoming}=refs();
     const query=`<div class="lab-links">${incoming.slice(0,32).map(({f,i})=>`<button data-idx="${a.functions.indexOf(f)}" data-va="${i.va}">From ${esc(f.name)} · ${i.va}</button>`).join("")}</div>`;
     const r=side?b:a;
+    const isolation=(!side && fn.isolation)||r.isolation;
     const target=byVA(r,ins.target), local=fn.instructions.findIndex(i=>i.va===ins.target);
     const jump=side?"":target?`<button data-idx="${a.functions.indexOf(target)}">Go to ${esc(target.name)} →</button>`:
       local>=0?`<button data-ins="${local}">Follow branch → ${ins.target}</button>`:"";
     const h=r.documents.find(d=>d.schema==="haxy.citation");
     const id=r.documents.find(d=>d.schema==="exsoftware.ghidra");
     el("reference").innerHTML=`<div class="lab-row"><strong>Instruction evidence · ${side?"After":b?"Before":"Selected"}</strong><code>${ins.va} &nbsp; / &nbsp; file +0x${ins.offset.toString(16)} &nbsp; / &nbsp; ${ins.raw.match(/../g).join(" ")}</code>${jump}</div>
-    <p>${esc(ins.op+" "+ins.args)} · ${ins.kind} · ${incoming.length} incoming references to ${esc(fn.name)} in primary build</p>${query}
-    <details><summary>Provenance and evidence IDs</summary><p>Instruction &nbsp; ${ins.id}<br>Function &nbsp; ${(side?match(fn):fn).id}<br>Binary &nbsp; ${r.sha256}<br>Run &nbsp; ${r.id}<br>Capstone package ${esc(r.config.package)} · binding ${esc(r.binding)} · ${esc(r.isolation.mechanism)} · network verification ${esc(r.isolation.capabilities.network_restriction)}<br>${id?`Ghidra ${esc(id.engine)} · matched by digest and entry address · external isolation unknown · ${id.document_sha256}`:"No Ghidra export"}</p></details>
+    <p>${esc(ins.op+" "+ins.args)} · ${ins.kind} · ${incoming.length} incoming references to ${esc(fn.name)} ${a.view?"from decoded rows on this page":"in primary build"}</p>${query}
+    <details><summary>Provenance and evidence IDs</summary><p>Instruction &nbsp; ${ins.id}<br>Function &nbsp; ${(side?match(fn):fn).id}<br>Binary &nbsp; ${r.sha256}<br>Run &nbsp; ${r.id}<br>Capstone package ${esc(r.config.package)} · binding ${esc(r.binding)} · ${esc(isolation.mechanism)} · network verification ${esc(isolation.capabilities.network_restriction)}<br>${id?`Ghidra ${esc(id.engine)} · matched by digest and entry address · external isolation unknown · ${id.document_sha256}`:"No Ghidra export"}</p></details>
     ${h?`<details open><summary>Haxy · ${esc(h.repository)} · ${h.archived?"archived":"imported"} · build association unverified</summary><p>${esc(h.source.path)} · lines ${h.source.lines.join("–")} · parent ${h.source.parent_index} · ${h.source.snapshot_commit}</p><pre>${esc(h.excerpt)}</pre></details>`:""}
-    ${a.session?`<details><summary>Local explanation</summary><p>Send up to 24 instructions per side to local Ollama with qwen3.5:4b. Only saved reviews are eligible. No automatic downloads.</p><div class="lab-links"><label><input type="checkbox" id="lab-gpu"> Partial GPU</label><button id="lab-ask">${b?.session&&match(fn)?"Explain change":"Explain function"}</button></div></details>`:""}`;
+    ${a.session&&!a.view?`<details><summary>Local explanation</summary><p>Send up to 24 instructions per side to local Ollama with qwen3.5:4b. Only saved reviews are eligible. No automatic downloads.</p><div class="lab-links"><label><input type="checkbox" id="lab-gpu"> Partial GPU</label><button id="lab-ask">${b?.session&&match(fn)?"Explain change":"Explain function"}</button></div></details>`:""}`;
+  }
+  function reportLine(r,n){
+    const amount=r.view?r.total.toLocaleString()+" candidates":r.functions.length+" functions";
+    const gaps=r.gaps.map(esc).join(" · ");
+    const coverage=r.view?`<span class="lab-coverage"><strong>Partial coverage</strong> · Boundaries are uncertain. Comparison is unavailable for paged reviews.
+      ${reopened?"Open the original binary with saving enabled to decode more candidates.":"Select a candidate to decode it."}
+      ${gaps?"<br>"+gaps:""}</span>`:gaps;
+    return `<div class="lab-info"><strong>${n}${badge(r)}</strong><b>${r.format} · ${r.arch}</b><span>${amount}</span><span>Capstone ${esc(r.config.package)}${r.documents.filter(x=>x.engine).map(x=>" + Ghidra "+esc(x.engine)).join("")}</span><span>${r.session?r.cached?"Saved · reused":"Saved":"In memory"}</span><span class="lab-warning">Network verification ${esc(r.isolation.capabilities.network_restriction)}</span>${coverage}</div>`;
   }
   function render(){
     el("start").hidden=true;el("body").hidden=false;
-    el("compare").disabled=el("import").disabled=false;
-    const reportLine=(r,n)=>`<div class="lab-info"><strong>${n}${badge(r)}</strong><b>${r.format} · ${r.arch}</b><span>${r.functions.length} functions</span><span>Capstone ${esc(r.config.package)}${r.documents.filter(x=>x.engine).map(x=>" + Ghidra "+esc(x.engine)).join("")}</span><span>${r.session?r.cached?"Saved · reused":"Saved":"In memory"}</span><span class="lab-warning">Network verification ${esc(r.isolation.capabilities.network_restriction)}</span>${r.gaps.map(esc).join(" · ")}</div>`;
+    el("compare").disabled=!!a.view;
+    el("import").disabled=false;
     el("summary").innerHTML=reportLine(a,b?"Before · ":"")+(b?reportLine(b,"After · ")+
       `<div class="lab-row"><p>${a.functions.filter(f=>state(f)==="Changed").length} changed · ${a.functions.filter(f=>!match(f)).length} unmatched before · ${b.functions.length-a.functions.filter(match).length} unmatched after</p><div class="lab-row"><button id="lab-swap">Swap sides</button><button id="lab-close">Close comparison</button></div></div>`:"");
     list();
-    if(!fn){el("focus").innerHTML=empty("No function candidates. Inspect the original with Inspect File for format details.");
+    if(!fn){
+      const prompt=reopened?"Open the original binary with saving enabled to inspect additional candidates.":"Select a candidate to see its assembly and instruction evidence.";
+      el("focus").innerHTML=empty(a.view && a.total?(a.matches?prompt:"Try another name or address."):"No function candidates. Inspect the original with Inspect File for format details.");
       for(const id of ["views","content","reference"])el(id).innerHTML="";return}
     const g=match(fn);
     if(!g || mode!=="Compare" || !g.instructions.includes(ins)){
       side=0;if(!fn.instructions.includes(ins))ins=fn.instructions[0];
     }
     el("focus").innerHTML=`<div class="lab-row"><h2>${esc(fn.name)}</h2><code>${fn.start}</code></div><p>${fn.source} · ${fn.instructions.length} instructions · ${fn.size} decoded bytes${fn.declared?" · "+fn.declared+" declared":""}${fn.partial?" · partial coverage":""}${b?" · "+state(fn):""}</p>`;
+    if(fn.gaps?.length)el("focus").insertAdjacentHTML("beforeend",`<p>${fn.gaps.map(esc).join(" · ")}</p>`);
     el("views").innerHTML=["Code","Hex","Calls","Control flow","Symbols",...(b?["Compare"]:[])].map(v=>`<button data-view="${v}" aria-pressed="${v===mode}">${v}</button>`).join("");
     let out;
     if(mode==="Code")out=pair(pane("Assembly · Capstone",assembly(fn)),pane("Pseudocode · inferred",pseudo(a,fn)));
@@ -216,7 +299,7 @@
   document.getElementById("lab").onclick=e=>{
     const x=e.target.closest("button,g[role=button]");if(!x||working)return;
     const d=x.dataset;
-    if(d.idx!=null){side=0;select(a.functions[Number(d.idx)],d.va)}
+    if(d.idx!=null)choose(a.functions[Number(d.idx)],d.va);
     if(d.view){mode=d.view;render()}
     if(d.ins!=null){
       side=Number(d.side||0);ins=(side?match(fn):fn).instructions[Number(d.ins)];

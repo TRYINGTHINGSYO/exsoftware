@@ -212,11 +212,35 @@ def saved_reviews():
 
 @app.get("/api/workstation/sessions/{session}")
 def saved_review(session: str):
-    from .workstation.store import reopen
+    from .workstation.service import reopen
     try:
         return reopen(session)
     except ValueError as exc:
         raise HTTPException(404, str(exc)) from exc
+
+
+@app.get("/api/workstation/page/{view}")
+def review_page(view: str, offset: int = Query(0, ge=0), q: str = Query("", max_length=128)):
+    from .workstation.service import page
+    try:
+        return page(view, offset, q)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/workstation/decode/{view}")
+async def review_function(view: str, va: str = Query(pattern="^0x[0-9a-f]{1,16}$")):
+    global busy, upload_stage
+    from .workstation.service import detail
+    if busy:
+        raise HTTPException(429, "Another inspection is running.")
+    busy, upload_stage = True, "Decoding selected function"
+    try:
+        return await run_in_threadpool(detail, view, va)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    finally:
+        busy, upload_stage = False, None
 
 
 @app.get("/api/workstation/resources")

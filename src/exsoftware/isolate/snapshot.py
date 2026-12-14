@@ -73,6 +73,11 @@ def parent_context_extra(
     ):
         if key in src:
             extra[key] = src[key]
+    if analyzer_id == "review.capstone" and "review_focus" in src:
+        focus = src["review_focus"]
+        if type(focus) is not int or not 0 <= focus < 2**64:
+            raise ValueError("Invalid review address")
+        extra["review_focus"] = focus
     if test_mode:
         for key in allowed_test_keys or ():
             if key in src:

@@ -97,8 +97,13 @@
               <div id="lab-summary"></div>
               <div id="lab-body" class="lab-layout" hidden>
                 <aside class="lab-card">
-                  <div class="lab-label" id="lab-count">Functions</div>
+                  <div class="lab-label" id="lab-count" aria-live="polite">Functions</div>
                   <input type="search" id="lab-search" aria-label="Search names, addresses and instructions" placeholder="Find function or code">
+                  <div id="lab-pages" hidden>
+                    <button id="lab-prev" aria-label="Previous page">Previous</button>
+                    <span id="lab-range"></span>
+                    <button id="lab-next" aria-label="Next page">Next</button>
+                  </div>
                   <div id="lab-list"></div>
                 </aside>
                 <div class="lab-card">
