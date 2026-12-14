@@ -57,3 +57,11 @@ Next action — run real inspection and comparison, original Function Lab walkth
 Implementation 16ea3b9a6be2e94dbe16d678d410f5175cacf325. Windows suite on e3e0b11 passed 470 tests with the 32 documented skips, no failures. Original browser walkthroughs passed with the installed Chromium after a sandboxed launch failed. Fresh Northstar comparisons from Phase 2 and the current checkout were byte-identical. All ten historical sessions in a copy of the Phase 2 browser database reopened with their original documents. A new process with no input reopened an indexed selection, compared 212 instruction rows and rejected an unseen address. Results and cancellation evidence are in docs/benchmarks/phase-3a-workflows.json.
 
 Next action — repeat all 26 browser pairs on the frozen inputs, run five passes of the twelve existing builds, compare unique starts with retained truth, collect screenshots and await Actions on the final pushed revision. Real-world precision and recall remain unverified.
+
+## 7b · Compatibility correction during final validation
+
+Implementation d5e91021601f089ab75e2845cc75d446f87d27cd. Review found a Windows staging identity gap after a parser upgrade. New decoder runtime generations bind PE and ELF parser versions and check staged metadata before publication. The 64-row page size no longer forces a modest fully decoded symbol set out of comparison. A separate 1,024-seed eager threshold preserves those reviews. Hard response, instruction and containment limits remain.
+
+73 focused tests passed, including parser-generation changes and a synthetic 96-symbol eager review. Contained 100 MiB search and middle-function decode and an original five-function review passed. Preliminary 08accfb matrix in work/after is superseded for acceptance. No changes to fixture bytes or comparison settings.
+
+Next action — use the corrected checkout to repeat the full matrix in work/final, run the full suite and repeat original accuracy scoring. Push the measurement checkpoint and verify its hosted result.
