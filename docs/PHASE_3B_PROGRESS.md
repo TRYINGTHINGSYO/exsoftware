@@ -17,3 +17,11 @@ Inputs checkpoint `d163bc185c623d6c113768a79ab365908ffc7a1d`. [Scoring protocol]
 Checked denominator examples including missed discoveries, false assignments, no predictions and the threshold boundary. No changes to the analyzer. Full reference labels and coverage remain not verified.
 
 Next action — measure the existing workflow on the stripped pair and determine whether an established comparator can be used under its license and the required isolation.
+
+## 3 · Baselines
+
+Measured `e8e5be8a06f46893618bf339d097dbfc4281e9e4`. [Individual measurements and summary](benchmarks/phase-3b-baseline.json). Three cold/cached pairs per stripped file. All 12 opens passed page, search, selection and degraded-network checks. Function Lab showed 71,395 and 71,528 candidates. Compare was disabled in all 12. Median cold/cached first page was 0.874/0.190 s and 0.873/0.205 s. Highest combined sampled tree RSS was 640.7 MiB. There was no comparison, so function accuracy and comparison timings are not verified. The difference in candidate totals does not count additions.
+
+[Git binary diff](https://git-scm.com/docs/git-diff) 2.50.1.windows.1 ran locally under [GPLv2 section 0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html). Three independent runs emitted the same 5,213,884-byte binary patch, median/worst 0.752/0.757 s. No application cache. This is a whole-file baseline only. No established function-level comparator was verified under the existing containment requirements.
+
+Next action — resolve the scope of step 4 before implementing comparison. Keep the benchmark key separate and the second program untouched. No Phase 3B matching or comparison gate has passed.

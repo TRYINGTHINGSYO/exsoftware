@@ -1,0 +1,652 @@
+{
+  "revision": "e8e5be8a06f46893618bf339d097dbfc4281e9e4",
+  "machine": "Windows x64, Ryzen 7 7800X3D, 64 GB",
+  "lab": "Separate opens in Function Lab. File selection to visible page plus two animation frames. RSS through page, search and detail across harness, Chromium, automation, local server and worker. Empty DB then cached repeat. SHA reads prime OS cache. Compare disabled for all paged opens. No comparison time or accuracy.",
+  "external": "Git 2.50.1.windows.1 diff --no-index --no-ext-diff --no-textconv --binary. Three fresh processes. No application cache. RSS includes harness and Git. Whole-file output only. No function metrics.",
+  "sampling": "20 ms target. Shared pages may double count. Brief spikes may be missed.",
+  "summary": {
+    "assimp-old.bin cold": {
+      "median_s": 0.87384,
+      "worst_s": 0.88894,
+      "median_rss_bytes": 627232768,
+      "worst_rss_bytes": 635342848
+    },
+    "assimp-old.bin warm": {
+      "median_s": 0.19039,
+      "worst_s": 0.22059,
+      "median_rss_bytes": 620630016,
+      "worst_rss_bytes": 666632192
+    },
+    "assimp-new.bin cold": {
+      "median_s": 0.87272,
+      "worst_s": 0.93732,
+      "median_rss_bytes": 603734016,
+      "worst_rss_bytes": 603963392
+    },
+    "assimp-new.bin warm": {
+      "median_s": 0.20524,
+      "worst_s": 0.20535,
+      "median_rss_bytes": 668282880,
+      "worst_rss_bytes": 671866880
+    },
+    "git": {
+      "median_s": 0.75152,
+      "worst_s": 0.75745,
+      "median_rss_bytes": 127291392,
+      "worst_rss_bytes": 129056768
+    }
+  },
+  "trials": [
+    {
+      "file": "assimp-old.bin",
+      "bytes": 13501440,
+      "sha256": "1ac958f630db8df4cd316aa5931d2c83490d18803ad274be4c96534d86fc75d8",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 627232768,
+        "samples": 67,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.88894,
+      "page_s": 0.88894,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 626.02,
+        "child_ms": 336.614
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71395,
+      "first_peak_bytes": 585654272,
+      "compare_disabled": true,
+      "next_s": 0.09346,
+      "search_s": 0.23014,
+      "decode_s": 0.72214,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-old.bin",
+      "bytes": 13501440,
+      "sha256": "1ac958f630db8df4cd316aa5931d2c83490d18803ad274be4c96534d86fc75d8",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 614580224,
+        "samples": 22,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.22059,
+      "page_s": 0.22059,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 626.02,
+        "child_ms": 336.614
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71395,
+      "first_peak_bytes": 614580224,
+      "compare_disabled": true,
+      "next_s": 0.09311,
+      "search_s": 0.23771,
+      "decode_s": 0.09009,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-old.bin",
+      "bytes": 13501440,
+      "sha256": "1ac958f630db8df4cd316aa5931d2c83490d18803ad274be4c96534d86fc75d8",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 635342848,
+        "samples": 63,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.87384,
+      "page_s": 0.87384,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 623.09,
+        "child_ms": 325.743
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71395,
+      "first_peak_bytes": 596197376,
+      "compare_disabled": true,
+      "next_s": 0.09183,
+      "search_s": 0.24636,
+      "decode_s": 0.71426,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-old.bin",
+      "bytes": 13501440,
+      "sha256": "1ac958f630db8df4cd316aa5931d2c83490d18803ad274be4c96534d86fc75d8",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 620630016,
+        "samples": 21,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.19039,
+      "page_s": 0.19039,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 623.09,
+        "child_ms": 325.743
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71395,
+      "first_peak_bytes": 620630016,
+      "compare_disabled": true,
+      "next_s": 0.09141,
+      "search_s": 0.23903,
+      "decode_s": 0.09033,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-old.bin",
+      "bytes": 13501440,
+      "sha256": "1ac958f630db8df4cd316aa5931d2c83490d18803ad274be4c96534d86fc75d8",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 599703552,
+        "samples": 62,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.87344,
+      "page_s": 0.87344,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 627.14,
+        "child_ms": 334.051
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71395,
+      "first_peak_bytes": 599703552,
+      "compare_disabled": true,
+      "next_s": 0.0852,
+      "search_s": 0.24705,
+      "decode_s": 0.65751,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-old.bin",
+      "bytes": 13501440,
+      "sha256": "1ac958f630db8df4cd316aa5931d2c83490d18803ad274be4c96534d86fc75d8",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 666632192,
+        "samples": 22,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.19026,
+      "page_s": 0.19026,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 627.14,
+        "child_ms": 334.051
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71395,
+      "first_peak_bytes": 666632192,
+      "compare_disabled": true,
+      "next_s": 0.09402,
+      "search_s": 0.2457,
+      "decode_s": 0.1031,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-new.bin",
+      "bytes": 13523456,
+      "sha256": "058f7c52301bc4a253758e48b8ecf9a7169c780815f1d586fe9edb8c9e877099",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 599474176,
+        "samples": 66,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.93732,
+      "page_s": 0.93732,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 674.05,
+        "child_ms": 366.107
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71528,
+      "first_peak_bytes": 563232768,
+      "compare_disabled": true,
+      "next_s": 0.09611,
+      "search_s": 0.24403,
+      "decode_s": 0.66334,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-new.bin",
+      "bytes": 13523456,
+      "sha256": "058f7c52301bc4a253758e48b8ecf9a7169c780815f1d586fe9edb8c9e877099",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 668282880,
+        "samples": 22,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.20535,
+      "page_s": 0.20535,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 674.05,
+        "child_ms": 366.107
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71528,
+      "first_peak_bytes": 668282880,
+      "compare_disabled": true,
+      "next_s": 0.0899,
+      "search_s": 0.24992,
+      "decode_s": 0.09427,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-new.bin",
+      "bytes": 13523456,
+      "sha256": "058f7c52301bc4a253758e48b8ecf9a7169c780815f1d586fe9edb8c9e877099",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 603734016,
+        "samples": 64,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.87078,
+      "page_s": 0.87078,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 621.51,
+        "child_ms": 341.203
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71528,
+      "first_peak_bytes": 568074240,
+      "compare_disabled": true,
+      "next_s": 0.09137,
+      "search_s": 0.24077,
+      "decode_s": 0.7212,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-new.bin",
+      "bytes": 13523456,
+      "sha256": "058f7c52301bc4a253758e48b8ecf9a7169c780815f1d586fe9edb8c9e877099",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 671866880,
+        "samples": 22,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.18964,
+      "page_s": 0.18964,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 621.51,
+        "child_ms": 341.203
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71528,
+      "first_peak_bytes": 671866880,
+      "compare_disabled": true,
+      "next_s": 0.09203,
+      "search_s": 0.24803,
+      "decode_s": 0.10327,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-new.bin",
+      "bytes": 13523456,
+      "sha256": "058f7c52301bc4a253758e48b8ecf9a7169c780815f1d586fe9edb8c9e877099",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 603963392,
+        "samples": 62,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.87272,
+      "page_s": 0.87272,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 619.77,
+        "child_ms": 327.162
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71528,
+      "first_peak_bytes": 570253312,
+      "compare_disabled": true,
+      "next_s": 0.0916,
+      "search_s": 0.24718,
+      "decode_s": 0.66706,
+      "selected": "0x14000b650",
+      "instructions": 8
+    },
+    {
+      "file": "assimp-new.bin",
+      "bytes": 13523456,
+      "sha256": "058f7c52301bc4a253758e48b8ecf9a7169c780815f1d586fe9edb8c9e877099",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 568614912,
+        "samples": 22,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.20524,
+      "page_s": 0.20524,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 619.77,
+        "child_ms": 327.162
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets"
+      ],
+      "total": 71528,
+      "first_peak_bytes": 565243904,
+      "compare_disabled": true,
+      "next_s": 0.09323,
+      "search_s": 0.24684,
+      "decode_s": 0.09148,
+      "selected": "0x14000b650",
+      "instructions": 8
+    }
+  ],
+  "git": [
+    {
+      "seconds": 0.75745,
+      "bytes": 5213884,
+      "sha256": "172ce46354a2cb0b092192b07950b5d00a115ac151de08b5ca11860b8382ada5",
+      "rss": {
+        "peak_bytes": 127291392,
+        "samples": 25,
+        "max_children": 2,
+        "denied": 0
+      }
+    },
+    {
+      "seconds": 0.75152,
+      "bytes": 5213884,
+      "sha256": "172ce46354a2cb0b092192b07950b5d00a115ac151de08b5ca11860b8382ada5",
+      "rss": {
+        "peak_bytes": 126971904,
+        "samples": 25,
+        "max_children": 2,
+        "denied": 0
+      }
+    },
+    {
+      "seconds": 0.74631,
+      "bytes": 5213884,
+      "sha256": "172ce46354a2cb0b092192b07950b5d00a115ac151de08b5ca11860b8382ada5",
+      "rss": {
+        "peak_bytes": 129056768,
+        "samples": 25,
+        "max_children": 2,
+        "denied": 0
+      }
+    }
+  ]
+}
