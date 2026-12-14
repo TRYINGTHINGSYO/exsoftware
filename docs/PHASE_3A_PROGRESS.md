@@ -65,3 +65,15 @@ Implementation d5e91021601f089ab75e2845cc75d446f87d27cd. Review found a Windows 
 73 focused tests passed, including parser-generation changes and a synthetic 96-symbol eager review. Contained 100 MiB search and middle-function decode and an original five-function review passed. Preliminary 08accfb matrix in work/after is superseded for acceptance. No changes to fixture bytes or comparison settings.
 
 Next action — use the corrected checkout to repeat the full matrix in work/final, run the full suite and repeat original accuracy scoring. Push the measurement checkpoint and verify its hosted result.
+
+## 8 · Frozen trials and function recovery
+
+[Results and individual trials](PHASE_3A_RESULTS.md) · [Measurements](benchmarks/phase-3a-after.json) · [All 1,197 misses](benchmarks/phase-3a-100-missed.csv)
+
+Reviewed, tested and pushed the two local helpers at 6ad39e826ae7af02981c7c8c3e48d876284d99a8 before the final trials. [Helper CI](https://github.com/TRYINGTHINGSYO/exsoftware/actions/runs/49361600094) passed. Report, evidence and address comparison script at 454e10cc51b3b9ccd216545e3896398e8b581978. Application source unchanged since 349aa51. No new features.
+
+The 26 cold/warm pairs and three separate live-worker cancellations finished. Worst 100 MiB cold/warm page times were 1.68907/0.70594 s, highest sampled tree RSS 842.4 MiB and worst cleanup 0.22322 s. All 52 observations passed paging, VA search and detail checks. Exact map scoring gave 100% precision at each size and 98.952%, 98.957% and 98.958% recall. The 100 MiB misses consist of 1,184 group and 13 hub dispatchers. Separate release program trials passed the UI checks. Their accuracy is not verified.
+
+Corrected Windows regression at 349aa51 finished with 472 passes, 32 skips and zero failures. Five Phase 2 replay passes per version retained 100% start precision and recall. Both original browser workflows and restart passed. Skipped tests, Windows network enforcement, disk-cold timing and the optional 500 MB trial are not verified.
+
+Next action — verify the Source checks push run for the exact SHA of this checkpoint on codex/next-generation-workstation. At commit time that run is not verified. Record its conclusion and run link in the delivered report. Close step 8 only on success. No further implementation is scheduled.
