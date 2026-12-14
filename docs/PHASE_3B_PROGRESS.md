@@ -25,3 +25,11 @@ Measured `e8e5be8a06f46893618bf339d097dbfc4281e9e4`. [Individual measurements an
 [Git binary diff](https://git-scm.com/docs/git-diff) 2.50.1.windows.1 ran locally under [GPLv2 section 0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html). Three independent runs emitted the same 5,213,884-byte binary patch, median/worst 0.752/0.757 s. No application cache. This is a whole-file baseline only. No established function-level comparator was verified under the existing containment requirements.
 
 Next action — resolve the scope of step 4 before implementing comparison. Keep the benchmark key separate and the second program untouched. No Phase 3B matching or comparison gate has passed.
+
+## 4 · Bounded evidence import under the revised scope
+
+Baseline checkpoint `3e813288ec9a04b9489c932e155f79a216c02e0e`. The revised request permits read-only provider integration in place of a new automatic matcher. [Provider formats, license review and isolation](PHASE_3B_PROVIDERS.md). Implemented a job-scoped import of BinDiff and Diaphora result summaries with parent validation. Neither external tool executes inside ExSoftware. Independent matching, change classification and a real Diaphora export remain not verified.
+
+56 focused tests passed, including 18 importer tests. AppContainer read Google's published 99-row BinDiff fixture without truncation and both generated samples. These measurements concern format compatibility only. At the baseline checkpoint, separate comparisons of single-build discovery with each complete linker map found 15,793 of 87,188 starts absent in 5.4.2 and 15,840 of 87,368 in 5.4.3. No inference of cross-version identity. The previous Phase 3A rerun passed 52 browser observations, three cancellations, restart, Phase 2 replay, graph and 472 Windows tests with 32 skips. Repeat after the UI commit.
+
+Next action — add searchable evidence review with bounded pagination, paired provider fields, uncertainty and cancellation. Verify in the real browser and retain the independent program for a future frozen matcher.

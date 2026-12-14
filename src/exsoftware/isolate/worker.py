@@ -281,6 +281,9 @@ def resolve_analyzer_class(analyzer_id: str):
     if analyzer_id == "review.capstone":
         from ..workstation.decoder import Decode
         return Decode
+    if analyzer_id == "review.comparison":
+        from ..workstation.comparison_reader import Comparison
+        return Comparison
     if analyzer_id == "review.document":
         from ..workstation.documents import Document
         return Document

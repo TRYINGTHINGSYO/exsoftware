@@ -223,6 +223,16 @@ async def review_binary(request: Request, save: bool = False,
                                  review=("binary", lambda data, name: analyze(data, name, save)))
 
 
+@app.post("/api/workstation/comparison")
+async def comparison_evidence(request: Request,
+                              job: str | None = Query(None, pattern="^[a-f0-9]{32}$")):
+    from .workstation.comparison import review
+    from .workstation.service import MAX_DOCUMENT
+    with review_job(job):
+        return await inspect_uploads(request, ["file"], MAX_DOCUMENT, lambda r: r,
+                                     review=("document", lambda data, name: review(data)))
+
+
 @app.post("/api/workstation/document")
 async def attach_document(request: Request, sha: str = Query(pattern="^[a-f0-9]{64}$"),
                           session: str | None = Query(None, pattern="^[a-f0-9]{32}$")):
