@@ -456,6 +456,8 @@ function renderGraph(report) {
   zoom.value = String(state.zoom);
 
   const body = byId("graph-body");
+  const selectedIndex = (Array.isArray(report[state.graphView]) ? report[state.graphView] : []).findIndex(item => item.id === state.selectedId);
+  let page = Math.floor(Math.max(0, selectedIndex) / 200);
   const draw = () => {
     panel.querySelectorAll("[data-view]").forEach(button => {
       const active = button.dataset.view === state.graphView;
@@ -464,16 +466,23 @@ function renderGraph(report) {
     });
     byId("map-tools").hidden = state.graphView !== "map";
     body.innerHTML = state.graphView === "map" ? dependencyMap(report) :
-      '<div class="graph-table-wrap">' + _graphTable(report, state.graphView) + '</div>';
+      '<div class="graph-table-wrap">' + _graphTable(report, state.graphView, page) + '</div>';
     if (state.graphView === "map") byId("graph-map").dataset.zoom = String(state.zoom);
   };
   panel.querySelectorAll("[data-view]").forEach(button => {
-    button.onclick = () => { state.graphView = button.dataset.view; draw(); };
+    button.onclick = () => { state.graphView = button.dataset.view; page = 0; draw(); };
   });
   search.oninput = () => { state.graphTerm = search.value; draw(); };
   filter.onchange = () => { state.graphFilter = filter.value; draw(); };
   zoom.onchange = () => { state.zoom = Number(zoom.value); byId("graph-map").dataset.zoom = zoom.value; };
   body.onclick = event => {
+    const step = event.target.closest("[data-page]");
+    if (step) {
+      page = Number(step.dataset.page);
+      draw();
+      body.querySelector("[role=status]")?.focus();
+      return;
+    }
     const target = event.target.closest("[data-graph-kind]");
     if (!target) return;
     state.selectedKind = target.dataset.graphKind;
@@ -526,7 +535,7 @@ function dependencyMap(report) {
     '</div></div><p id="graph-count" role="status">' + num(Math.min(matches.length, 80)) + ' of ' + num(matches.length) + ' relationships</p>';
 }
 
-function _graphTable(report, view) {
+function _graphTable(report, view, page = 0) {
   const rows = {
     artifacts: (report.artifacts || []).map((item) => [
       item.id,
@@ -561,9 +570,9 @@ function _graphTable(report, view) {
   };
   const kind = view.replace(/s$/, "") === "evidence" ? "evidence" : view.replace(/s$/, "");
   const body = (rows[view] || [])
-    .slice(0, 200)
+    .slice(page * 200, (page + 1) * 200)
     .map((cols) => {
-      const selected = state.selectedKind && ["artifact", "relationship", "observation", "evidence"].includes(state.selectedKind) && state.selectedId === cols[0];
+      const selected = (state.selectedKind === kind || state.selectedKind === view) && state.selectedId === cols[0];
       return `<tr class="${selected ? "selected" : ""}"><td><button type="button" class="text-button" data-graph-kind="${esc(kind)}" data-graph-id="${esc(cols[0])}" aria-pressed="${Boolean(selected)}" title="${esc(cols[0])}">${esc(cols[0].length > 32 ? cols[0].slice(0, 29) + "…" : cols[0])}</button></td>${cols.slice(1).map(col => `<td>${esc(col)}</td>`).join("")}</tr>`;
     })
     .join("");
@@ -572,7 +581,10 @@ function _graphTable(report, view) {
       <thead><tr>${(headers[view] || []).map((col) => `<th>${esc(col)}</th>`).join("")}</tr></thead>
       <tbody>${body || `<tr><td colspan="4">None in this report.</td></tr>`}</tbody>
     </table>
-    ${(rows[view] || []).length > 200 ? `<p class="muted">Showing first 200 of ${(rows[view] || []).length}.</p>` : ""}
+    ${(rows[view] || []).length > 200 ? `<div class="filter">
+      <button type="button" class="action" data-page="${page - 1}" ${page === 0 ? "disabled" : ""}>Previous</button>
+      <span role="status" tabindex="-1">Page ${page + 1} of ${Math.ceil(rows[view].length / 200)}</span>
+      <button type="button" class="action" data-page="${page + 1}" ${(page + 1) * 200 >= rows[view].length ? "disabled" : ""}>Next</button></div>` : ""}
   `;
 }
 

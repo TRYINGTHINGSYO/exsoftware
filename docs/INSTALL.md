@@ -34,3 +34,12 @@ python packaging/verify_bundle.py ExSoftware-win-x64.zip 834b246999cb185e650adb9
 This checks the ZIP, CRCs and embedded dependency lock. Keep the original build manifest.
 A matching hash cannot establish who produced the build or prove network containment.
 For dependency review run pip-audit --require-hashes -r packaging/windows.lock in a separate environment.
+
+## Portable first run and rollback
+
+Use a fresh folder per build. Verify the digest before extraction. Run CheckRuntime.cmd, then
+ExSoftware.cmd. Keep the console open. Choose a small file you created and check the
+containment panel before any further use. A degraded network verdict is incomplete evidence.
+To roll back, close the console and launch the prior extracted copy. Keep reports separate.
+When reporting a startup problem include the build digest, Windows version and failed step.
+Remove file names, private links, tokens and sample data.

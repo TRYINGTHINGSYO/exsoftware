@@ -30,3 +30,10 @@
 
 - Ship an unsigned Windows x64 portable ZIP. Install the Microsoft x64 Visual C++ v14 Redistributable separately.
 - Correct Windows workspace SID alias comparisons in `834b246`. Both guest smoke tests passed. Only the earlier `8470917` ZIP completed all 16 cross-guest WFP cases. The runtime network state remained `degraded`. [Installation](docs/INSTALL.md) · [Verification scope](docs/SECURITY_LIMITATIONS.md)
+
+## Unreleased archive and investigation updates
+
+- ZIP previews read a bounded prefix of the selected entry, including duplicate names. Prefixes do not prove CRC integrity.
+- TAR listing stops after 400 rows and one lookahead. Both formats flag truncated listings.
+- Investigation tables support paging and open the page of a referenced result.
+- Next steps include independent cross-guest verification in issue #16 and review of signing and build attestations.

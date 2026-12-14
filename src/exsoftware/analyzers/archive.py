@@ -50,7 +50,7 @@ class ArchiveAnalyzer(Analyzer):
         findings: list[Finding] = []
         try:
             archive = zipfile.ZipFile(io.BytesIO(ctx.data))
-        except zipfile.BadZipFile as exc:
+        except (zipfile.BadZipFile, ValueError, NotImplementedError, EOFError) as exc:
             return self.result(
                 details={"error": str(exc)},
                 findings=[
@@ -63,7 +63,7 @@ class ArchiveAnalyzer(Analyzer):
                         confidence="high",
                         analyzer=self.name,
                         tags=["parse-error"],
-                        evidence=[Evidence(kind="error", summary="zipfile.BadZipFile", analyzer=self.name, value=str(exc))],
+                        evidence=[Evidence(kind="error", summary=type(exc).__name__, analyzer=self.name, value=str(exc))],
                     )
                 ],
             )
@@ -94,7 +94,9 @@ class ArchiveAnalyzer(Analyzer):
                 if info.file_size > 1_000_000:
                     continue
                 try:
-                    blob = archive.read(info.filename)[:_MEMBER_PEEK]
+                    # A name can identify several different entries. Never read a later duplicate.
+                    with archive.open(info) as member:
+                        blob = member.read(_MEMBER_PEEK)
                 except Exception as exc:
                     peeked.append({"name": info.filename, "error": str(exc)})
                     continue
@@ -104,6 +106,7 @@ class ArchiveAnalyzer(Analyzer):
                         "name": info.filename,
                         "detected_type": ident.detected_type,
                         "description": ident.description,
+                        "partial": len(blob) < info.file_size,
                     }
                 )
 
@@ -145,7 +148,7 @@ class ArchiveAnalyzer(Analyzer):
             Finding(
                 id="archive.listing",
                 title=f"ZIP-based container with {len(members)} listed member(s)",
-                summary=f"Detected as {ctx.identity.detected_type}. Members were listed; they were not extracted to disk.",
+                summary="Only the first 400 entries were listed and screened." if len(infos) > _MAX_LIST else "Members listed without extraction. Previews may cover only a prefix.",
                 category="archive",
                 severity="info",
                 confidence="high",
@@ -166,6 +169,8 @@ class ArchiveAnalyzer(Analyzer):
             details={
                 "format": ctx.identity.detected_type,
                 "member_count": len(members),
+                "total_entries": len(infos),
+                "listing_truncated": len(infos) > _MAX_LIST,
                 "members": members,
                 "peek": peeked,
                 "encrypted_members": encrypted,
@@ -180,25 +185,35 @@ class ArchiveAnalyzer(Analyzer):
         findings = []
         try:
             tar = tarfile.open(fileobj=io.BytesIO(ctx.data), mode="r:*")
-        except tarfile.TarError as exc:
+        except (tarfile.TarError, EOFError, OSError, ValueError) as exc:
             return self.failure(exc)
         members = []
-        with tar:
-            for info in tar.getmembers()[:_MAX_LIST]:
-                members.append(
-                    {
-                        "name": info.name,
-                        "size": info.size,
-                        "type": info.type.decode("ascii", "replace") if isinstance(info.type, bytes) else str(info.type),
-                        "mode": oct(info.mode),
-                        "linkname": info.linkname,
-                    }
-                )
+        try:
+            with tar:
+                return self._list_tar(tar, members, findings)
+        except (tarfile.TarError, EOFError, OSError, ValueError) as exc:
+            return self.failure(exc)
+
+    def _list_tar(self, tar, members, findings):
+        truncated = False
+        for info in tar:
+            if len(members) == _MAX_LIST:
+                truncated = True
+                break
+            members.append(
+                {
+                    "name": info.name,
+                    "size": info.size,
+                    "type": info.type.decode("ascii", "replace") if isinstance(info.type, bytes) else str(info.type),
+                    "mode": oct(info.mode),
+                    "linkname": info.linkname,
+                }
+            )
         findings.append(
             Finding(
                 id="archive.tar-listing",
                 title=f"TAR archive with {len(members)} listed member(s)",
-                summary="TAR members were listed. They were not extracted to disk.",
+                summary="Listing limited to the first 400 members." if truncated else "TAR members were listed without extraction.",
                 category="archive",
                 severity="info",
                 confidence="high",
@@ -209,7 +224,7 @@ class ArchiveAnalyzer(Analyzer):
                 ],
             )
         )
-        return self.result(details={"members": members, "member_count": len(members)}, findings=findings)
+        return self.result(details={"members": members, "member_count": len(members), "listing_truncated": truncated}, findings=findings)
 
 
 def _is_traversal(name: str) -> bool:
