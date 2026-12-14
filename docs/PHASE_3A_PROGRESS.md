@@ -21,3 +21,9 @@ Implementation 4c8f13d21f2e87a1165ef3200980e3af7a1319b7. Before any limit edits,
 Local frozen inputs are in work/fixtures and work/programs of A:/Conversation Files/2026-12-14/files-pasted-by-the-user-exsoftware. Use identical bytes for repeat trials. No file-cache flush. No binary checked into Git.
 
 Next action — introduce separate bounded input, discovery, detail and response budgets without relaxing process controls.
+
+## 3 · Bounded resources
+
+Implementation ac3685237fe0c667fd3300ddffb3829bb4002329. Shared immutable budgets permit a 128 MiB Function Lab upload. Eager responses stop at 2,048 functions, 16,384 instructions total and 2,048 per function. Reserved separate index, unwind, page and active review budgets for step 4. Core upload and sidecar limits unchanged. Same child controls, 30 s, 1 GiB, 8 MiB output, one process. Bumped adapter. Windows 11 workstation tests and Node pagination passed. This intermediate commit alone does not establish large-file recovery. A fully materialized exception table and monolithic decode can still exhaust a worker.
+
+Next action — implement compact bounded discovery, paged search and focused decoding. Preserve eager small reviews and label incomplete coverage.
