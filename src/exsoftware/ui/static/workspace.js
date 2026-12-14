@@ -33,7 +33,7 @@ function icon(name) {
 document.querySelectorAll("[data-icon]").forEach(node => { node.innerHTML = icon(node.dataset.icon); });
 
 const pageNames = {
-  home: "Overview", inspect: "Inspect File", compare: "Compare Versions",
+  home: "Overview", inspect: "Inspect File", compare: "Compare Versions", lab: "Function Lab",
   history: "Analysis History", settings: "Settings", docs: "Documentation",
 };
 const recentReports = [];
@@ -78,6 +78,7 @@ function showWorkspace(page, { choose = false, moveFocus = true, clearError = tr
   byId("versions").hidden = page !== "compare";
   byId("open-compare").hidden = page === "compare";
   byId("history-view").hidden = page !== "history";
+  byId("lab").hidden = page !== "lab";
   byId("settings-view").hidden = page !== "settings";
   byId("docs-view").hidden = page !== "docs";
   reportEl.hidden = !(page === "inspect" && ready);

@@ -1,5 +1,10 @@
 # ExSoftware
 
+**Experimental development branch** · [Function Lab setup and limits](docs/FUNCTION_LAB.md)
+adds opt-in PE and ELF function review, Capstone decoding, Ghidra pseudocode
+imports, evidence navigation, saved reviews and function comparison.
+The published Windows beta linked below predates Function Lab.
+
 **Inspect a file. See what changed between versions.**
 
 ExSoftware is a local static analysis tool for inspecting files and comparing two versions side by side. Follow a changed member into a nested archive, trace a new import to its source, and see which parts of the file the parsers could cover. Use the browser workspace or export a report from the command line.

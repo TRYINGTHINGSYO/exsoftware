@@ -278,6 +278,12 @@ def _run(request: dict, workdir: Path) -> AnalyzerResult:
 
 
 def resolve_analyzer_class(analyzer_id: str):
+    if analyzer_id == "review.capstone":
+        from ..workstation.decoder import Decode
+        return Decode
+    if analyzer_id == "review.document":
+        from ..workstation.documents import Document
+        return Document
     cls = load_analyzer_by_id(analyzer_id)
     if cls is not None:
         return cls

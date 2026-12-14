@@ -24,6 +24,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+workstation = ["capstone==5.0.9", "psutil>=6"]
 # Older supported Starlette uses httpx. Recent releases require httpx2.
 dev = ["pytest>=8.0", "httpx>=0.27,<0.29", "httpx2>=2.0.0"]
 

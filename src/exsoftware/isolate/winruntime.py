@@ -34,6 +34,17 @@ from .acl_prep import PROCESS_ACL_CACHE
 
 _LOCK = threading.Lock()
 _analysis_fingerprint: ContextVar[str | None] = ContextVar("analysis_app_fingerprint", default=None)
+_decoder: ContextVar[tuple[Path, str] | None] = ContextVar("review_decoder", default=None)
+
+
+@contextmanager
+def decoder_runtime(package: Path, fingerprint: str):
+    """Separate immutable generation for explicitly requested native decoding."""
+    token = _decoder.set((package, fingerprint))
+    try:
+        yield
+    finally:
+        _decoder.reset(token)
 
 # Bump when the staged layout changes so fat historical copies are rebuilt.
 # Layout 5: identity includes a fingerprint of staged exsoftware package contents.
@@ -204,6 +215,8 @@ def _staged_root(base: Path, app: str, sid: str | None) -> Path:
     key_material = (
         f"atomic|{sys.version}|{base}|{sys.prefix}|layout={RUNTIME_LAYOUT_VERSION}|app={app}|sid={sid}"
     )
+    if _decoder.get():
+        key_material += "|capstone=" + _decoder.get()[1]
     key = hashlib.sha256(key_material.encode("utf-8")).hexdigest()[:16]
     return (
         Path(os.environ.get("TEMP") or os.environ.get("TMP") or os.getenv("LOCALAPPDATA") or ".")
@@ -607,6 +620,31 @@ def _stage_cpython_tree(
                 PROCESS_ACL_CACHE.record_failure(failure)
                 raise failure
         copy_runtime(source, staging)
+        decoder = _decoder.get()
+        if decoder:
+            package, digest = decoder
+            target = staging / "Lib" / "site-packages" / "capstone"
+            _copy_site_entry(package, target)
+            if application_package_fingerprint(target) != digest:
+                raise OSError("Decoder package changed during staging")
+        if appcontainer_sid and sys.platform == "win32" and _install_root_is_running_interpreter(source):
+            # Compile trusted source once in the private staging tree. Child
+            # runtimes stay read-only. Never import staged modules here.
+            import py_compile
+            lib = staging / "Lib"
+            files = list((lib / "site-packages" / "exsoftware").rglob("*.py"))
+            files.extend(lib / (name + ".py") for name in (
+                "argparse", "ast", "base64", "copy", "dataclasses", "datetime", "dis",
+                "enum", "fnmatch", "functools", "hashlib", "inspect", "ipaddress",
+                "linecache", "os", "platform", "shutil", "socket", "string", "struct",
+                "tempfile", "textwrap", "threading", "tokenize", "traceback", "typing",
+                "warnings", "weakref", "_py_abc", "collections/__init__", "re/__init__",
+                "re/_compiler", "re/_parser", "pathlib/__init__", "json/decoder", "json/encoder",
+            ))
+            for path in files:
+                if path.is_file() and not sys.pycache_prefix:
+                    py_compile.compile(str(path), dfile=str(dest / path.relative_to(staging)),
+                                       invalidation_mode=py_compile.PycInvalidationMode.CHECKED_HASH)
         if _analysis_fingerprint.get() is not None:
             app = staging / "Lib" / "site-packages" / "exsoftware"
             if application_package_fingerprint(app) != app_fingerprint:

@@ -101,7 +101,7 @@ class UploadParser(MultiPartParser):
         self.finished = True
 
 
-async def inspect_uploads(request, names, limit, combine):
+async def inspect_uploads(request, names, limit, combine, *, review=None):
     global busy, upload_stage
     if busy:
         raise HTTPException(429, "Another inspection is running.")
@@ -143,6 +143,12 @@ async def inspect_uploads(request, names, limit, combine):
                 global upload_stage
                 upload_stage = f"{side.capitalize()} · {stage}" if comparison else stage
 
+            if review is not None:
+                publish("Validating evidence" if review[0] == "document" else "Discovering functions and decoding")
+                try:
+                    return review[1](data, name)
+                except ValueError as exc:
+                    raise HTTPException(422, str(exc)[:300]) from exc
             report = analyze_bytes(data, name=name, max_bytes=limit, comparison=comparison, progress=publish)
             if comparison:
                 from .compare import comparison_input
@@ -181,6 +187,68 @@ async def compare_uploads(request: Request, max_bytes: int = Query(DEFAULT_MAX_B
 @app.post("/api/analyze-path")
 def analyze_local_path():
     raise HTTPException(410, "Server paths are disabled. Upload a file or use exsoftware analyze locally.")
+
+
+@app.post("/api/workstation/analyze")
+async def review_binary(request: Request, save: bool = False):
+    from .workstation.service import analyze, MAX_INPUT
+    return await inspect_uploads(request, ["file"], MAX_INPUT, lambda r: r,
+                                 review=("binary", lambda data, name: analyze(data, name, save)))
+
+
+@app.post("/api/workstation/document")
+async def attach_document(request: Request, sha: str = Query(pattern="^[a-f0-9]{64}$"),
+                          session: str | None = Query(None, pattern="^[a-f0-9]{32}$")):
+    from .workstation.service import document, MAX_DOCUMENT
+    return await inspect_uploads(request, ["file"], MAX_DOCUMENT, lambda r: r,
+                                 review=("document", lambda data, name: document(data, sha, session)))
+
+
+@app.get("/api/workstation/sessions")
+def saved_reviews():
+    from .workstation.store import recent
+    return recent()
+
+
+@app.get("/api/workstation/sessions/{session}")
+def saved_review(session: str):
+    from .workstation.store import reopen
+    try:
+        return reopen(session)
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+
+
+@app.get("/api/workstation/resources")
+def resources():
+    try:
+        import psutil
+        parent = psutil.Process()
+        children = parent.children(recursive=True)
+        rss = parent.memory_info().rss
+        for child in children:
+            try:
+                rss += child.memory_info().rss
+            except psutil.Error:
+                pass
+        return dict(stage=upload_stage, rss_mib=round(rss/2**20,1), children=len(children))
+    except ImportError:
+        return dict(stage=upload_stage)
+
+
+@app.post("/api/workstation/explain")
+async def explain_review(session: str, symbol: str, other: str = "", gpu: bool = False):
+    global busy, upload_stage
+    from .workstation.explain import explain
+    if busy:
+        raise HTTPException(429, "Another inspection is running.")
+    busy, upload_stage = True, "Generating an optional local interpretation"
+    try:
+        return await run_in_threadpool(explain, session, symbol, other, gpu)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(422, "Local explanation unavailable. Verify the saved selection and local qwen3.5:4b model.") from exc
+    finally:
+        busy, upload_stage = False, None
 
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
