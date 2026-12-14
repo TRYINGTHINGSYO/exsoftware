@@ -14,6 +14,11 @@ class Budgets:
     decoded_functions: int = 2048
     instructions: int = 16_384
     per_function: int = 2048
+    preview_instructions: int = 1800
+    preview_functions: int = 3
+    detail_bytes: int = 2 * 1024**2
+    saved_details: int = 2048
+    saved_detail_bytes: int = 256 * 1024**2
     page_size: int = 64
     active_reviews: int = 2
 

@@ -9,6 +9,8 @@ from pathlib import Path
 import sqlite3
 import uuid
 
+from .budgets import BUDGET
+
 
 def digest(*parts):
     return sha256(
@@ -36,6 +38,8 @@ def connect():
              PRIMARY KEY(run,symbol,id), FOREIGN KEY(run,symbol) REFERENCES symbols);
         CREATE TABLE IF NOT EXISTS edges(run TEXT, symbol TEXT, at TEXT, kind TEXT, target TEXT,
              FOREIGN KEY(run,symbol) REFERENCES symbols);
+        CREATE TABLE IF NOT EXISTS decoded(run TEXT REFERENCES analyses, address TEXT,
+            nbytes INTEGER NOT NULL, body TEXT NOT NULL, checksum TEXT NOT NULL, PRIMARY KEY(run,address));
         CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, sha TEXT, body TEXT);
         CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, created TEXT, name TEXT, run TEXT REFERENCES analyses,
                                            docs TEXT, cached INTEGER);
@@ -47,7 +51,17 @@ def connect():
 def load_body(row):
     if not row or sha256(row["body"].encode()).hexdigest() != row["checksum"]:
         raise ValueError("Missing or damaged saved analysis")
-    return json.loads(row["body"])
+    report = json.loads(row["body"])
+    if (
+        report.get("id") != row["id"]
+        or report.get("sha256") != row["sha"]
+        or report.get("config") != json.loads(row["config"])
+    ):
+        raise ValueError("Saved review identity mismatch")
+    if "cache_schema" in report["config"]:
+        if digest(row["sha"], report["config"]) != row["id"]:
+            raise ValueError("Saved review cache key mismatch")
+    return report
 
 
 def cached(key):
@@ -143,3 +157,73 @@ def reopen(session):
             documents=docs,
             cached=bool(row["cached"]),
         )
+
+
+def detail(run, address):
+    """Look up a checked observation. Only called for an opted-in saved run."""
+    with connect() as db:
+        row = db.execute(
+            "SELECT body,checksum FROM decoded WHERE run=? AND address=?",
+            (run, address),
+        ).fetchone()
+    if row is None:
+        return None
+    body = row["body"]
+    if len(body) > BUDGET.detail_bytes or digest(run, address, body) != row["checksum"]:
+        raise ValueError("Damaged saved function evidence")
+    return json.loads(body)
+
+
+def save_detail(run, fn):
+    """Append once per run and VA. Never evict evidence to make room."""
+    address = fn["start"]
+    body = json.dumps(fn, separators=(",", ":"))
+    if len(body) > BUDGET.detail_bytes:
+        return False
+    with connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        count, used = db.execute(
+            "SELECT count(*),coalesce(sum(nbytes),0) FROM decoded WHERE run=?",
+            (run,),
+        ).fetchone()
+        if (
+            count >= BUDGET.saved_details
+            or len(body) + used > BUDGET.saved_detail_bytes
+        ):
+            return False
+        inserted = db.execute(
+            "INSERT OR IGNORE INTO decoded VALUES(?,?,?,?,?)",
+            (run, address, len(body), body, digest(run, address, body)),
+        )
+        if inserted.rowcount:
+            return True
+    # Another app instance may have won this insert. Ignore timing differences.
+    prior = detail(run, address)
+    if (
+        not prior
+        or prior["id"] != fn["id"]
+        or prior["instructions"] != fn["instructions"]
+    ):
+        raise ValueError("Conflicting saved function evidence")
+    return True
+
+
+def mark_saved(run, page):
+    """Identify available detail without loading up to 64 instruction listings."""
+    keys = [f["start"] for f in page["functions"]]
+    if not keys:
+        return
+    with connect() as db:
+        found = {
+            r[0]
+            for r in db.execute(
+                "SELECT address FROM decoded WHERE run=? AND address IN ("
+                + ",".join("?" for _ in keys)
+                + ")",
+                [run, *keys],
+            )
+        }
+    page["functions"] = [
+        dict(f, saved_detail=True) if f["start"] in found else f
+        for f in page["functions"]
+    ]

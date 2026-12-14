@@ -26,6 +26,12 @@ Open the binary as usual. At most 64 candidates appear per page. Search by name 
 
 The index is a snapshot. Discovery uses executable mappings, available symbols, x64 PE unwind records and calls from the initial traversal. It merges verified contiguous chained ranges, omits ambiguous fragments and cannot reliably find leaf functions without metadata. Declared sizes are hints. The preview decodes at most three functions and 1,800 instructions when there are more than 64 initial seeds. Sparse programs keep the eager traversal budget. Index limits are 262,144 candidates and 786,432 unwind records. Worker output remains bounded. Results disclose gaps, uncertain boundaries and incomplete traversal. Selected details do not silently change the discovery snapshot. Incoming references in large reviews cover decoded functions on the current page only.
 
+### Reopening and reuse
+
+With saving enabled, SQLite stores a checked index, preview and any subsequently decoded selections. Saved details are shared across sessions of the same run, including sessions with new sidecars. Select a row marked **Saved detail** to inspect it without the original. Open the same file with saving enabled to add new detail. Each run allows 2,048 extra listings and 256 MiB of additional evidence, up to 2 MiB per listing. At the limit, the current listing displays a warning and earlier evidence stays available.
+
+The reuse key covers the binary SHA-256, adapter, Capstone version and package fingerprint, PE and ELF parser versions, Python, platform, application fingerprint, budgets and schema versions. Renaming a file preserves a hit. Changing a key component starts a separate analysis. Reopening historical evidence does not require the current decoder to match. Original worker controls describe the original observation only. Checksums detect accidental corruption and do not authenticate a database against a malicious writer.
+
 ## Ghidra headless adapter
 
 The app cannot run a JVM and native decompiler inside the one-process analyzer policy. In a separate, appropriately isolated analysis environment, use Ghidra 12.2 with 64-bit JDK 25 and this repository’s `integrations/ghidra/ExportReview.java`. For the self-built fixture, create an empty scratch project directory and run this example from the checkout with absolute paths for the three variables.

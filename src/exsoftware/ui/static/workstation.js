@@ -102,15 +102,15 @@
     search.setAttribute("aria-label",a.view?"Search all candidate names and addresses":"Search names, addresses and instructions");
     if(a.view)search.maxLength=128;else search.removeAttribute("maxlength");
     mode="Code";side=0;
-    if(a.view)return select(a.functions.find(decoded));
+    if(a.view)return select(a.functions.find(f=>decoded(f)&&!f.saved_detail));
     select(a.functions.find(f=>f.instructions.some(i=>i.kind==="call" && i.target) && f.instructions.some(i=>i.kind==="branch")) || a.functions[0]);
   }
   function choose(f,va){
     if(el("list").inert || !f)return;
     side=0;
-    if(!a.view || (decoded(f) && (!f.partial || f.isolation || reopened)))return select(f,va);
+    if(!a.view || (decoded(f) && (f.isolation || (!f.saved_detail && (!f.partial || reopened)))))return select(f,va);
     task(async()=>{
-      if(reopened)throw Error("Open the original binary with saving enabled to decode more candidates.");
+      if(reopened&&!f.saved_detail)throw Error("Open the original binary with saving enabled to decode more candidates.");
       const full=await api(`decode/${a.view}?va=${encodeURIComponent(f.start)}`,null,true);
       if(full.start!==f.start || full.id!==f.id || !decoded(full))throw Error("No matching instruction evidence returned.");
       Object.assign(f,full);
@@ -127,7 +127,7 @@
     el("list").innerHTML=a.functions.map((f,n)=>{
       if(!a.view && q && ![f.name,f.start,f.id].some(x=>x.toLowerCase().includes(q)) &&
         !f.instructions.some(i=>(i.va+" "+i.op+" "+i.args).toLowerCase().includes(q)))return "";
-      const label=b?state(f):decoded(f)?f.size+" B"+(f.partial?" · partial":""):f.source;
+      const label=b?state(f):f.saved_detail?"Saved detail":decoded(f)?f.size+" B"+(f.partial?" · partial":""):f.source;
       return `<button data-idx="${n}" aria-pressed="${fn===f}">${esc(f.name)}<span>${f.start} · ${esc(label)}</span></button>`;
     }).join("") || empty("No matching functions");
     if(a.view){
@@ -156,7 +156,7 @@
         currentQuery=q;
         el("list").scrollTop=0;
         mode="Code";
-        select(a.functions.find(decoded));
+        select(a.functions.find(f=>decoded(f)&&!f.saved_detail));
       }catch(e){
         if(version!==pageVersion)return;
         el("search").value=currentQuery;
@@ -268,7 +268,7 @@
       `<div class="lab-row"><p>${a.functions.filter(f=>state(f)==="Changed").length} changed · ${a.functions.filter(f=>!match(f)).length} unmatched before · ${b.functions.length-a.functions.filter(match).length} unmatched after</p><div class="lab-row"><button id="lab-swap">Swap sides</button><button id="lab-close">Close comparison</button></div></div>`:"");
     list();
     if(!fn){
-      const prompt=reopened?"Open the original binary with saving enabled to inspect additional candidates.":"Select a candidate to see its assembly and instruction evidence.";
+      const prompt=reopened?"Select a saved detail or open the matching binary to inspect new candidates.":"Select a candidate to see its assembly and instruction evidence.";
       el("focus").innerHTML=empty(a.view && a.total?(a.matches?prompt:"Try another name or address."):"No function candidates. Inspect the original with Inspect File for format details.");
       for(const id of ["views","content","reference"])el(id).innerHTML="";return}
     const g=match(fn);
@@ -276,6 +276,7 @@
       side=0;if(!fn.instructions.includes(ins))ins=fn.instructions[0];
     }
     el("focus").innerHTML=`<div class="lab-row"><h2>${esc(fn.name)}</h2><code>${fn.start}</code></div><p>${fn.source} · ${fn.instructions.length} instructions · ${fn.size} decoded bytes${fn.declared?" · "+fn.declared+" declared":""}${fn.partial?" · partial coverage":""}${b?" · "+state(fn):""}</p>`;
+    if(fn.saved_detail)el("focus").insertAdjacentHTML("beforeend",'<p>Saved detail · '+(fn.reused?"reused from the original analysis":"recorded locally")+'</p>');
     if(fn.gaps?.length)el("focus").insertAdjacentHTML("beforeend",`<p>${fn.gaps.map(esc).join(" · ")}</p>`);
     el("views").innerHTML=["Code","Hex","Calls","Control flow","Symbols",...(b?["Compare"]:[])].map(v=>`<button data-view="${v}" aria-pressed="${v===mode}">${v}</button>`).join("");
     let out;

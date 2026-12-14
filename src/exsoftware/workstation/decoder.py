@@ -209,9 +209,15 @@ def recover(data, focus=None):
         if entry in names:
             queue.remove(entry)
             queue.appendleft(entry)
-    max_total = min(BUDGET.instructions, 1800) if preview else BUDGET.instructions
+    max_total = (
+        min(BUDGET.instructions, BUDGET.preview_instructions)
+        if preview
+        else BUDGET.instructions
+    )
     max_functions = (
-        min(BUDGET.decoded_functions, 3) if preview else BUDGET.decoded_functions
+        min(BUDGET.decoded_functions, BUDGET.preview_functions)
+        if preview
+        else BUDGET.decoded_functions
     )
     functions = []
     total = 0
@@ -335,9 +341,7 @@ def recover(data, focus=None):
     ):
         from .catalog import RECORD, SOURCES
 
-        gaps.add(
-            "Only initial traversal contributes direct call targets"
-        )
+        gaps.add("Only initial traversal contributes direct call targets")
         packed = bytearray(len(names) * RECORD.size)
         labels = {}
         for i, addr in enumerate(sorted(names)):

@@ -4,6 +4,7 @@ from collections import OrderedDict
 from threading import Lock
 from secrets import token_hex
 from contextlib import nullcontext
+from dataclasses import asdict
 from hashlib import sha256
 from importlib import metadata
 import os
@@ -20,6 +21,7 @@ from . import store, catalog
 from .budgets import BUDGET
 from .documents import address, check, require, text
 
+CACHE_SCHEMA = 2
 CAP = AnalyzerSpec(
     "review.capstone",
     "1.1.0",
@@ -187,6 +189,10 @@ def configuration():
         root = Path(package.locate_file("capstone"))
         checksum = application_package_fingerprint(root)
         config = dict(
+            cache_schema=CACHE_SCHEMA,
+            review_schema=1,
+            index_schema=1,
+            budgets=asdict(BUDGET),
             adapter=CAP.version,
             package=package.version,
             decoder_sha256=checksum,
@@ -235,6 +241,8 @@ def publish(report, data=None, index=None):
         if k not in ("index", "names", "regions", "functions")
     }
     result.update(index.page(), view=token)
+    if report["session"]:
+        store.mark_saved(report["id"], result)
     with _lock:
         _views[token] = (index, data, report["id"], report["config"], report["session"])
         if len(_views) > BUDGET.active_reviews:
@@ -251,13 +259,23 @@ def active(token):
 
 
 def page(token, offset=0, q=""):
-    return active(token)[0].page(offset, q)
+    index, _, key, _, session = active(token)
+    result = index.page(offset, q)
+    if session:
+        store.mark_saved(key, result)
+    return result
 
 
 def detail(token, start):
     index, data, key, current, session = active(token)
     va = int(address(start), 16)
     index.locate(va)
+    if session:
+        saved = store.detail(key, hex(va))
+        if saved is not None:
+            require(saved["start"] == hex(va))
+            index.verify(saved)
+            return dict(saved, saved_detail=True, reused=True)
     preview = index.preview.get(hex(va))
     if preview and not preview["partial"]:
         return preview
@@ -276,7 +294,15 @@ def detail(token, start):
     fn = report["functions"][0]
     require(fn["start"] == hex(va))
     index.verify(fn)
-    return dict(fn, isolation=report["isolation"], gaps=report["gaps"])
+    observation = dict(fn, isolation=report["isolation"], gaps=report["gaps"])
+    if session:
+        if store.save_detail(key, observation):
+            observation["saved_detail"] = True
+        else:
+            observation["gaps"].append(
+                "Evidence quota reached. This selection was not saved."
+            )
+    return observation
 
 
 def reopen(session):
@@ -292,6 +318,12 @@ def analyze(data, name, persist=False):
     key = store.digest(sha, config)
     report = store.cached(key) if persist else None
     hit = report is not None
+    if hit and (
+        report["sha256"] != sha
+        or report["config"] != config
+        or report["bytes"] != len(data)
+    ):
+        raise ValueError("Cached analysis does not match the input and settings")
     if not hit:
         report = decode(data, sha, key, root, config)
     index = catalog.Catalog(report) if "index" in report else None
