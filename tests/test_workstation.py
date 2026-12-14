@@ -16,7 +16,11 @@ def test_core_registry_unchanged():
 
 @pytest.mark.parametrize(
     "data",
-    [b"", b"hello", b"MZ" + bytes(service.MAX_INPUT)],
+    [
+        b"",
+        b"hello",
+        type("Oversized", (), {"__len__": lambda self: service.MAX_INPUT + 1})(),
+    ],
     ids=["empty", "text", "oversize"],
 )
 def test_reject_out_of_scope(data):
@@ -165,3 +169,22 @@ def test_reject_invented_model_references(monkeypatch):
     monkeypatch.setattr(explain, "request", lambda key, *a: responses[key])
     with pytest.raises(ValueError, match="citations"):
         explain.explain("k", sample["functions"][0]["id"])
+
+
+def test_independent_budgets():
+    from exsoftware.context import DEFAULT_MAX_BYTES
+    from exsoftware.workstation.budgets import BUDGET
+    from exsoftware.workstation.decoder import Decode
+
+    assert 100 * 2**20 <= service.MAX_INPUT == BUDGET.input_bytes
+    assert DEFAULT_MAX_BYTES == 64 * 2**20
+    assert service.LIMITS.max_result_bytes == 8 * 2**20
+    assert service.LIMITS.max_child_memory_bytes == 2**30
+    assert service.LIMITS.analyzer_timeout_seconds == 30
+    assert service.LIMITS.max_child_processes == 1
+    assert Decode.version == service.CAP.version
+    assert BUDGET.page_size < BUDGET.decoded_functions < BUDGET.candidates
+    raw = simple()
+    raw["functions"] *= BUDGET.decoded_functions + 1
+    with pytest.raises(ValueError):
+        service.normalize(raw, b"X", "k", "s")

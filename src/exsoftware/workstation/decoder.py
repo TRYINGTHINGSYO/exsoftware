@@ -8,10 +8,7 @@ from time import perf_counter
 
 from ..analyzers.base import Analyzer
 
-MAX_FUNCTIONS = 512
-MAX_INSNS = 12000
-MAX_PER_FUNCTION = 1024
-MAX_SYMBOLS = 4096
+from .budgets import BUDGET
 
 
 def label(raw):
@@ -38,16 +35,16 @@ def pe_image(data):
     seeds, imports, exports = {}, [], []
     for mod in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
         for sym in mod.imports:
-            if len(imports) >= MAX_SYMBOLS:
+            if len(imports) >= BUDGET.symbols:
                 break
             imports.append(label(mod.dll) + "!" + label(sym.name or f"#{sym.ordinal}"))
     directory = getattr(pe, "DIRECTORY_ENTRY_EXPORT", None)
-    for sym in directory.symbols[:MAX_SYMBOLS] if directory else []:
+    for sym in directory.symbols[: BUDGET.symbols] if directory else []:
         name = label(sym.name or f"ordinal_{sym.ordinal}")
         exports.append(name)
         if not sym.forwarder:
             seeds.setdefault(base + sym.address, (name, 0, "export"))
-    for row in getattr(pe, "DIRECTORY_ENTRY_EXCEPTION", [])[:MAX_SYMBOLS]:
+    for row in getattr(pe, "DIRECTORY_ENTRY_EXCEPTION", [])[: BUDGET.symbols]:
         lo, hi = (
             getattr(row.struct, "BeginAddress", 0),
             getattr(row.struct, "EndAddress", 0),
@@ -79,7 +76,7 @@ def elf_image(data):
         if not isinstance(sec, SymbolTableSection):
             continue
         for sym in sec.iter_symbols():
-            if len(seeds) + len(imports) + len(exports) >= MAX_SYMBOLS:
+            if len(seeds) + len(imports) + len(exports) >= BUDGET.symbols:
                 break
             if sym["st_info"]["type"] != "STT_FUNC" or not sym.name:
                 continue
@@ -133,7 +130,7 @@ def recover(data):
         return next((r for r in mapped if r[0] <= addr < r[0] + r[2]), None)
 
     gaps = set()
-    if len(names) + len(imports) + len(exports) >= MAX_SYMBOLS:
+    if len(names) + len(imports) + len(exports) >= BUDGET.symbols:
         gaps.add("Symbol budget reached")
     if entry and region(entry):
         names.setdefault(entry, ("entry", 0, "entry"))
@@ -142,7 +139,11 @@ def recover(data):
     )
     functions = []
     total = 0
-    while queue and total < MAX_INSNS and len(functions) < MAX_FUNCTIONS:
+    while (
+        queue
+        and total < BUDGET.instructions
+        and len(functions) < BUDGET.decoded_functions
+    ):
         origin = queue.popleft()
         name, size, basis = names[origin]
         va, offset, span = region(origin)
@@ -150,7 +151,7 @@ def recover(data):
         todo = deque([origin])
         seen = {}
         partial = False
-        while todo and len(seen) < MAX_PER_FUNCTION and total < MAX_INSNS:
+        while todo and len(seen) < BUDGET.per_function and total < BUDGET.instructions:
             addr = todo.popleft()
             if addr in seen:
                 continue
@@ -253,7 +254,7 @@ def recover(data):
 class Decode(Analyzer):
     name = "review.capstone"
     title = "Function review"
-    version = "1.0.0"
+    version = "1.1.0"
 
     def analyze(self, ctx):
         return self.result(details={"review": recover(ctx.data)})

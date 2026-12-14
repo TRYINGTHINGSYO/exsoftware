@@ -14,11 +14,12 @@ from ..isolate.runner import IsolatedAnalyzerRunner
 from ..isolate.winruntime import application_package_fingerprint, decoder_runtime
 from ..limits import RecursionLimits
 from . import store
+from .budgets import BUDGET
 from .documents import address, check, require, text
 
 CAP = AnalyzerSpec(
     "review.capstone",
-    "1.0.0",
+    "1.1.0",
     "Function review",
     "exsoftware.workstation.decoder",
     "Decode",
@@ -30,8 +31,10 @@ DOC = AnalyzerSpec(
     "exsoftware.workstation.documents",
     "Document",
 )
-LIMITS = RecursionLimits(max_result_bytes=8 * 1024 * 1024, analyzer_timeout_seconds=30)
-MAX_INPUT = 16 * 1024 * 1024
+LIMITS = RecursionLimits(
+    max_result_bytes=BUDGET.response_bytes, analyzer_timeout_seconds=30
+)
+MAX_INPUT = BUDGET.input_bytes
 MAX_DOCUMENT = 4 * 1024 * 1024
 
 
@@ -69,7 +72,10 @@ def run(spec, data):
 def normalize(raw, data, key, sha):
     require(raw["arch"] in ("x86", "x86-64", "ARM64"))
     require(raw["format"] == ("PE" if data.startswith(b"MZ") else "ELF"))
-    require(isinstance(raw["functions"], list) and len(raw["functions"]) <= 512)
+    require(
+        isinstance(raw["functions"], list)
+        and len(raw["functions"]) <= BUDGET.decoded_functions
+    )
     out = dict(
         arch=raw["arch"],
         format=raw["format"],
@@ -95,7 +101,7 @@ def normalize(raw, data, key, sha):
         end = int(va, 16)
         for i in f["instructions"]:
             total += 1
-            require(total <= 12000 and len(rows) < 1024)
+            require(total <= BUDGET.instructions and len(rows) < BUDGET.per_function)
             a = address(i["va"])
             pos = i["offset"]
             rawhex = text(i["raw"], 32)
@@ -156,7 +162,7 @@ def normalize(raw, data, key, sha):
 def analyze(data, name, persist=False):
     start = perf_counter()
     if not 0 < len(data) <= MAX_INPUT or not data.startswith((b"MZ", b"\x7fELF")):
-        raise ValueError("Select a PE or ELF file up to 16 MiB")
+        raise ValueError(f"Select a PE or ELF file up to {MAX_INPUT // 2**20} MiB")
     sha = sha256(data).hexdigest()
     try:
         package = metadata.distribution("capstone")
