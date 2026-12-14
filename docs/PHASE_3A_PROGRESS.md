@@ -43,3 +43,11 @@ Implementation 089ecea94c90fbd797d737b3eeebc661b777cbf5. Added schema, settings 
 43 focused regressions passed including content, parser, adapter, budget and schema invalidation, historical reopen, unsaved privacy, tamper detection and storage limits. Browser pilot 100 MiB warm detail 0.099 s vs 1.149 s freshly decoded. No controlled OS cache flush. Checkpoint 4 run 49240131805 triggered.
 
 Next action — add cancellation tied to a job, stop and reap the contained worker, publish progress, verify release and latency in the real UI.
+
+## 6 · Cancellation and progress
+
+Implementation 367fbaa9b0826dfeae5d34779dfebd74e0248ef5. Authenticated job-specific cancel, sampled resource display and stages. Original timeout and process-tree termination retained, polling at 50 ms while active. Cancellation checked before the atomic evidence write. A request already finalizing rejects late cancellation. No fabricated progress percentage.
+
+78 focused tests passed. Three 100 MiB live-worker cancellations took 0.22152, 0.21280 and 0.20663 s from click request through observed worker exit, workspace removal, idle API, enabled interface and availability probe. Median 0.21280 s, worst 0.22152 s. Zero saved analyses, sessions or listings. See work/cancel/cancel.json. Meter samples can lag worker transitions. Other interruption timings remain unverified.
+
+Next action — run real inspection and comparison, original Function Lab walkthrough, saved evidence after restart, core regression and format checks.
