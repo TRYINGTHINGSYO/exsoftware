@@ -43,3 +43,13 @@ Chromium verified picker and drop, paging, address and name search, filters, lit
 Freeze the code and limits at this checkpoint for independent validation. No matching settings exist. Do not tune the reader after seeing the second program. Keep automatic matching metrics not verified.
 
 Next action — check coexistence with independent release builds, rerun Phase 3A and the existing workflows, and verify hosted CI on the last pushed SHA.
+
+## 6 · Independent compatibility check
+
+Frozen application and tests at `13cce5afdb44bd4f92058ffbb781711d7a25545b`. No tuning after selection. [Independent data](benchmarks/phase-3b-independent.json) records pinned Windows AMD64 CTest 4.4.3 and 4.4.4 inputs from SHA-256-checked [CMake distributions](https://cmake.org/licensing/), hashes and all three cold/cached pairs per file. These are upstream builds with compiler settings and complete labels not verified.
+
+All 12 observations passed opening, paging, searching, obtaining detail, viewing a separate BinDiff report, paging that report and restoring the exact earlier selection and search. The report was unrelated to the binaries by design. This checks separation and compatibility only. No program was executed. Baseline and holdout file timings are not comparison timings.
+
+The revised evidence-review path is implemented. Automated pairing, actual change counts, added/removed classifications, inlined/split/merged relations, paired code inspection and the original two-program matching and change accuracy gates remain unsupported or not verified. Do not derive those values from row counts, unmatched labels or similarity scores. Windows network verification remains degraded.
+
+Next action — collect the Phase 3A matrix, restart, replay and walkthrough reruns on the frozen application. Verify the Windows suite and Source checks on the exact final pushed SHA. Record the conclusions and outstanding limits in the delivered report. At commit time these final results are not verified.

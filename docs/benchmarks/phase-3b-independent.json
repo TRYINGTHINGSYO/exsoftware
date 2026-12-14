@@ -1,0 +1,618 @@
+{
+  "revision": "13cce5afdb44bd4f92058ffbb781711d7a25545b",
+  "builds": [
+    {
+      "program": "CTest",
+      "version": "4.4.3",
+      "metadata": "https://pypi.org/pypi/cmake/4.4.3/json",
+      "wheel": "https://files.pythonhosted.org/packages/90/8c/e872d51e4cc7cd3fc159bd273baf5faab2de5a4f290e2728d14d551e0029/cmake-4.4.3-py3-none-win_amd64.whl",
+      "wheel_sha256": "708ad6b662ee89d3eb2eac02a1afba20ca653139cbe769fed046124d0c6bc050",
+      "entry": "cmake/data/bin/ctest.exe",
+      "file": "ctest-4.4.3.bin",
+      "size": 14441040,
+      "sha256": "083f482c8656c86932c28906445cb3c10c0c5ee649a90ff3e0080ee4447d3dfc"
+    },
+    {
+      "program": "CTest",
+      "version": "4.4.4",
+      "metadata": "https://pypi.org/pypi/cmake/4.4.4/json",
+      "wheel": "https://files.pythonhosted.org/packages/87/9c/a7918eeeed09b34aa5dc1b767367fb1a2dcbb56171be00be0fd1280fe752/cmake-4.4.4-py3-none-win_amd64.whl",
+      "wheel_sha256": "ad8e0a38b5707e27882701146bdfffecacd80e7703fa0fc36c77528518d545af",
+      "entry": "cmake/data/bin/ctest.exe",
+      "file": "ctest-4.4.4.bin",
+      "size": 14444616,
+      "sha256": "ee87836f7aebaea68a8faa88fa4499a5e3f591f45ba72e146e4f312dfd55a000"
+    }
+  ],
+  "method": "CTest from two Windows AMD64 wheels. Separate cold and cached opens, paging, address search and detail. Open unrelated Google report inside this view, go to page two and close. Require identical restored selection. No claimed correspondence. RSS covers all operations. File cache primed by SHA verification.",
+  "trials": [
+    {
+      "file": "ctest-4.4.3.bin",
+      "bytes": 14441040,
+      "sha256": "083f482c8656c86932c28906445cb3c10c0c5ee649a90ff3e0080ee4447d3dfc",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 637501440,
+        "samples": 151,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 3.05424,
+      "page_s": 3.05424,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 2810.68,
+        "child_ms": 386.334
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20770,
+      "first_peak_bytes": 597643264,
+      "next_s": 0.10102,
+      "search_s": 0.24691,
+      "decode_s": 0.6796,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.3.bin",
+      "bytes": 14441040,
+      "sha256": "083f482c8656c86932c28906445cb3c10c0c5ee649a90ff3e0080ee4447d3dfc",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 645783552,
+        "samples": 37,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.18469,
+      "page_s": 0.18469,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 2810.68,
+        "child_ms": 386.334
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20770,
+      "first_peak_bytes": 601944064,
+      "next_s": 0.09569,
+      "search_s": 0.24521,
+      "decode_s": 0.09845,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.3.bin",
+      "bytes": 14441040,
+      "sha256": "083f482c8656c86932c28906445cb3c10c0c5ee649a90ff3e0080ee4447d3dfc",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 614498304,
+        "samples": 73,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.78715,
+      "page_s": 0.78715,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 573.35,
+        "child_ms": 267.504
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20770,
+      "first_peak_bytes": 614498304,
+      "next_s": 0.08865,
+      "search_s": 0.24583,
+      "decode_s": 0.61531,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.3.bin",
+      "bytes": 14441040,
+      "sha256": "083f482c8656c86932c28906445cb3c10c0c5ee649a90ff3e0080ee4447d3dfc",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 603590656,
+        "samples": 35,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.15637,
+      "page_s": 0.15637,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 573.35,
+        "child_ms": 267.504
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20770,
+      "first_peak_bytes": 565305344,
+      "next_s": 0.09523,
+      "search_s": 0.23019,
+      "decode_s": 0.09926,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.3.bin",
+      "bytes": 14441040,
+      "sha256": "083f482c8656c86932c28906445cb3c10c0c5ee649a90ff3e0080ee4447d3dfc",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 597487616,
+        "samples": 71,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.73821,
+      "page_s": 0.73821,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 520.46,
+        "child_ms": 252.983
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20770,
+      "first_peak_bytes": 567242752,
+      "next_s": 0.09081,
+      "search_s": 0.22891,
+      "decode_s": 0.61648,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.3.bin",
+      "bytes": 14441040,
+      "sha256": "083f482c8656c86932c28906445cb3c10c0c5ee649a90ff3e0080ee4447d3dfc",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 606777344,
+        "samples": 36,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.17195,
+      "page_s": 0.17195,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 520.46,
+        "child_ms": 252.983
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20770,
+      "first_peak_bytes": 566120448,
+      "next_s": 0.09257,
+      "search_s": 0.22592,
+      "decode_s": 0.09814,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.4.bin",
+      "bytes": 14444616,
+      "sha256": "ee87836f7aebaea68a8faa88fa4499a5e3f591f45ba72e146e4f312dfd55a000",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 608874496,
+        "samples": 74,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.78792,
+      "page_s": 0.78792,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 572.24,
+        "child_ms": 259.836
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20778,
+      "first_peak_bytes": 574816256,
+      "next_s": 0.09543,
+      "search_s": 0.24695,
+      "decode_s": 0.6156,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.4.bin",
+      "bytes": 14444616,
+      "sha256": "ee87836f7aebaea68a8faa88fa4499a5e3f591f45ba72e146e4f312dfd55a000",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 611590144,
+        "samples": 35,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.15446,
+      "page_s": 0.15446,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 572.24,
+        "child_ms": 259.836
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20778,
+      "first_peak_bytes": 572297216,
+      "next_s": 0.09227,
+      "search_s": 0.23066,
+      "decode_s": 0.09822,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.4.bin",
+      "bytes": 14444616,
+      "sha256": "ee87836f7aebaea68a8faa88fa4499a5e3f591f45ba72e146e4f312dfd55a000",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 612921344,
+        "samples": 73,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.78633,
+      "page_s": 0.78633,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 573.87,
+        "child_ms": 264.309
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20778,
+      "first_peak_bytes": 582201344,
+      "next_s": 0.0936,
+      "search_s": 0.24679,
+      "decode_s": 0.60781,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.4.bin",
+      "bytes": 14444616,
+      "sha256": "ee87836f7aebaea68a8faa88fa4499a5e3f591f45ba72e146e4f312dfd55a000",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 615497728,
+        "samples": 36,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.15375,
+      "page_s": 0.15375,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 573.87,
+        "child_ms": 264.309
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20778,
+      "first_peak_bytes": 575356928,
+      "next_s": 0.09602,
+      "search_s": 0.24511,
+      "decode_s": 0.1051,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.4.bin",
+      "bytes": 14444616,
+      "sha256": "ee87836f7aebaea68a8faa88fa4499a5e3f591f45ba72e146e4f312dfd55a000",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 618541056,
+        "samples": 73,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.78558,
+      "page_s": 0.78558,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 576.47,
+        "child_ms": 258.562
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20778,
+      "first_peak_bytes": 586289152,
+      "next_s": 0.09103,
+      "search_s": 0.24695,
+      "decode_s": 0.61047,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    },
+    {
+      "file": "ctest-4.4.4.bin",
+      "bytes": 14444616,
+      "sha256": "ee87836f7aebaea68a8faa88fa4499a5e3f591f45ba72e146e4f312dfd55a000",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 620630016,
+        "samples": 37,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.18659,
+      "page_s": 0.18659,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 576.47,
+        "child_ms": 258.562
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 20778,
+      "first_peak_bytes": 582352896,
+      "next_s": 0.09557,
+      "search_s": 0.24599,
+      "decode_s": 0.09741,
+      "selected": "0x140004f90",
+      "instructions": 6,
+      "review_restored": true
+    }
+  ]
+}
