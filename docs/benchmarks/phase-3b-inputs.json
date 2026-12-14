@@ -1,0 +1,31 @@
+{
+  "project": "assimp/assimp",
+  "build": "MSVC 19.50.35730 x64, CMake Ninja Debug, /Od /Ob0 /Zi /MDd, static assimp and zlib, /DEBUG:FULL /MAP /OPT:NOREF /OPT:NOICF /INCREMENTAL:NO /Brepro /PDBALTPATH:build.pdb",
+  "source_diff_sha256": "05d4b7f01fdefaf1aea03f0e38670229d4f7259b55b0079dcfe923ea880a2c98",
+  "inputs": [
+    {
+      "tag": "v5.4.2",
+      "commit": "ddb74c2bbdee1565dda667e85f0c82a0588c8053",
+      "size": 13501440,
+      "file": "assimp-old.bin",
+      "executable_bytes": 10560246,
+      "text_sha256": "bbc0cda5ac474f11e97ba5634a9cbf6dc18cc47862c9d9e0fdc3eda04bc9f349",
+      "sha256": "1ac958f630db8df4cd316aa5931d2c83490d18803ad274be4c96534d86fc75d8",
+      "original_sha256": "9925ecc77524d481aee4a947dceaaaf439595bc8ee5ec2f9bc99baf7d6050f28",
+      "pdb_sha256": "37a0c5389a3e9e730901031059a59f79fcfba5dc76f327ab6226a8bd0dd1dcad",
+      "map_sha256": "4879067e78add239ca3d3793edfa711a09f424ba056bba6455ad16717af025b6"
+    },
+    {
+      "tag": "v5.4.3",
+      "commit": "c35200e38ea8f058812b83de2ef32c6093b0ece2",
+      "size": 13523456,
+      "file": "assimp-new.bin",
+      "executable_bytes": 10577318,
+      "text_sha256": "e508c79c490fe0f0b8f7cd42038187412b667d5e93e83ab8b990c338360e9824",
+      "sha256": "058f7c52301bc4a253758e48b8ecf9a7169c780815f1d586fe9edb8c9e877099",
+      "original_sha256": "fddab21e17e96e1c9d3e23516d6b78f358f44a0c65c2f6e9b4316e4cd9fa815e",
+      "pdb_sha256": "cd4dee2bd71a80412ebcb9d6bb076d01ac72f795c8fd3516d4ce07e070297d1f",
+      "map_sha256": "9d86c88588ee9569c16b40303515e09db1b8a563e6801fcb1e71475ad29481fc"
+    }
+  ]
+}
