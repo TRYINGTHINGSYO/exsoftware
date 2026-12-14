@@ -35,3 +35,11 @@ Implementation 4452b1ea7a12f2308ebe20054125c33f1fc546a8. Worker now validates ma
 Verified 32 focused tests, graph regression, JS syntax and lint. AppContainer smoke opened and decoded a middle candidate on all three independent programs and the 100 MiB build. One browser pilot reached 113,665 indexed candidates, paged, searched, and decoded 236 instructions. Full trials pending. Checkpoint 3 GitHub matrix and audit passed in run 49239420507. Earlier pushes superseded by branch concurrency can be cancelled.
 
 Next action — bind cached indexes to schema and all settings, persist checked per-function details, test invalidation and reopening without storing original uploads.
+
+## 5 · Persistent indexes and details
+
+Implementation 089ecea94c90fbd797d737b3eeebc661b777cbf5. Added schema, settings and budget keys, validated historical identities and appended checksummed per-address observations. Reused by run across filenames and sidecar sessions. Up to 2,048 details and 256 MiB per run. Original files stay in memory for live views only. Reopen saved detail without source bytes. Unsaved selection never accesses SQLite. A quota warning keeps earlier evidence intact.
+
+43 focused regressions passed including content, parser, adapter, budget and schema invalidation, historical reopen, unsaved privacy, tamper detection and storage limits. Browser pilot 100 MiB warm detail 0.099 s vs 1.149 s freshly decoded. No controlled OS cache flush. Checkpoint 4 run 49240131805 triggered.
+
+Next action — add cancellation tied to a job, stop and reap the contained worker, publish progress, verify release and latency in the real UI.
