@@ -21,3 +21,16 @@ The ZIP includes its own Python runtime. To add a desktop shortcut, run `Desktop
 ## Source installation
 
 Use Python 3.11 or later in a virtual environment. On Linux, the supported parser-worker path requires x86-64, libseccomp, and Landlock ABI 3 or later. [Source quickstart](../README.md#run-from-source) · [Security limitations](SECURITY_LIMITATIONS.md)
+
+## Offline release check for maintainers
+
+From this source checkout, put the original ZIP and its matching .build.json together.
+Use the independently recorded revision and ZIP digest below only for the published v0.6.0 candidate.
+
+```powershell
+python packaging/verify_bundle.py ExSoftware-win-x64.zip 834b246999cb185e650adb9ce91ce237dd9e3b0c 4b915c4db39e9f41afac17d47b95f9d27ec6b12a41cbf476a89da3713d1aaf22
+```
+
+This checks the ZIP, CRCs and embedded dependency lock. Keep the original build manifest.
+A matching hash cannot establish who produced the build or prove network containment.
+For dependency review run pip-audit --require-hashes -r packaging/windows.lock in a separate environment.

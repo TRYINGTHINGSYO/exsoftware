@@ -66,7 +66,7 @@ def build(args):
                 target.write_bytes(z.read(member))
         site = runtime / "Lib/site-packages"
         lock = ROOT / "packaging/windows.lock"
-        subprocess.run([sys.executable, "-m", "pip", "install", "--require-hashes",
+        subprocess.run([sys.executable, "-m", "pip", "--isolated", "install", "--require-hashes", "--disable-pip-version-check",
                         "--only-binary=:all:", "--no-compile", "--target", str(site),
                         "-r", str(lock)], check=True)
         prune_script_records(site)
@@ -87,6 +87,10 @@ def build(args):
             "a desktop shortcut, or DesktopShortcut.cmd --remove to remove it.\n"
             "Keep the console and private link local. Close the console to stop.\n"
             "For CLI access, run runtime\\python.exe -I -m exsoftware --help.\n"
+            "First run: inspect a small, non-sensitive text file you created.\n"
+            "For comparison, save a changed copy and select both versions.\n"
+            "If startup fails, run CheckRuntime.cmd from the extracted folder.\n"
+            "Degraded network status means isolation has not been established.\n"
             "Static inspection cannot establish safety. Check containment before relying on results.\n",
             encoding="utf8", newline="\n")
         # Keep project and additional native dependency notices with the portable bundle.
@@ -139,6 +143,8 @@ def build(args):
             revision = None
         manifest = {
             "artifact": package.name,
+            "packager_sha256": digest(Path(__file__)),
+            "dependency_count": len(list(site.glob("*.dist-info"))),
             "sha256": checksum,
             "source_revision": revision,
             "python_package": {"url": URL, "sha256": SHA},
