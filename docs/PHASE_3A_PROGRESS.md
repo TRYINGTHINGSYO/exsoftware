@@ -30,7 +30,7 @@ Next action — implement compact bounded discovery, paged search and focused de
 
 ## 4 · Incremental analysis and browser
 
-Implementation 4452b1ea7a12f2308ebe20054125c33f1fc546a8. Worker now validates mapped x64 unwind ranges and merges only supported chained fragments. Compact candidate discovery and initial preview precede explicit, separately contained detail requests. Full-index name and VA search, 64-row pages, two live snapshots and candid coverage notices. Sparse input keeps bounded eager traversal. The index is fixed after initial traversal. Paged comparisons and full incoming references are unsupported. 
+Implementation 4452b1ea7a12f2308ebe20054125c33f1fc546a8. Worker now validates mapped x64 unwind ranges and merges only supported chained fragments. Compact candidate discovery and initial preview precede explicit, separately contained detail requests. Full-index name and VA search, 64-row pages, two live snapshots and candid coverage notices. Sparse input keeps bounded eager traversal. The index is fixed after initial traversal. Paged comparisons and full incoming references are unsupported.
 
 Verified 32 focused tests, graph regression, JS syntax and lint. AppContainer smoke opened and decoded a middle candidate on all three independent programs and the 100 MiB build. One browser pilot reached 113,665 indexed candidates, paged, searched, and decoded 236 instructions. Full trials pending. Checkpoint 3 GitHub matrix and audit passed in run 49239420507. Earlier pushes superseded by branch concurrency can be cancelled.
 
@@ -51,3 +51,9 @@ Implementation 367fbaa9b0826dfeae5d34779dfebd74e0248ef5. Authenticated job-speci
 78 focused tests passed. Three 100 MiB live-worker cancellations took 0.22152, 0.21280 and 0.20663 s from click request through observed worker exit, workspace removal, idle API, enabled interface and availability probe. Median 0.21280 s, worst 0.22152 s. Zero saved analyses, sessions or listings. See work/cancel/cancel.json. Meter samples can lag worker transitions. Other interruption timings remain unverified.
 
 Next action — run real inspection and comparison, original Function Lab walkthrough, saved evidence after restart, core regression and format checks.
+
+## 7 · Compatibility and evidence
+
+Implementation 16ea3b9a6be2e94dbe16d678d410f5175cacf325. Windows suite on e3e0b11 passed 470 tests with the 32 documented skips, no failures. Original browser walkthroughs passed with the installed Chromium after a sandboxed launch failed. Fresh Northstar comparisons from Phase 2 and the current checkout were byte-identical. All ten historical sessions in a copy of the Phase 2 browser database reopened with their original documents. A new process with no input reopened an indexed selection, compared 212 instruction rows and rejected an unseen address. Results and cancellation evidence are in docs/benchmarks/phase-3a-workflows.json.
+
+Next action — repeat all 26 browser pairs on the frozen inputs, run five passes of the twelve existing builds, compare unique starts with retained truth, collect screenshots and await Actions on the final pushed revision. Real-world precision and recall remain unverified.
