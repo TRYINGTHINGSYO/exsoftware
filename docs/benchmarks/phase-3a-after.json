@@ -1,0 +1,5648 @@
+{
+  "before": {
+    "cpack.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 1.83342,
+          "worst": 2.00208
+        },
+        "page_s": {
+          "median": 1.83342,
+          "worst": 2.00208
+        },
+        "peak_bytes": {
+          "median": 734429184,
+          "worst": 757354496
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 237
+      },
+      "warm": {
+        "elapsed_s": {
+          "median": 0.17855,
+          "worst": 0.20154
+        },
+        "page_s": {
+          "median": 0.17855,
+          "worst": 0.20154
+        },
+        "peak_bytes": {
+          "median": 697434112,
+          "worst": 704704512
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 237
+      }
+    },
+    "qbittorrent.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 0.1544,
+          "worst": 0.1561
+        },
+        "peak_bytes": {
+          "median": 638132224,
+          "worst": 647790592
+        },
+        "n": 5,
+        "status": 413,
+        "starts": null
+      }
+    },
+    "deno.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 0.28593,
+          "worst": 0.29417
+        },
+        "peak_bytes": {
+          "median": 602345472,
+          "worst": 653500416
+        },
+        "n": 3,
+        "status": 413,
+        "starts": null
+      }
+    },
+    "10.exe.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 2.16907,
+          "worst": 2.25569
+        },
+        "page_s": {
+          "median": 2.16907,
+          "worst": 2.25569
+        },
+        "peak_bytes": {
+          "median": 850444288,
+          "worst": 897306624
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 144,
+        "tp": 53,
+        "fp": 91,
+        "fn": 11493,
+        "precision": 0.3680555555555556,
+        "recall": 0.004590334314914256
+      },
+      "warm": {
+        "elapsed_s": {
+          "median": 0.15586,
+          "worst": 0.1732
+        },
+        "page_s": {
+          "median": 0.15586,
+          "worst": 0.1732
+        },
+        "peak_bytes": {
+          "median": 770560000,
+          "worst": 807391232
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 144,
+        "tp": 53,
+        "fp": 91,
+        "fn": 11493,
+        "precision": 0.3680555555555556,
+        "recall": 0.004590334314914256
+      }
+    },
+    "50.exe.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 0.18729,
+          "worst": 0.22158
+        },
+        "peak_bytes": {
+          "median": 747671552,
+          "worst": 748789760
+        },
+        "n": 5,
+        "status": 413,
+        "starts": null
+      }
+    },
+    "100.exe.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 0.28881,
+          "worst": 0.30503
+        },
+        "peak_bytes": {
+          "median": 500133888,
+          "worst": 501792768
+        },
+        "n": 3,
+        "status": 413,
+        "starts": null
+      }
+    }
+  },
+  "after": {
+    "cpack.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 0.73885,
+          "worst": 1.45577
+        },
+        "page_s": {
+          "median": 0.73885,
+          "worst": 1.45577
+        },
+        "next_s": {
+          "median": 0.09302,
+          "worst": 0.09451
+        },
+        "search_s": {
+          "median": 0.24706,
+          "worst": 0.2475
+        },
+        "decode_s": {
+          "median": 0.61505,
+          "worst": 0.6154
+        },
+        "first_peak_bytes": {
+          "median": 578293760,
+          "worst": 604172288
+        },
+        "peak_bytes": {
+          "median": 604172288,
+          "worst": 629215232
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 19436
+      },
+      "warm": {
+        "elapsed_s": {
+          "median": 0.14001,
+          "worst": 0.15671
+        },
+        "page_s": {
+          "median": 0.14001,
+          "worst": 0.15671
+        },
+        "next_s": {
+          "median": 0.09377,
+          "worst": 0.09504
+        },
+        "search_s": {
+          "median": 0.2413,
+          "worst": 0.24729
+        },
+        "decode_s": {
+          "median": 0.09826,
+          "worst": 0.10344
+        },
+        "first_peak_bytes": {
+          "median": 593129472,
+          "worst": 660033536
+        },
+        "peak_bytes": {
+          "median": 600018944,
+          "worst": 660033536
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 19436
+      }
+    },
+    "qbittorrent.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 1.25444,
+          "worst": 1.2883
+        },
+        "page_s": {
+          "median": 1.25444,
+          "worst": 1.2883
+        },
+        "next_s": {
+          "median": 0.10168,
+          "worst": 0.10698
+        },
+        "search_s": {
+          "median": 0.23547,
+          "worst": 0.24753
+        },
+        "decode_s": {
+          "median": 0.91956,
+          "worst": 0.95627
+        },
+        "first_peak_bytes": {
+          "median": 644849664,
+          "worst": 655060992
+        },
+        "peak_bytes": {
+          "median": 719687680,
+          "worst": 730116096
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 60471
+      },
+      "warm": {
+        "elapsed_s": {
+          "median": 0.36357,
+          "worst": 0.37408
+        },
+        "page_s": {
+          "median": 0.36357,
+          "worst": 0.37408
+        },
+        "next_s": {
+          "median": 0.10021,
+          "worst": 0.1064
+        },
+        "search_s": {
+          "median": 0.24286,
+          "worst": 0.24755
+        },
+        "decode_s": {
+          "median": 0.09756,
+          "worst": 0.10157
+        },
+        "first_peak_bytes": {
+          "median": 709210112,
+          "worst": 721113088
+        },
+        "peak_bytes": {
+          "median": 713310208,
+          "worst": 725000192
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 60471
+      }
+    },
+    "deno.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 2.38876,
+          "worst": 2.4704
+        },
+        "page_s": {
+          "median": 2.38876,
+          "worst": 2.4704
+        },
+        "next_s": {
+          "median": 0.09307,
+          "worst": 0.09392
+        },
+        "search_s": {
+          "median": 0.24521,
+          "worst": 0.247
+        },
+        "decode_s": {
+          "median": 1.35382,
+          "worst": 1.79777
+        },
+        "first_peak_bytes": {
+          "median": 792309760,
+          "worst": 799326208
+        },
+        "peak_bytes": {
+          "median": 834338816,
+          "worst": 839720960
+        },
+        "n": 3,
+        "status": 200,
+        "starts": 123680
+      },
+      "warm": {
+        "elapsed_s": {
+          "median": 0.67242,
+          "worst": 0.7208
+        },
+        "page_s": {
+          "median": 0.67242,
+          "worst": 0.7208
+        },
+        "next_s": {
+          "median": 0.09362,
+          "worst": 0.09378
+        },
+        "search_s": {
+          "median": 0.2437,
+          "worst": 0.24679
+        },
+        "decode_s": {
+          "median": 0.10007,
+          "worst": 0.10545
+        },
+        "first_peak_bytes": {
+          "median": 805769216,
+          "worst": 811585536
+        },
+        "peak_bytes": {
+          "median": 805769216,
+          "worst": 811585536
+        },
+        "n": 3,
+        "status": 200,
+        "starts": 123680
+      }
+    },
+    "10.exe.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 0.70971,
+          "worst": 0.72481
+        },
+        "page_s": {
+          "median": 0.70971,
+          "worst": 0.72481
+        },
+        "next_s": {
+          "median": 0.09019,
+          "worst": 0.09831
+        },
+        "search_s": {
+          "median": 0.23035,
+          "worst": 0.24604
+        },
+        "decode_s": {
+          "median": 0.61447,
+          "worst": 0.61899
+        },
+        "first_peak_bytes": {
+          "median": 609001472,
+          "worst": 664240128
+        },
+        "peak_bytes": {
+          "median": 632483840,
+          "worst": 664240128
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 11425,
+        "tp": 11425,
+        "fp": 0,
+        "fn": 121,
+        "precision": 1.0,
+        "recall": 0.9895201801489694
+      },
+      "warm": {
+        "elapsed_s": {
+          "median": 0.12217,
+          "worst": 0.12743
+        },
+        "page_s": {
+          "median": 0.12217,
+          "worst": 0.12743
+        },
+        "next_s": {
+          "median": 0.09248,
+          "worst": 0.09435
+        },
+        "search_s": {
+          "median": 0.24625,
+          "worst": 0.24712
+        },
+        "decode_s": {
+          "median": 0.10213,
+          "worst": 0.10424
+        },
+        "first_peak_bytes": {
+          "median": 605126656,
+          "worst": 605368320
+        },
+        "peak_bytes": {
+          "median": 612532224,
+          "worst": 616443904
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 11425,
+        "tp": 11425,
+        "fp": 0,
+        "fn": 121,
+        "precision": 1.0,
+        "recall": 0.9895201801489694
+      }
+    },
+    "50.exe.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 1.13974,
+          "worst": 1.18859
+        },
+        "page_s": {
+          "median": 1.13974,
+          "worst": 1.18859
+        },
+        "next_s": {
+          "median": 0.08919,
+          "worst": 0.09454
+        },
+        "search_s": {
+          "median": 0.2314,
+          "worst": 0.24713
+        },
+        "decode_s": {
+          "median": 0.79971,
+          "worst": 0.8487
+        },
+        "first_peak_bytes": {
+          "median": 711487488,
+          "worst": 717774848
+        },
+        "peak_bytes": {
+          "median": 748556288,
+          "worst": 757174272
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 56833,
+        "tp": 56833,
+        "fp": 0,
+        "fn": 599,
+        "precision": 1.0,
+        "recall": 0.9895702744114779
+      },
+      "warm": {
+        "elapsed_s": {
+          "median": 0.3566,
+          "worst": 0.37146
+        },
+        "page_s": {
+          "median": 0.3566,
+          "worst": 0.37146
+        },
+        "next_s": {
+          "median": 0.08992,
+          "worst": 0.09183
+        },
+        "search_s": {
+          "median": 0.24576,
+          "worst": 0.24746
+        },
+        "decode_s": {
+          "median": 0.09987,
+          "worst": 0.1051
+        },
+        "first_peak_bytes": {
+          "median": 717832192,
+          "worst": 724271104
+        },
+        "peak_bytes": {
+          "median": 729686016,
+          "worst": 734097408
+        },
+        "n": 5,
+        "status": 200,
+        "starts": 56833,
+        "tp": 56833,
+        "fp": 0,
+        "fn": 599,
+        "precision": 1.0,
+        "recall": 0.9895702744114779
+      }
+    },
+    "100.exe.bin": {
+      "cold": {
+        "elapsed_s": {
+          "median": 1.66985,
+          "worst": 1.68907
+        },
+        "page_s": {
+          "median": 1.66985,
+          "worst": 1.68907
+        },
+        "next_s": {
+          "median": 0.09041,
+          "worst": 0.09512
+        },
+        "search_s": {
+          "median": 0.24678,
+          "worst": 0.24718
+        },
+        "decode_s": {
+          "median": 1.08242,
+          "worst": 1.09258
+        },
+        "first_peak_bytes": {
+          "median": 839254016,
+          "worst": 841334784
+        },
+        "peak_bytes": {
+          "median": 880422912,
+          "worst": 883298304
+        },
+        "n": 3,
+        "status": 200,
+        "starts": 113665,
+        "tp": 113665,
+        "fp": 0,
+        "fn": 1197,
+        "precision": 1.0,
+        "recall": 0.9895787989065139
+      },
+      "warm": {
+        "elapsed_s": {
+          "median": 0.6898,
+          "worst": 0.70594
+        },
+        "page_s": {
+          "median": 0.6898,
+          "worst": 0.70594
+        },
+        "next_s": {
+          "median": 0.09103,
+          "worst": 0.09717
+        },
+        "search_s": {
+          "median": 0.24645,
+          "worst": 0.2479
+        },
+        "decode_s": {
+          "median": 0.09919,
+          "worst": 0.10246
+        },
+        "first_peak_bytes": {
+          "median": 850178048,
+          "worst": 856621056
+        },
+        "peak_bytes": {
+          "median": 861097984,
+          "worst": 865128448
+        },
+        "n": 3,
+        "status": 200,
+        "starts": 113665,
+        "tp": 113665,
+        "fp": 0,
+        "fn": 1197,
+        "precision": 1.0,
+        "recall": 0.9895787989065139
+      }
+    }
+  },
+  "trials": [
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 622366720,
+        "samples": 82,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.45577,
+      "page_s": 1.45577,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1225.78,
+        "child_ms": 493.504
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 578293760,
+      "next_s": 0.09451,
+      "search_s": 0.2475,
+      "decode_s": 0.61505,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 627978240,
+        "samples": 20,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.15671,
+      "page_s": 0.15671,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1225.78,
+        "child_ms": 493.504
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 627978240,
+      "next_s": 0.09181,
+      "search_s": 0.23044,
+      "decode_s": 0.09621,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 629215232,
+        "samples": 56,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.73885,
+      "page_s": 0.73885,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 522.1,
+        "child_ms": 248.859
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 595595264,
+      "next_s": 0.09207,
+      "search_s": 0.24706,
+      "decode_s": 0.61526,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 600018944,
+        "samples": 20,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.1392,
+      "page_s": 0.1392,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 522.1,
+        "child_ms": 248.859
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 593129472,
+      "next_s": 0.09416,
+      "search_s": 0.244,
+      "decode_s": 0.09264,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 604172288,
+        "samples": 55,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.72185,
+      "page_s": 0.72185,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 523.2,
+        "child_ms": 255.654
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 604172288,
+      "next_s": 0.09419,
+      "search_s": 0.2296,
+      "decode_s": 0.6154,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 550621184,
+        "samples": 20,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.13878,
+      "page_s": 0.13878,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 523.2,
+        "child_ms": 255.654
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 546594816,
+      "next_s": 0.09504,
+      "search_s": 0.2413,
+      "decode_s": 0.10344,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 4,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 588165120,
+        "samples": 55,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.72253,
+      "page_s": 0.72253,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 525.44,
+        "child_ms": 242.609
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 554086400,
+      "next_s": 0.09268,
+      "search_s": 0.24731,
+      "decode_s": 0.61427,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 4,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 660033536,
+        "samples": 19,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.14001,
+      "page_s": 0.14001,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 525.44,
+        "child_ms": 242.609
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 660033536,
+      "next_s": 0.08937,
+      "search_s": 0.22722,
+      "decode_s": 0.09826,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 5,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 601710592,
+        "samples": 58,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.78921,
+      "page_s": 0.78921,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 572.24,
+        "child_ms": 255.102
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 564879360,
+      "next_s": 0.09302,
+      "search_s": 0.24612,
+      "decode_s": 0.61189,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "cpack.bin",
+      "bytes": 13538896,
+      "sha256": "437f945bae36b3421b58fffe7472e128684616186f7f1ab816eec8e6e113acd0",
+      "trial": 5,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 561414144,
+        "samples": 20,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.15552,
+      "page_s": 0.15552,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 572.24,
+        "child_ms": 255.102
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 19436,
+      "first_peak_bytes": 557760512,
+      "next_s": 0.09377,
+      "search_s": 0.24729,
+      "decode_s": 0.09905,
+      "selected": "0x1400064e0",
+      "instructions": 6
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 711696384,
+        "samples": 84,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.23839,
+      "page_s": 1.23839,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 845.63,
+        "child_ms": 411.158
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 634183680,
+      "next_s": 0.09211,
+      "search_s": 0.24629,
+      "decode_s": 0.89767,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 708804608,
+        "samples": 28,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.36952,
+      "page_s": 0.36952,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 845.63,
+        "child_ms": 411.158
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 705134592,
+      "next_s": 0.10021,
+      "search_s": 0.23018,
+      "decode_s": 0.09884,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 719687680,
+        "samples": 83,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.25444,
+      "page_s": 1.25444,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 866.91,
+        "child_ms": 403.708
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 643977216,
+      "next_s": 0.0734,
+      "search_s": 0.22417,
+      "decode_s": 0.95627,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 713310208,
+        "samples": 28,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.36357,
+      "page_s": 0.36357,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 866.91,
+        "child_ms": 403.708
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 709210112,
+      "next_s": 0.10369,
+      "search_s": 0.22987,
+      "decode_s": 0.10157,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 718372864,
+        "samples": 83,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.22244,
+      "page_s": 1.22244,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 826.84,
+        "child_ms": 400.198
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 644849664,
+      "next_s": 0.10273,
+      "search_s": 0.24753,
+      "decode_s": 0.91956,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 712028160,
+        "samples": 27,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.35509,
+      "page_s": 0.35509,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 826.84,
+        "child_ms": 400.198
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 708907008,
+      "next_s": 0.07207,
+      "search_s": 0.24286,
+      "decode_s": 0.0961,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 4,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 723546112,
+        "samples": 85,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.2883,
+      "page_s": 1.2883,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 892.42,
+        "child_ms": 398.085
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 650559488,
+      "next_s": 0.10698,
+      "search_s": 0.23547,
+      "decode_s": 0.92731,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 4,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 720531456,
+        "samples": 28,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.37408,
+      "page_s": 0.37408,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 892.42,
+        "child_ms": 398.085
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 717320192,
+      "next_s": 0.1064,
+      "search_s": 0.24755,
+      "decode_s": 0.09756,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 5,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 730116096,
+        "samples": 83,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.27214,
+      "page_s": 1.27214,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 887.42,
+        "child_ms": 399.729
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 655060992,
+      "next_s": 0.10168,
+      "search_s": 0.2301,
+      "decode_s": 0.89843,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "qbittorrent.bin",
+      "bytes": 42179072,
+      "sha256": "3d46bbfc2eb76573981b8d698f22e0483f8afb04287c5d445b0d45cf65854fd7",
+      "trial": 5,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 725000192,
+        "samples": 27,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.35864,
+      "page_s": 0.35864,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 887.42,
+        "child_ms": 399.729
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 60471,
+      "first_peak_bytes": 721113088,
+      "next_s": 0.0765,
+      "search_s": 0.24528,
+      "decode_s": 0.09715,
+      "selected": "0x14001c8ce",
+      "instructions": 61
+    },
+    {
+      "file": "deno.bin",
+      "bytes": 101070112,
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 834338816,
+        "samples": 151,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 2.4704,
+      "page_s": 2.4704,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1805.41,
+        "child_ms": 910.079
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 123680,
+      "first_peak_bytes": 789827584,
+      "next_s": 0.09289,
+      "search_s": 0.23005,
+      "decode_s": 1.79777,
+      "selected": "0x140004835",
+      "instructions": 14
+    },
+    {
+      "file": "deno.bin",
+      "bytes": 101070112,
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 805769216,
+        "samples": 39,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.7208,
+      "page_s": 0.7208,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1805.41,
+        "child_ms": 910.079
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 123680,
+      "first_peak_bytes": 805769216,
+      "next_s": 0.09362,
+      "search_s": 0.2437,
+      "decode_s": 0.09363,
+      "selected": "0x140004835",
+      "instructions": 14
+    },
+    {
+      "file": "deno.bin",
+      "bytes": 101070112,
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 829960192,
+        "samples": 133,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 2.38876,
+      "page_s": 2.38876,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1721.28,
+        "child_ms": 898.53
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 123680,
+      "first_peak_bytes": 792309760,
+      "next_s": 0.09392,
+      "search_s": 0.24521,
+      "decode_s": 1.35382,
+      "selected": "0x140004835",
+      "instructions": 14
+    },
+    {
+      "file": "deno.bin",
+      "bytes": 101070112,
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 799141888,
+        "samples": 38,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.67242,
+      "page_s": 0.67242,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1721.28,
+        "child_ms": 898.53
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 123680,
+      "first_peak_bytes": 795357184,
+      "next_s": 0.09251,
+      "search_s": 0.24679,
+      "decode_s": 0.10545,
+      "selected": "0x140004835",
+      "instructions": 14
+    },
+    {
+      "file": "deno.bin",
+      "bytes": 101070112,
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 839720960,
+        "samples": 115,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.88844,
+      "page_s": 1.88844,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1220.06,
+        "child_ms": 869.655
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 123680,
+      "first_peak_bytes": 799326208,
+      "next_s": 0.09307,
+      "search_s": 0.247,
+      "decode_s": 1.28679,
+      "selected": "0x140004835",
+      "instructions": 14
+    },
+    {
+      "file": "deno.bin",
+      "bytes": 101070112,
+      "sha256": "c5db43554211b07181bf92702789466d3403e450cffc09e123583f1c315063ec",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 811585536,
+        "samples": 36,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.64041,
+      "page_s": 0.64041,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1220.06,
+        "child_ms": 869.655
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Unresolved or discontiguous chained ranges omitted"
+      ],
+      "total": 123680,
+      "first_peak_bytes": 811585536,
+      "next_s": 0.09378,
+      "search_s": 0.23031,
+      "decode_s": 0.10007,
+      "selected": "0x140004835",
+      "instructions": 14
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 623796224,
+        "samples": 57,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.72083,
+      "page_s": 0.72083,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 520.03,
+        "child_ms": 235.606
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 602435584,
+      "next_s": 0.09831,
+      "search_s": 0.23051,
+      "decode_s": 0.60979,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 606068736,
+        "samples": 20,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.12106,
+      "page_s": 0.12106,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 520.03,
+        "child_ms": 235.606
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 594935808,
+      "next_s": 0.09435,
+      "search_s": 0.24625,
+      "decode_s": 0.10424,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 624476160,
+        "samples": 54,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.70769,
+      "page_s": 0.70769,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 518.49,
+        "child_ms": 221.845
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 604803072,
+      "next_s": 0.09019,
+      "search_s": 0.23024,
+      "decode_s": 0.61447,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 605650944,
+        "samples": 20,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.12217,
+      "page_s": 0.12217,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 518.49,
+        "child_ms": 221.845
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 598388736,
+      "next_s": 0.09248,
+      "search_s": 0.24712,
+      "decode_s": 0.09924,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 632483840,
+        "samples": 54,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.70633,
+      "page_s": 0.70633,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 520.5,
+        "child_ms": 227.108
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 609001472,
+      "next_s": 0.0909,
+      "search_s": 0.23018,
+      "decode_s": 0.60903,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 612667392,
+        "samples": 19,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.12086,
+      "page_s": 0.12086,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 520.5,
+        "child_ms": 227.108
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 605126656,
+      "next_s": 0.09384,
+      "search_s": 0.22973,
+      "decode_s": 0.10213,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 4,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 642678784,
+        "samples": 56,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.72481,
+      "page_s": 0.72481,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 528.15,
+        "child_ms": 235.605
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 613748736,
+      "next_s": 0.08803,
+      "search_s": 0.24604,
+      "decode_s": 0.61899,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 4,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 612532224,
+        "samples": 19,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.12743,
+      "page_s": 0.12743,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 528.15,
+        "child_ms": 235.605
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 605368320,
+      "next_s": 0.08597,
+      "search_s": 0.22889,
+      "decode_s": 0.10265,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 5,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 664240128,
+        "samples": 54,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.70971,
+      "page_s": 0.70971,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 520.3,
+        "child_ms": 225.019
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 664240128,
+      "next_s": 0.08874,
+      "search_s": 0.23035,
+      "decode_s": 0.61465,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "10.exe.bin",
+      "bytes": 10569728,
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "trial": 5,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 616443904,
+        "samples": 20,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.12377,
+      "page_s": 0.12377,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 520.3,
+        "child_ms": 225.019
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 11425,
+      "first_peak_bytes": 605126656,
+      "next_s": 0.09132,
+      "search_s": 0.24708,
+      "decode_s": 0.09924,
+      "selected": "0x14000eb70",
+      "instructions": 236,
+      "tp": 11425,
+      "fp": 0,
+      "fn": 121
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 742060032,
+        "samples": 79,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.15359,
+      "page_s": 1.15359,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 741.56,
+        "child_ms": 423.976
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 704393216,
+      "next_s": 0.09454,
+      "search_s": 0.24638,
+      "decode_s": 0.84732,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 722411520,
+        "samples": 28,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.37134,
+      "page_s": 0.37134,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 741.56,
+        "child_ms": 423.976
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 713617408,
+      "next_s": 0.09183,
+      "search_s": 0.24613,
+      "decode_s": 0.1051,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 743399424,
+        "samples": 76,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.18859,
+      "page_s": 1.18859,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 796.32,
+        "child_ms": 451.396
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 709255168,
+      "next_s": 0.08531,
+      "search_s": 0.2314,
+      "decode_s": 0.79841,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 723652608,
+        "samples": 27,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.3566,
+      "page_s": 0.3566,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 796.32,
+        "child_ms": 451.396
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 721874944,
+      "next_s": 0.08992,
+      "search_s": 0.24574,
+      "decode_s": 0.09476,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 751292416,
+        "samples": 75,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.13974,
+      "page_s": 1.13974,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 743.76,
+        "child_ms": 422.615
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 712396800,
+      "next_s": 0.08919,
+      "search_s": 0.23027,
+      "decode_s": 0.79959,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 730091520,
+        "samples": 27,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.35638,
+      "page_s": 0.35638,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 743.76,
+        "child_ms": 422.615
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 717832192,
+      "next_s": 0.08278,
+      "search_s": 0.24576,
+      "decode_s": 0.09987,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 4,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 748556288,
+        "samples": 76,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.13935,
+      "page_s": 1.13935,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 743.03,
+        "child_ms": 427.179
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 711487488,
+      "next_s": 0.08848,
+      "search_s": 0.22729,
+      "decode_s": 0.8487,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 4,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 729686016,
+        "samples": 28,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.37146,
+      "page_s": 0.37146,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 743.03,
+        "child_ms": 427.179
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 717312000,
+      "next_s": 0.0905,
+      "search_s": 0.24746,
+      "decode_s": 0.10289,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 5,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 757174272,
+        "samples": 75,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.13831,
+      "page_s": 1.13831,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 744.19,
+        "child_ms": 443.584
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 717774848,
+      "next_s": 0.09119,
+      "search_s": 0.24713,
+      "decode_s": 0.79971,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "50.exe.bin",
+      "bytes": 52475904,
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "trial": 5,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 734097408,
+        "samples": 27,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.35614,
+      "page_s": 0.35614,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 744.19,
+        "child_ms": 443.584
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 56833,
+      "first_peak_bytes": 724271104,
+      "next_s": 0.08914,
+      "search_s": 0.24403,
+      "decode_s": 0.09971,
+      "selected": "0x140010bb0",
+      "instructions": 236,
+      "tp": 56833,
+      "fp": 0,
+      "fn": 599
+    },
+    {
+      "file": "100.exe.bin",
+      "bytes": 104897536,
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "trial": 1,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 880422912,
+        "samples": 104,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.68907,
+      "page_s": 1.68907,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1025.11,
+        "child_ms": 686.918
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 113665,
+      "first_peak_bytes": 839254016,
+      "next_s": 0.09512,
+      "search_s": 0.24678,
+      "decode_s": 1.08162,
+      "selected": "0x1400133f0",
+      "instructions": 236,
+      "tp": 113665,
+      "fp": 0,
+      "fn": 1197
+    },
+    {
+      "file": "100.exe.bin",
+      "bytes": 104897536,
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "trial": 1,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 861097984,
+        "samples": 38,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.6898,
+      "page_s": 0.6898,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1025.11,
+        "child_ms": 686.918
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 113665,
+      "first_peak_bytes": 856621056,
+      "next_s": 0.09717,
+      "search_s": 0.2479,
+      "decode_s": 0.09593,
+      "selected": "0x1400133f0",
+      "instructions": 236,
+      "tp": 113665,
+      "fp": 0,
+      "fn": 1197
+    },
+    {
+      "file": "100.exe.bin",
+      "bytes": 104897536,
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "trial": 2,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 878133248,
+        "samples": 101,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.66985,
+      "page_s": 1.66985,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1028.75,
+        "child_ms": 671.417
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 113665,
+      "first_peak_bytes": 841334784,
+      "next_s": 0.0896,
+      "search_s": 0.24664,
+      "decode_s": 1.08242,
+      "selected": "0x1400133f0",
+      "instructions": 236,
+      "tp": 113665,
+      "fp": 0,
+      "fn": 1197
+    },
+    {
+      "file": "100.exe.bin",
+      "bytes": 104897536,
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "trial": 2,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 860377088,
+        "samples": 38,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.68807,
+      "page_s": 0.68807,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1028.75,
+        "child_ms": 671.417
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 113665,
+      "first_peak_bytes": 846213120,
+      "next_s": 0.09103,
+      "search_s": 0.24593,
+      "decode_s": 0.10246,
+      "selected": "0x1400133f0",
+      "instructions": 236,
+      "tp": 113665,
+      "fp": 0,
+      "fn": 1197
+    },
+    {
+      "file": "100.exe.bin",
+      "bytes": 104897536,
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "trial": 3,
+      "mode": "cold",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 883298304,
+        "samples": 102,
+        "max_children": 8,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 1.66918,
+      "page_s": 1.66918,
+      "rows": 64,
+      "cached": false,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1019.98,
+        "child_ms": 659.293
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 113665,
+      "first_peak_bytes": 835936256,
+      "next_s": 0.09041,
+      "search_s": 0.24718,
+      "decode_s": 1.09258,
+      "selected": "0x1400133f0",
+      "instructions": 236,
+      "tp": 113665,
+      "fp": 0,
+      "fn": 1197
+    },
+    {
+      "file": "100.exe.bin",
+      "bytes": 104897536,
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "trial": 3,
+      "mode": "warm",
+      "browser": "148.0.7778.96",
+      "rss": {
+        "peak_bytes": 865128448,
+        "samples": 38,
+        "max_children": 6,
+        "denied": 0
+      },
+      "http": 200,
+      "elapsed_s": 0.70594,
+      "page_s": 0.70594,
+      "rows": 64,
+      "cached": true,
+      "worker": {
+        "mechanism": "appcontainer",
+        "capabilities": {
+          "process_boundary": "enforced",
+          "process_tree_limit": "enforced",
+          "filesystem_restriction": "enforced",
+          "network_restriction": "degraded",
+          "memory_limit": "enforced",
+          "cpu_limit": "enforced",
+          "wall_clock": "enforced",
+          "output_limit": "enforced",
+          "temporary_storage": "enforced",
+          "process_creation": "enforced"
+        },
+        "duration_ms": 1019.98,
+        "child_ms": 659.293
+      },
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ],
+      "total": 113665,
+      "first_peak_bytes": 850178048,
+      "next_s": 0.08676,
+      "search_s": 0.24645,
+      "decode_s": 0.09919,
+      "selected": "0x1400133f0",
+      "instructions": 236,
+      "tp": 113665,
+      "fp": 0,
+      "fn": 1197
+    }
+  ],
+  "revision": "6ad39e826ae7af02981c7c8c3e48d876284d99a8",
+  "regression_revision": "349aa515f6e8c5d1f6e31c403b3c325adf6820a3",
+  "reference": "b8040a019b218b4f751fec7f75616f2681085a3d",
+  "method": "Select to rendered page or error. Fresh server, browser and database, then same browser reload and matching persisted upload. OS cache primed by SHA read. Sample entire process tree RSS at target 20 ms including automation. Synthetic truth by unique linker VA. No warm run after rejection. Browser timing stops at first usable page. Total RSS sampling continues through navigation, address search and detail. Each warm page reuses the original analysis metadata. Full stored indexes are scored independently after measurement.",
+  "cancellation": {
+    "file": "100.exe.bin",
+    "bytes": 104897536,
+    "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+    "trials": [
+      {
+        "trial": 1,
+        "rss": {
+          "peak_bytes": 666087424,
+          "samples": 42,
+          "max_children": 8,
+          "denied": 0
+        },
+        "worker_pid": 21004,
+        "stage": "Indexing functions and decoding preview \u00b7 0.8 s \u00b7 179.7 MiB \u00b7 2 child processes",
+        "ui_s": 0.20816,
+        "banner": "Cancelled. No new result was saved.",
+        "resources": {
+          "stage": null,
+          "rss_mib": 167.8,
+          "children": 0
+        },
+        "probe": 415,
+        "workspace_removed": true,
+        "worker_exited": true,
+        "cancel_s": 0.22322,
+        "sessions": 0,
+        "analyses": 0,
+        "decoded": 0
+      },
+      {
+        "trial": 2,
+        "rss": {
+          "peak_bytes": 663474176,
+          "samples": 27,
+          "max_children": 8,
+          "denied": 0
+        },
+        "worker_pid": 23448,
+        "stage": "Hashing binary and checking decoder \u00b7 0.4 s \u00b7 164.7 MiB \u00b7 0 child processes",
+        "ui_s": 0.15621,
+        "banner": "Cancelled. No new result was saved.",
+        "resources": {
+          "stage": null,
+          "rss_mib": 168.1,
+          "children": 0
+        },
+        "probe": 415,
+        "workspace_removed": true,
+        "worker_exited": true,
+        "cancel_s": 0.17818,
+        "sessions": 0,
+        "analyses": 0,
+        "decoded": 0
+      },
+      {
+        "trial": 3,
+        "rss": {
+          "peak_bytes": 665976832,
+          "samples": 27,
+          "max_children": 8,
+          "denied": 0
+        },
+        "worker_pid": 35256,
+        "stage": "Hashing binary and checking decoder \u00b7 0.4 s \u00b7 163.9 MiB \u00b7 0 child processes",
+        "ui_s": 0.20071,
+        "banner": "Cancelled. No new result was saved.",
+        "resources": {
+          "stage": null,
+          "rss_mib": 167.6,
+          "children": 0
+        },
+        "probe": 415,
+        "workspace_removed": true,
+        "worker_exited": true,
+        "cancel_s": 0.21688,
+        "sessions": 0,
+        "analyses": 0,
+        "decoded": 0
+      }
+    ],
+    "median_s": 0.21688,
+    "worst_s": 0.22322
+  },
+  "restart": {
+    "passed": true,
+    "count": 113665,
+    "va": "0x142d7a120",
+    "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+    "instruction_count": 212,
+    "function_id": "3a1eef21fc7e2f9e79bf13bf8d49aa7e9c38db9861643eadca29e1ac0f6ff42f",
+    "signature": "efb1a5af3dd9f5d5d916aa5e4da30a84c5f17c96cd65655ad5fec548417568fc"
+  },
+  "lab": {
+    "seconds_including_screenshots": 3.206853100011358,
+    "passed": true,
+    "browser": "148.0.7778.96"
+  },
+  "core_walkthrough": true,
+  "regression": {
+    "passed": 472,
+    "skipped": 32,
+    "failures": 0,
+    "seconds": 148.912
+  },
+  "replay": {
+    "method": "Five passes per SHA per version, uncached contained service. Timings during concurrent regression are diagnostic only. Existing Ghidra entry references and expected names from Phase 2. Each pass compares all recorded instruction bytes to the binary. Signatures must agree with Phase 2.",
+    "baseline": [
+      {
+        "file": "checkout-x86_64-v1.exe",
+        "sha256": "1b935390814d1b41260b40e96cdd3f8175a84d202e8e23be16f025c6c7cf8f6f",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 2.55153,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.49948,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.49103,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.49168,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.50174,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.49948,
+        "worst_s": 2.55153
+      },
+      {
+        "file": "checkout-x86_64-v2.exe",
+        "sha256": "252e54c7da1c3ab85208d3c85cf424948562fb7ae53fb0ba43674d994d8e7a0c",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.49321,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.49566,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.50194,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.49463,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.49289,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.49463,
+        "worst_s": 0.50194
+      },
+      {
+        "file": "checkout-x86_64-v1.elf",
+        "sha256": "7aad234fa9557bcbc47ef3f7de957a54df56f8a6817b15d002bd3071288723c8",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 1.25938,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.7052,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.69565,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.69769,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.69896,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.69896,
+        "worst_s": 1.25938
+      },
+      {
+        "file": "checkout-x86_64-v2.elf",
+        "sha256": "395d841a5da21e5dc71582a62c0b3cbdbfef3bfdcfaf8b73d11582d7da93f486",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.70463,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.69966,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.74116,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.7003,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.69591,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.7003,
+        "worst_s": 0.74116
+      },
+      {
+        "file": "checkout-aarch64-v1.exe",
+        "sha256": "840896020354db7816f72c3f7953eea5e337ce644df311e540fe08afc036637c",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.49984,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.50404,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.50282,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.54727,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.50777,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.50404,
+        "worst_s": 0.54727
+      },
+      {
+        "file": "checkout-aarch64-v2.exe",
+        "sha256": "c496e27d7507e0eced534f0ca5501a1037cea65e5615c09607663555398bf61d",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.55884,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.50015,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.55631,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.54746,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.50063,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.54746,
+        "worst_s": 0.55884
+      },
+      {
+        "file": "checkout-aarch64-v1.elf",
+        "sha256": "0aa736bc4839eac3ce5ed246fddd241a2a3134ea8ef25a44bc07a35b82cbbbed",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.74827,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.80832,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.74094,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.74414,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.76075,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.74827,
+        "worst_s": 0.80832
+      },
+      {
+        "file": "checkout-aarch64-v2.elf",
+        "sha256": "2692b4121e598cb11b3afb92a131ae43dcec448fa58ecd6b4d8e922491e58a44",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.7446,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.74182,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.77443,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.74959,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.75339,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.74959,
+        "worst_s": 0.77443
+      },
+      {
+        "file": "checkout-x86-v1.exe",
+        "sha256": "aa81e1d8749f387acce743837dd7abdfd9a1062f313bec286c7622c312cee0d9",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.55309,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.56154,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.55029,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.55652,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.5196,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.55309,
+        "worst_s": 0.56154
+      },
+      {
+        "file": "checkout-x86-v2.exe",
+        "sha256": "756ee976b1a155b659d25fcdf590eafbadcf93257730cf11ef250fb928c2eac5",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.54926,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.5494,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.5456,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.54787,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.5543,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.54926,
+        "worst_s": 0.5543
+      },
+      {
+        "file": "checkout-x86-v1.elf",
+        "sha256": "cef97b79c015420c478145cf6e37d73ed7e8d43439aed29147f35f21a5a6f86c",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.80927,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.8147,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.7426,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.74869,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.75607,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.75607,
+        "worst_s": 0.8147
+      },
+      {
+        "file": "checkout-x86-v2.elf",
+        "sha256": "de26c5621fb578bbd9e3d8d3690640cd49a6e655eb41ada2a10cdcfaa367098f",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.70643,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.75792,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.80874,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.82255,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.80723,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.80723,
+        "worst_s": 0.82255
+      }
+    ],
+    "current": [
+      {
+        "file": "checkout-x86_64-v1.exe",
+        "sha256": "1b935390814d1b41260b40e96cdd3f8175a84d202e8e23be16f025c6c7cf8f6f",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 2.97184,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.56614,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.53618,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.49183,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.60004,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.56614,
+        "worst_s": 2.97184
+      },
+      {
+        "file": "checkout-x86_64-v2.exe",
+        "sha256": "252e54c7da1c3ab85208d3c85cf424948562fb7ae53fb0ba43674d994d8e7a0c",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.55381,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.5598,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.53746,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.54575,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.54903,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 46,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.54903,
+        "worst_s": 0.5598
+      },
+      {
+        "file": "checkout-x86_64-v1.elf",
+        "sha256": "7aad234fa9557bcbc47ef3f7de957a54df56f8a6817b15d002bd3071288723c8",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 1.19827,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.7393,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.70006,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.74852,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.7004,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.7393,
+        "worst_s": 1.19827
+      },
+      {
+        "file": "checkout-x86_64-v2.elf",
+        "sha256": "395d841a5da21e5dc71582a62c0b3cbdbfef3bfdcfaf8b73d11582d7da93f486",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.69623,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.68624,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.68542,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.69215,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.69275,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 42,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.69215,
+        "worst_s": 0.69623
+      },
+      {
+        "file": "checkout-aarch64-v1.exe",
+        "sha256": "840896020354db7816f72c3f7953eea5e337ce644df311e540fe08afc036637c",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.54021,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.48655,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.50032,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.49123,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.48328,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.49123,
+        "worst_s": 0.54021
+      },
+      {
+        "file": "checkout-aarch64-v2.exe",
+        "sha256": "c496e27d7507e0eced534f0ca5501a1037cea65e5615c09607663555398bf61d",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.49615,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.48131,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.49281,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.49338,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.48644,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.49281,
+        "worst_s": 0.49615
+      },
+      {
+        "file": "checkout-aarch64-v1.elf",
+        "sha256": "0aa736bc4839eac3ce5ed246fddd241a2a3134ea8ef25a44bc07a35b82cbbbed",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.68997,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.69438,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.68635,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.68458,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.69213,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.68997,
+        "worst_s": 0.69438
+      },
+      {
+        "file": "checkout-aarch64-v2.elf",
+        "sha256": "2692b4121e598cb11b3afb92a131ae43dcec448fa58ecd6b4d8e922491e58a44",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.69187,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.68604,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.69074,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.68501,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.68645,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 31,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.68645,
+        "worst_s": 0.69187
+      },
+      {
+        "file": "checkout-x86-v1.exe",
+        "sha256": "aa81e1d8749f387acce743837dd7abdfd9a1062f313bec286c7622c312cee0d9",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.48556,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.49494,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.48955,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.48493,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.4942,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.48955,
+        "worst_s": 0.49494
+      },
+      {
+        "file": "checkout-x86-v2.exe",
+        "sha256": "756ee976b1a155b659d25fcdf590eafbadcf93257730cf11ef250fb928c2eac5",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.48902,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.48524,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.4977,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.48893,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.49254,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.48902,
+        "worst_s": 0.4977
+      },
+      {
+        "file": "checkout-x86-v1.elf",
+        "sha256": "cef97b79c015420c478145cf6e37d73ed7e8d43439aed29147f35f21a5a6f86c",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.68803,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.68823,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.68762,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.69374,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.69422,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.68823,
+        "worst_s": 0.69422
+      },
+      {
+        "file": "checkout-x86-v2.elf",
+        "sha256": "de26c5621fb578bbd9e3d8d3690640cd49a6e655eb41ada2a10cdcfaa367098f",
+        "trials": [
+          {
+            "trial": 1,
+            "service_s": 0.68448,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 2,
+            "service_s": 0.69271,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 3,
+            "service_s": 0.69963,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 4,
+            "service_s": 0.6898,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          },
+          {
+            "trial": 5,
+            "service_s": 0.68602,
+            "entries": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "names": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "instructions": 49,
+            "same_signatures": true,
+            "same_count": true
+          }
+        ],
+        "median_s": 0.6898,
+        "worst_s": 0.69963
+      }
+    ]
+  },
+  "map_check": [
+    {
+      "file": "10.exe.bin",
+      "sha256": "4cec70db255faa8b16a14a884e8c41fdc7c346aeece8c44624f80d08128c3a4c",
+      "engine_key": "653181e2d880b4de52be69f685db597bac17191a0b415dff0ee10a99dc7db36f",
+      "actual_sha256": "a84ffebec40eacf4946a2edbcf6c57a5abe05b249da7a08931855fd0371dd554",
+      "truth": {
+        "hub": 2,
+        "start": 1,
+        "process": 11424,
+        "group": 119
+      },
+      "matched": {
+        "start": 1,
+        "process": 11424
+      },
+      "missed": {
+        "hub": 2,
+        "group": 119
+      },
+      "extra": [],
+      "missing_with_pdata": 0,
+      "missing_targeted_by_entry_branch": {
+        "hub": 2
+      },
+      "missing_targeted_by_preview_call": {},
+      "count": 11425,
+      "ordered_pages": 179,
+      "sources": {
+        "entry": 1,
+        "unwind": 11424
+      },
+      "preview": [
+        "start",
+        "process_0",
+        "process_1"
+      ],
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ]
+    },
+    {
+      "file": "50.exe.bin",
+      "sha256": "27439b5f3c9570aa6d275ddf88e5b28d172f5f63a6d987f632a9ad898fd7c285",
+      "engine_key": "d9de17ad5e3ee0491596c4e15d91c4155a2e86e0eeddba2ef88089ae1ef71c8b",
+      "actual_sha256": "2d4316953903e1ea32f9077b3d93c46a428267eb3ee837590d3ba1d413d29db9",
+      "truth": {
+        "hub": 7,
+        "start": 1,
+        "process": 56832,
+        "group": 592
+      },
+      "matched": {
+        "start": 1,
+        "process": 56832
+      },
+      "missed": {
+        "hub": 7,
+        "group": 592
+      },
+      "extra": [],
+      "missing_with_pdata": 0,
+      "missing_targeted_by_entry_branch": {
+        "hub": 7
+      },
+      "missing_targeted_by_preview_call": {},
+      "count": 56833,
+      "ordered_pages": 889,
+      "sources": {
+        "entry": 1,
+        "unwind": 56832
+      },
+      "preview": [
+        "start",
+        "process_0",
+        "process_1"
+      ],
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ]
+    },
+    {
+      "file": "100.exe.bin",
+      "sha256": "5b74ac63183cc33415a6301189402ca9fc4a281ed041c79091817f74660be951",
+      "engine_key": "7a804ab87d19784a4516926848188593ee4a2173ecfd5194a24662d613bc74bb",
+      "actual_sha256": "fd5ffc665dfa6deb02b940dacd1b5c01b805142a57b43a526de6cd8cc4759fa7",
+      "truth": {
+        "hub": 13,
+        "start": 1,
+        "process": 113664,
+        "group": 1184
+      },
+      "matched": {
+        "start": 1,
+        "process": 113664
+      },
+      "missed": {
+        "hub": 13,
+        "group": 1184
+      },
+      "extra": [],
+      "missing_with_pdata": 0,
+      "missing_targeted_by_entry_branch": {
+        "hub": 13
+      },
+      "missing_targeted_by_preview_call": {},
+      "count": 113665,
+      "ordered_pages": 1777,
+      "sources": {
+        "entry": 1,
+        "unwind": 113664
+      },
+      "preview": [
+        "start",
+        "process_0",
+        "process_1"
+      ],
+      "gaps": [
+        "Function boundaries are inferred. Indirect calls and unreferenced code may be missing",
+        "Only initial traversal contributes direct call targets",
+        "Partial decoding due to unresolved flow, bad bytes or instruction limits"
+      ]
+    }
+  ]
+}
