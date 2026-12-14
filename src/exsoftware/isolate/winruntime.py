@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import Callable
 
 from .acl_prep import PROCESS_ACL_CACHE
+from .control import checkpoint
 
 _LOCK = threading.Lock()
 _analysis_fingerprint: ContextVar[str | None] = ContextVar("analysis_app_fingerprint", default=None)
@@ -375,6 +376,7 @@ def runtime_copy_plan(source: Path) -> RuntimeCopyPlan:
 
 
 def _ignore_skipped(directory: str, names: list[str]) -> set[str]:
+    checkpoint()
     skipped: set[str] = set()
     for name in names:
         lowered = name.lower()
@@ -642,6 +644,7 @@ def _stage_cpython_tree(
                 "re/_compiler", "re/_parser", "pathlib/__init__", "json/decoder", "json/encoder",
             ))
             for path in files:
+                checkpoint()
                 if path.is_file() and not sys.pycache_prefix:
                     py_compile.compile(str(path), dfile=str(dest / path.relative_to(staging)),
                                        invalidation_mode=py_compile.PycInvalidationMode.CHECKED_HASH)

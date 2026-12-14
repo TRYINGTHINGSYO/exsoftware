@@ -26,6 +26,10 @@ Open the binary as usual. At most 64 candidates appear per page. Search by name 
 
 The index is a snapshot. Discovery uses executable mappings, available symbols, x64 PE unwind records and calls from the initial traversal. It merges verified contiguous chained ranges, omits ambiguous fragments and cannot reliably find leaf functions without metadata. Declared sizes are hints. The preview decodes at most three functions and 1,800 instructions when there are more than 64 initial seeds. Sparse programs keep the eager traversal budget. Index limits are 262,144 candidates and 786,432 unwind records. Worker output remains bounded. Results disclose gaps, uncertain boundaries and incomplete traversal. Selected details do not silently change the discovery snapshot. Incoming references in large reviews cover decoded functions on the current page only.
 
+### Progress and cancellation
+
+During an upload or a fresh decode, **Cancel** targets only the current request. The parent reports stages, elapsed time and sampled server and child RSS. Counts can lag by one refresh. Cancellation checks run during upload, runtime preparation, worker polling and result validation. The worker is terminated through its existing process controls. The request finishes after cleanup. A short final commit cannot be interrupted. A completed analysis may remain saved if a later detail request is cancelled.
+
 ### Reopening and reuse
 
 With saving enabled, SQLite stores a checked index, preview and any subsequently decoded selections. Saved details are shared across sessions of the same run, including sessions with new sidecars. Select a row marked **Saved detail** to inspect it without the original. Open the same file with saving enabled to add new detail. Each run allows 2,048 extra listings and 256 MiB of additional evidence, up to 2 MiB per listing. At the limit, the current listing displays a warning and earlier evidence stays available.

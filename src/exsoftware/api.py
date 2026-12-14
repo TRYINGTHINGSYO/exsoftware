@@ -1,6 +1,7 @@
 """Single-user loopback HTTP adapter. Keep filesystem selection in the CLI."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hmac
 import os
 import re
@@ -16,6 +17,7 @@ from starlette.formparsers import MultiPartException, MultiPartParser
 
 from . import __version__
 from .context import DEFAULT_MAX_BYTES
+from .isolate.control import Cancelled, Control, current
 from .pipeline import ComparisonAnalysis, analyze_bytes
 
 STATIC_DIR = Path(__file__).resolve().parent / "ui" / "static"
@@ -23,6 +25,23 @@ TOKEN = os.environ.get("EXSOFTWARE_TOKEN") or secrets.token_urlsafe(32)
 app = FastAPI(title="ExSoftware", version=__version__, docs_url=None, redoc_url=None)
 busy = False
 upload_stage = None
+active_review = None
+
+
+@contextmanager
+def review_job(job):
+    global active_review
+    if busy or active_review is not None:
+        raise HTTPException(429, "Another inspection is running.")
+    active_review = Control(job)
+    reset = current.set(active_review)
+    try:
+        yield
+    except Cancelled as exc:
+        raise HTTPException(409, str(exc)) from exc
+    finally:
+        current.reset(reset)
+        active_review = None
 
 
 @app.middleware("http")
@@ -118,6 +137,8 @@ async def inspect_uploads(request, names, limit, combine, *, review=None):
             remaining -= len(chunk)
             if remaining < 0:
                 raise TooLarge("Request exceeds upload limit.")
+            if current.get():
+                current.get().checkpoint(f"Reading upload · {(budget-remaining)/2**20:.1f} MiB")
             yield chunk
 
     if len(request.headers["content-type"]) > 1024:
@@ -129,6 +150,8 @@ async def inspect_uploads(request, names, limit, combine, *, review=None):
     try:
         try:
             form = await parser.parse()
+        except Cancelled:
+            raise
         except TooLarge as exc:
             raise HTTPException(413, exc.message) from exc
         except (MultiPartException, ValueError, KeyError, LookupError, AssertionError) as exc:
@@ -147,6 +170,8 @@ async def inspect_uploads(request, names, limit, combine, *, review=None):
                 publish("Validating evidence" if review[0] == "document" else "Discovering functions and decoding")
                 try:
                     return review[1](data, name)
+                except Cancelled:
+                    raise
                 except ValueError as exc:
                     raise HTTPException(422, str(exc)[:300]) from exc
             report = analyze_bytes(data, name=name, max_bytes=limit, comparison=comparison, progress=publish)
@@ -190,9 +215,11 @@ def analyze_local_path():
 
 
 @app.post("/api/workstation/analyze")
-async def review_binary(request: Request, save: bool = False):
+async def review_binary(request: Request, save: bool = False,
+                        job: str | None = Query(None, pattern="^[a-f0-9]{32}$")):
     from .workstation.service import analyze, MAX_INPUT
-    return await inspect_uploads(request, ["file"], MAX_INPUT, lambda r: r,
+    with review_job(job):
+        return await inspect_uploads(request, ["file"], MAX_INPUT, lambda r: r,
                                  review=("binary", lambda data, name: analyze(data, name, save)))
 
 
@@ -229,22 +256,38 @@ def review_page(view: str, offset: int = Query(0, ge=0), q: str = Query("", max_
 
 
 @app.post("/api/workstation/decode/{view}")
-async def review_function(view: str, va: str = Query(pattern="^0x[0-9a-f]{1,16}$")):
+async def review_function(view: str, job: str | None = Query(None, pattern="^[a-f0-9]{32}$"),
+                          va: str = Query(pattern="^0x[0-9a-f]{1,16}$")):
     global busy, upload_stage
     from .workstation.service import detail
-    if busy:
-        raise HTTPException(429, "Another inspection is running.")
-    busy, upload_stage = True, "Decoding selected function"
-    try:
-        return await run_in_threadpool(detail, view, va)
-    except ValueError as exc:
-        raise HTTPException(422, str(exc)) from exc
-    finally:
-        busy, upload_stage = False, None
+    with review_job(job):
+        busy, upload_stage = True, "Decoding selected function"
+        try:
+            return await run_in_threadpool(detail, view, va)
+        except Cancelled:
+            raise
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        finally:
+            busy, upload_stage = False, None
+
+
+@app.post("/api/workstation/cancel/{job}")
+async def cancel_review(job: str):
+    control = active_review
+    if control is None or control.token != job:
+        raise HTTPException(404, "No matching review in progress.")
+    if not control.cancel():
+        raise HTTPException(409, "Review already finalizing.")
+    return {"requested": True}
 
 
 @app.get("/api/workstation/resources")
 def resources():
+    control = active_review
+    stage = upload_stage
+    if control:
+        stage = "Cancelling and cleaning up" if control.stop.is_set() else control.stage
     try:
         import psutil
         parent = psutil.Process()
@@ -255,9 +298,9 @@ def resources():
                 rss += child.memory_info().rss
             except psutil.Error:
                 pass
-        return dict(stage=upload_stage, rss_mib=round(rss/2**20,1), children=len(children))
+        return dict(stage=stage, rss_mib=round(rss/2**20,1), children=len(children))
     except ImportError:
-        return dict(stage=upload_stage)
+        return dict(stage=stage)
 
 
 @app.post("/api/workstation/explain")

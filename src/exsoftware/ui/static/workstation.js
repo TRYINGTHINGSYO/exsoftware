@@ -21,13 +21,39 @@
     if (f.partial || g.partial) return "Partial";
     return f.signature===g.signature ? "Same bytes" : "Changed";
   }
+  let job = null;
+  el("cancel").onclick=async()=>{
+    const id=job;
+    if(!id)return;
+    el("cancel").disabled=true;
+    el("meter").textContent="Cancelling…";
+    try{
+      await api("cancel/"+id,null,true);
+    }catch(e){
+      if(job===id){
+        el("cancel").disabled=false;
+        el("meter").textContent=e.message;
+      }
+    }
+  };
   async function api(path,file,post=false) {
     const cfg={headers:auth()};
     if(file || post) cfg.method="POST";
     if(file){cfg.body=new FormData();cfg.body.append("file",file)}
-    const res=await fetch(base+path,cfg);
-    if(!res.ok) throw new Error((await res.json().catch(()=>({}))).detail || "Local service unavailable");
-    return res.json();
+    const controlled=path.startsWith("analyze?")||path.startsWith("decode/");
+    if(controlled){
+      job=crypto.randomUUID().replaceAll("-","");
+      path+="&job="+job;
+      el("cancel").disabled=false;
+      el("cancel").hidden=false;
+    }
+    try{
+      const res=await fetch(base+path,cfg);
+      if(!res.ok) throw new Error((await res.json().catch(()=>({}))).detail || "Local service unavailable");
+      return await res.json();
+    }finally{
+      if(controlled){job=null;el("cancel").hidden=true}
+    }
   }
   async function task(job) {
     if (working) return;
@@ -41,13 +67,13 @@
         if(working) el("meter").textContent=[x.stage,((performance.now()-started)/1000).toFixed(1)+" s",
           x.rss_mib && x.rss_mib+" MiB · "+x.children+" child processes"].filter(Boolean).join(" · ");
       } catch {}
-    },400);
+    },200);
     el("body").inert=true;
     try {await job()}
     catch(e){el("banner").textContent=e.message}
     finally {
       clearInterval(poll);working=false;el("body").inert=false;
-      el("meter").textContent="Finished in "+((performance.now()-started)/1000).toFixed(2)+" s";
+      el("meter").textContent=(el("banner").textContent?"Stopped after ":"Finished in ")+((performance.now()-started)/1000).toFixed(2)+" s";
     }
   }
   function open(which) {

@@ -14,6 +14,7 @@ from time import perf_counter
 
 from ..analyzers.registry import AnalyzerSpec
 from ..context import load_from_bytes
+from ..isolate.control import checkpoint, current
 from ..isolate.runner import IsolatedAnalyzerRunner
 from ..isolate.winruntime import application_package_fingerprint, decoder_runtime
 from ..limits import RecursionLimits
@@ -50,10 +51,15 @@ def run(spec, data, *, focus=None, sha=None):
     ctx.analyzed_hashes = {"sha256": checksum}
     if focus is not None:
         ctx.extra["review_focus"] = focus
+    checkpoint()
     result = IsolatedAnalyzerRunner(LIMITS).run(
         spec, ctx, timeout=LIMITS.analyzer_timeout_seconds
     )
     iso = result.details["isolation"]
+    if current.get() and current.get().stop.is_set():
+        if not iso.get("workdir_removed") or iso.get("still_alive"):
+            raise ValueError("Cancellation cleanup could not be confirmed")
+        checkpoint()
     states = iso["capabilities"]
     if result.status != "completed" or result.errors:
         error = result.errors[0].message if result.errors else result.status
@@ -214,8 +220,14 @@ def decode(data, sha, key, root, config, focus=None):
         if os.name == "nt"
         else nullcontext()
     )
+    checkpoint(
+        "Decoding selected function"
+        if focus is not None
+        else "Indexing functions and decoding preview"
+    )
     with runtime:
         raw, isolation = run(CAP, data, focus=focus, sha=sha)
+    checkpoint("Validating instruction bytes")
     try:
         report = normalize(raw, data, key, sha)
         require("regions" in report)
@@ -267,7 +279,8 @@ def page(token, offset=0, q=""):
 
 
 def detail(token, start):
-    index, data, key, current, session = active(token)
+    checkpoint("Checking saved instruction evidence")
+    index, data, key, settings, session = active(token)
     va = int(address(start), 16)
     index.locate(va)
     if session:
@@ -275,6 +288,7 @@ def detail(token, start):
         if saved is not None:
             require(saved["start"] == hex(va))
             index.verify(saved)
+            checkpoint("Preparing saved detail", commit=True)
             return dict(saved, saved_detail=True, reused=True)
     preview = index.preview.get(hex(va))
     if preview and not preview["partial"]:
@@ -284,7 +298,7 @@ def detail(token, start):
             return preview
         raise ValueError("Open the matching binary to decode this unsaved candidate.")
     root, config = configuration()
-    if config != current:
+    if config != settings:
         raise ValueError("Decoder or settings changed. Reopen the binary.")
     report = decode(data, index.sha, key, root, config, va)
     if len(report["functions"]) != 1:
@@ -294,6 +308,7 @@ def detail(token, start):
     fn = report["functions"][0]
     require(fn["start"] == hex(va))
     index.verify(fn)
+    checkpoint("Preparing function evidence", commit=True)
     observation = dict(fn, isolation=report["isolation"], gaps=report["gaps"])
     if session:
         if store.save_detail(key, observation):
@@ -313,9 +328,11 @@ def analyze(data, name, persist=False):
     start = perf_counter()
     if not 0 < len(data) <= MAX_INPUT or not data.startswith((b"MZ", b"\x7fELF")):
         raise ValueError(f"Select a PE or ELF file up to {MAX_INPUT // 2**20} MiB")
+    checkpoint("Hashing binary and checking decoder")
     sha = sha256(data).hexdigest()
     root, config = configuration()
     key = store.digest(sha, config)
+    checkpoint("Checking saved analysis" if persist else "Preparing isolated worker")
     report = store.cached(key) if persist else None
     hit = report is not None
     if hit and (
@@ -326,8 +343,10 @@ def analyze(data, name, persist=False):
         raise ValueError("Cached analysis does not match the input and settings")
     if not hit:
         report = decode(data, sha, key, root, config)
+    checkpoint("Validating candidate index")
     index = catalog.Catalog(report) if "index" in report else None
     name = Path(name).name[:200]
+    checkpoint("Saving evidence" if persist else "Preparing first page", commit=True)
     session = store.save(report, name, hit) if persist else None
     return publish(
         dict(

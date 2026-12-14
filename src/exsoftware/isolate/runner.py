@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 from .wire import decode
+from .control import current, checkpoint
 import os
 import traceback
 from pathlib import Path
@@ -56,6 +57,21 @@ TEST_EXTRA_KEYS = frozenset(
         "udp_probe_token_v6",
     }
 )
+
+
+def _wait_for_worker(proc, timeout):
+    control = current.get()
+    if control is None:
+        return wait_or_timeout(proc, timeout)
+    deadline = perf_counter() + timeout
+    while not control.stop.is_set():
+        remaining = deadline - perf_counter()
+        if remaining <= 0:
+            break
+        rc = wait_or_timeout(proc, min(remaining, 0.05))
+        if rc is not None:
+            return rc
+    return None
 
 
 class IsolatedAnalyzerRunner:
@@ -124,6 +140,7 @@ class IsolatedAnalyzerRunner:
             (workdir / REQUEST_NAME).write_text(json.dumps(request, default=str), encoding="utf-8")
             env = child_env(test_mode=test_mode, workdir=workdir)
             stdout, stderr = create_output_streams(policy)
+            checkpoint()
             proc, spawn_meta = spawn_worker(
                 workdir=workdir,
                 env=env,
@@ -135,7 +152,8 @@ class IsolatedAnalyzerRunner:
             isolation["capabilities"] = policy.capabilities()
             isolation["mechanism"] = policy.mechanism
             isolation["policy"] = policy.to_dict()
-            rc = wait_or_timeout(proc, timeout)
+            rc = _wait_for_worker(proc, timeout)
+            cancelled = current.get() is not None and current.get().stop.is_set()
             if rc is None:
                 isolation["termination"] = terminate_tree(proc)
                 isolation["still_alive"] = proc.poll() is None
@@ -144,9 +162,13 @@ class IsolatedAnalyzerRunner:
                 isolation,
                 policy,
                 workdir,
-                timed_out=rc is None,
+                timed_out=rc is None and not cancelled,
                 returncode=proc.returncode,
             )
+            if cancelled:
+                result = _status_result(spec, status="terminated", reason="cancelled",
+                                        message="Review cancelled.")
+                return _finish(result, spec, ctx, isolation, started)
             if rc is None:
                 result = _status_result(
                     spec,
